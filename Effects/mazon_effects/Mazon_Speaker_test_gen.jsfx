@@ -1,0 +1,72 @@
+desc:Speaker Test Generator (pyTREMOR)
+
+slider1:1000<0.1,20000,0.1>Frequency Hz
+slider2:0<0,7,1{Sine,Pink Noise,Log Sweep,White Noise,Impulse,Square,Burst,Oct-Band}>Signal Type
+slider3:-12<-60,0,0.1>Volume dBFS
+slider4:0.1<0.1,20000,0.1>Sweep Low Hz
+slider5:20000<0.1,20000,0.1>Sweep High Hz
+slider6:5<1,120,0.1>Period sec (Sweep/Burst/Impulse)
+slider7:0<0,1,1>Init Trigger
+
+@init
+phase=0; sweep_t=0; imp_t=100000; burst_t=0; warble_lfo=0;
+b0=b1=b2=b3=b4=b5=b6=0;
+oct_x1=oct_x2=oct_y1=oct_y2=0;
+
+@slider
+_f=slider1; _t=slider2; _v=10^(slider3/20);
+_sl=slider4; _sh=slider5; _sd=slider6;
+// Reset signal timers on channel activation or type change
+_t==4 ? (imp_t=100000;);
+_t==6 ? (burst_t=0;);
+// Biquad bandpass for Oct-Band (Q=1.414 ≈ 1-octave BW)
+oct_w0=2*$pi*_f/srate;
+oct_alpha=sin(oct_w0)*0.5/1.414;
+oct_b0n= oct_alpha/(1+oct_alpha);
+oct_b2n=-oct_alpha/(1+oct_alpha);
+oct_a1n=(-2*cos(oct_w0))/(1+oct_alpha);
+oct_a2n=(1-oct_alpha)/(1+oct_alpha);
+
+@sample
+_t==0?(
+  phase+=_f*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+  s=sin(phase)*_v;
+):_t==1?(
+  white=rand(2)-1;
+  b0=0.99886*b0+white*0.0555179; b1=0.99332*b1+white*0.0750759;
+  b2=0.96900*b2+white*0.1538520; b3=0.86650*b3+white*0.3104856;
+  b4=0.55000*b4+white*0.5329522; b5=-0.7616*b5-white*0.0168980;
+  s=(b0+b1+b2+b3+b4+b5+b6+white*0.5362)*0.11*_v;
+  b6=white*0.115926;
+):_t==2?(
+  sweep_t+=1/srate; sweep_t>=_sd?sweep_t=0;
+  cf=_sl*exp(sweep_t/_sd*log(_sh/_sl));
+  phase+=cf*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+  s=sin(phase)*_v;
+):_t==3?(
+  s=(rand(2)-1)*_v;
+):_t==4?(
+  imp_t+=1/srate;
+  imp_t>=_sd?(imp_t=0; s=_v;):(s=0;);
+):_t==5?(
+  phase+=_f*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+  s=(sin(phase)>=0?1:-1)*_v;
+):_t==6?(
+  burst_t+=1/srate; burst_t>=_sd?burst_t=0;
+  burst_t<_sd*0.3?(
+    phase+=_f*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+    s=sin(phase)*_v;
+  ):(s=0;);
+):(
+  white=rand(2)-1;
+  b0=0.99886*b0+white*0.0555179; b1=0.99332*b1+white*0.0750759;
+  b2=0.96900*b2+white*0.1538520; b3=0.86650*b3+white*0.3104856;
+  b4=0.55000*b4+white*0.5329522; b5=-0.7616*b5-white*0.0168980;
+  pink=(b0+b1+b2+b3+b4+b5+b6+white*0.5362)*0.11;
+  b6=white*0.115926;
+  oct_x0=pink;
+  oct_y0=oct_b0n*oct_x0+oct_b2n*oct_x2-oct_a1n*oct_y1-oct_a2n*oct_y2;
+  oct_x2=oct_x1; oct_x1=oct_x0; oct_y2=oct_y1; oct_y1=oct_y0;
+  s=oct_y0*8*_v;
+);
+spl0=spl1=s;

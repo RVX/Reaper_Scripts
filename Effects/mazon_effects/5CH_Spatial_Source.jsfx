@@ -1,0 +1,177 @@
+desc:5CH Spatial Source - Global Control
+// Mono source -> five discrete horizontal loudspeaker outputs.
+// Insert one instance on EACH mono source track.
+// Positive azimuth = LEFT; negative azimuth = RIGHT.
+// Requires one 5CH Spatial Master Controller in the project.
+//
+// Track routing:
+// FX output 1 -> bus channel 1 -> physical left speaker
+// FX output 2 -> bus channel 2
+// FX output 3 -> bus channel 3 (centre)
+// FX output 4 -> bus channel 4
+// FX output 5 -> bus channel 5 (right)
+
+slider1:0<-20.556,20.556,0.01>Centre / Manual Azimuth (deg)
+slider2:0<-36,12,0.1>Source Output Gain (dB)
+slider3:2<0,2,1{Manual,Sine,Random}>Movement Mode
+slider4:20.556<0,20.556,0.01>Source Movement Depth (deg)
+slider5:0.03<0.001,2,0.001>Sine Rate (Hz)
+slider6:4<0.25,64,0.25>Random Interval (seconds)
+slider7:1<1,997,1>Random Seed
+slider8:1<0,1,1{OFF,ON}>Source Movement Enable
+slider9:30<1,500,1>Smoothing (ms)
+
+in_pin:Mono Input
+out_pin:CH1 Left
+out_pin:CH2 Left Centre
+out_pin:CH3 Centre
+out_pin:CH4 Right Centre
+out_pin:CH5 Right
+
+@init
+
+rad = $pi / 180;
+
+// Physical speaker azimuths, ordered from RIGHT to LEFT.
+a1 = -20.556 * rad; // output 5
+a2 = -10.620 * rad; // output 4
+a3 = 0;             // output 3
+a4 = 10.620 * rad;  // output 2
+a5 = 20.556 * rad;  // output 1
+
+elapsed_seconds = 0;
+p_smooth = slider1 * rad;
+target = slider1 * rad;
+last_segment = -999999;
+random_target = slider1;
+
+@slider
+smooth_coeff = exp(-1 / max(1, slider9 * 0.001 * srate));
+
+@block
+// Read global controller. Defaults are safe if controller is absent.
+global_random = gmem[0];
+global_intensity = gmem[1];
+global_speed = gmem[2];
+global_freeze = gmem[3];
+
+global_intensity = max(0, min(2, global_intensity));
+global_speed = max(0.01, min(4, global_speed));
+
+centre = slider1;
+depth = slider4 * global_intensity;
+
+lo = max(-20.556, centre - depth);
+hi = min(20.556, centre + depth);
+
+// Default: fixed at centre.
+target = centre;
+
+slider8 == 1 ? (
+  slider3 == 0 ? (
+    target = centre;
+  );
+
+  slider3 == 1 ? (
+    // Sine movement. Global speed scales the oscillation rate.
+    phase = 2 * $pi * elapsed_seconds * slider5 * global_speed;
+    target = centre + depth * sin(phase);
+  );
+
+  slider3 == 2 ? (
+    // Random movement. Global speed shortens/lengthens the interval.
+    // A deterministic sequence means the same source/seed repeats
+    // the same trajectory when the project is restarted.
+    global_random >= 0.5 ? (
+      interval = max(0.05, slider6 / global_speed);
+      segment = floor(elapsed_seconds / interval);
+
+      segment != last_segment ? (
+        random_value = sin((segment + slider7 * 17) * 12.9898) * 43758.5453;
+        random_value -= floor(random_value);
+        random_target = lo + random_value * (hi - lo);
+        last_segment = segment;
+      );
+
+      target = random_target;
+    ) : (
+      target = centre;
+    );
+  );
+);
+
+// Individual movement disabled: hold at centre.
+// Global freeze: hold the current smoothed position.
+slider8 == 0 ? target = centre;
+global_freeze >= 0.5 ? target = p_smooth / rad;
+
+target = max(-20.556, min(20.556, target));
+target *= rad;
+
+@sample
+input = spl0;
+
+// Free-running clock, independent for each plugin instance.
+elapsed_seconds += 1 / srate;
+
+// Smooth azimuth changes.
+p_smooth = target + (p_smooth - target) * smooth_coeff;
+
+// Output gain.
+gain = 10 ^ (slider2 / 20);
+
+// Current azimuth in radians.
+p = p_smooth;
+
+// Clear five output channels.
+spl0 = 0;
+spl1 = 0;
+spl2 = 0;
+spl3 = 0;
+spl4 = 0;
+
+// RIGHT extreme: output 5.
+p <= a1 ? (
+  spl4 = input * gain;
+) :
+
+// Between output 5 and output 4.
+p < a2 ? (
+  g1 = sin(a2-p) / sin(a2-a1);
+  g2 = sin(p-a1) / sin(a2-a1);
+  norm = sqrt(g1*g1 + g2*g2);
+  spl4 = input * gain * g1 / norm;
+  spl3 = input * gain * g2 / norm;
+) :
+
+// Between output 4 and centre output 3.
+p < a3 ? (
+  g1 = sin(a3-p) / sin(a3-a2);
+  g2 = sin(p-a2) / sin(a3-a2);
+  norm = sqrt(g1*g1 + g2*g2);
+  spl3 = input * gain * g1 / norm;
+  spl2 = input * gain * g2 / norm;
+) :
+
+// Between centre output 3 and output 2.
+p < a4 ? (
+  g1 = sin(a4-p) / sin(a4-a3);
+  g2 = sin(p-a3) / sin(a4-a3);
+  norm = sqrt(g1*g1 + g2*g2);
+  spl2 = input * gain * g1 / norm;
+  spl1 = input * gain * g2 / norm;
+) :
+
+// Between output 2 and left output 1.
+p < a5 ? (
+  g1 = sin(a5-p) / sin(a5-a4);
+  g2 = sin(p-a4) / sin(a5-a4);
+  norm = sqrt(g1*g1 + g2*g2);
+  spl1 = input * gain * g1 / norm;
+  spl0 = input * gain * g2 / norm;
+) :
+
+// LEFT extreme: output 1.
+(
+  spl0 = input * gain;
+);

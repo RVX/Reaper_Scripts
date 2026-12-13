@@ -1,0 +1,11 @@
+# Only the Mazon scripts and effects are tracked; everything else in REAPER is ignored.
+/*
+!/.gitignore
+!/Effects/
+/Effects/*
+!/Effects/mazon_effects/
+!/Scripts/
+/Scripts/*
+!/Scripts/Black_smoker_scripts/
+.vscode/
+.DS_Store

@@ -1,0 +1,3974 @@
+desc:Mazon Tactile 2D Panner (0.1Hz - 100Hz)
+//tags: surround spatial tactile dbap ring trajectory osc midi infrasound
+
+slider1:active_src=0<0,3,1{Src 1 (Cyan),Src 2 (Amber),Src 3 (Magenta),Src 4 (Lime)}>-Active Source
+slider2:p1_x=-0.30<-1,1,0.001>-Src 1 X
+slider3:p1_y=-0.20<-1,1,0.001>-Src 1 Y
+slider4:p1_spr=0.35<0.01,1.5,0.005>-Src 1 Spread
+slider5:p2_x=0.30<-1,1,0.001>-Src 2 X
+slider6:p2_y=0.20<-1,1,0.001>-Src 2 Y
+slider7:p2_spr=0.35<0.01,1.5,0.005>-Src 2 Spread
+slider8:p3_x=-0.25<-1,1,0.001>-Src 3 X
+slider9:p3_y=0.35<-1,1,0.001>-Src 3 Y
+slider10:p3_spr=0.35<0.01,1.5,0.005>-Src 3 Spread
+slider11:p4_x=0.25<-1,1,0.001>-Src 4 X
+slider12:p4_y=-0.35<-1,1,0.001>-Src 4 Y
+slider13:p4_spr=0.35<0.01,1.5,0.005>-Src 4 Spread
+slider14:ring_mode=0<0,9,1{Solid DBAP,Ring Wave,VBAP (Pairwise),Nearest (Snap),Inverse Distance,Gaussian Focus,Line / Bar,Ripple,Scatter,Diffuse}>-Panning Mode
+slider15:traj_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 1 Trajectory Mode
+slider16:traj_speed=0.25<0,4,0.01>-Src 1 Trajectory Speed (Hz)
+slider17:hpf_hz=0.1<0.1,25.0,0.1>-Sub HPF (0.1..25 Hz)
+slider18:lpf_hz=100.0<20.0,100.0,0.5>-Tactile LPF (20..100 Hz)
+slider19:rolloff=2.0<0.5,5.0,0.05>-Rolloff Focus
+slider20:master_db=0<-24,12,0.1>-Master Gain (dB)
+slider21:num_active_srcs=1<1,4,1>-Active Sources Count (1..4)
+slider22:grid_cols_s=8<2,64,1>-Columns (2..64)
+slider23:grid_rows_s=8<1,64,1>-Rows (1..64)
+slider24:traj_size=0.30<0.02,0.95,0.01>-Src 1 Trajectory Size
+slider25:traj_ratio=1.00<0.25,2.50,0.01>-Src 1 Trajectory Aspect / Ratio
+slider26:patch_order=0<0,1,1{Row-Major,Serpentine}>-Patch Order
+slider27:out_offset_s=0<0,63,1>-Base Out Offset (0..63)
+slider28:traj_detail=2<1,8,1>-Src 1 Trajectory Detail
+slider29:traj_dir=0<0,1,1{Forward,Reverse}>-Src 1 Trajectory Direction
+slider30:map_mode=0<0,1,1{Auto (Order + Base Out),Custom Map}>-Speaker Map Mode
+slider31:src1_in=1<1,4,1>-Src 1 Input Channel
+slider32:src2_in=2<1,4,1>-Src 2 Input Channel
+slider33:src3_in=3<1,4,1>-Src 3 Input Channel
+slider34:src4_in=4<1,4,1>-Src 4 Input Channel
+slider35:mon_mode=0<0,1,1{Off,Stereo Preview}>-Stereo Preview
+slider36:mon_out_s=0<0,62,1>-Stereo Preview Out L (0 = Out 1)
+slider37:req_token=0<0,16777216,1>-Helper Request Token (internal)
+slider38:t2_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 2 Trajectory Mode
+slider39:t2_speed=0.25<0,4,0.01>-Src 2 Trajectory Speed (Hz)
+slider40:t2_size=0.30<0.02,0.95,0.01>-Src 2 Trajectory Size
+slider41:t2_ratio=1.00<0.25,2.50,0.01>-Src 2 Trajectory Aspect / Ratio
+slider42:t2_detail=2<1,8,1>-Src 2 Trajectory Detail
+slider43:t2_dir=0<0,1,1{Forward,Reverse}>-Src 2 Trajectory Direction
+slider44:t3_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 3 Trajectory Mode
+slider45:t3_speed=0.25<0,4,0.01>-Src 3 Trajectory Speed (Hz)
+slider46:t3_size=0.30<0.02,0.95,0.01>-Src 3 Trajectory Size
+slider47:t3_ratio=1.00<0.25,2.50,0.01>-Src 3 Trajectory Aspect / Ratio
+slider48:t3_detail=2<1,8,1>-Src 3 Trajectory Detail
+slider49:t3_dir=0<0,1,1{Forward,Reverse}>-Src 3 Trajectory Direction
+slider50:t4_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 4 Trajectory Mode
+slider51:t4_speed=0.25<0,4,0.01>-Src 4 Trajectory Speed (Hz)
+slider52:t4_size=0.30<0.02,0.95,0.01>-Src 4 Trajectory Size
+slider53:t4_ratio=1.00<0.25,2.50,0.01>-Src 4 Trajectory Aspect / Ratio
+slider54:t4_detail=2<1,8,1>-Src 4 Trajectory Detail
+slider55:t4_dir=0<0,1,1{Forward,Reverse}>-Src 4 Trajectory Direction
+slider56:morph_time=1.5<0,10,0.05>-Trajectory Morph Time (s)
+slider57:mode_pa=0.5<0,1,0.001>-Panning Mode Param A
+slider58:mode_pb=0.5<0,1,0.001>-Panning Mode Param B
+
+// Shared memory with the Mazon_Tactile_Bridge.lua helper (soundcard sends, JSON layouts).
+options:gmem=MazonTactile
+
+in_pin:Input 1
+in_pin:Input 2
+in_pin:Input 3
+in_pin:Input 4
+out_pin:Out 1
+out_pin:Out 2
+out_pin:Out 3
+out_pin:Out 4
+out_pin:Out 5
+out_pin:Out 6
+out_pin:Out 7
+out_pin:Out 8
+out_pin:Out 9
+out_pin:Out 10
+out_pin:Out 11
+out_pin:Out 12
+out_pin:Out 13
+out_pin:Out 14
+out_pin:Out 15
+out_pin:Out 16
+out_pin:Out 17
+out_pin:Out 18
+out_pin:Out 19
+out_pin:Out 20
+out_pin:Out 21
+out_pin:Out 22
+out_pin:Out 23
+out_pin:Out 24
+out_pin:Out 25
+out_pin:Out 26
+out_pin:Out 27
+out_pin:Out 28
+out_pin:Out 29
+out_pin:Out 30
+out_pin:Out 31
+out_pin:Out 32
+out_pin:Out 33
+out_pin:Out 34
+out_pin:Out 35
+out_pin:Out 36
+out_pin:Out 37
+out_pin:Out 38
+out_pin:Out 39
+out_pin:Out 40
+out_pin:Out 41
+out_pin:Out 42
+out_pin:Out 43
+out_pin:Out 44
+out_pin:Out 45
+out_pin:Out 46
+out_pin:Out 47
+out_pin:Out 48
+out_pin:Out 49
+out_pin:Out 50
+out_pin:Out 51
+out_pin:Out 52
+out_pin:Out 53
+out_pin:Out 54
+out_pin:Out 55
+out_pin:Out 56
+out_pin:Out 57
+out_pin:Out 58
+out_pin:Out 59
+out_pin:Out 60
+out_pin:Out 61
+out_pin:Out 62
+out_pin:Out 63
+out_pin:Out 64
+
+@init
+// Without this, @init re-runs on every playback start and wipes runtime state.
+ext_noinit = 1;
+MAX_NODES = 4096;
+NUM_SRCS = 4;
+LUT_SIZE = 1024;
+LUT_MAX_U = 1.0;
+// Crossfade width grows with the distance to the nearest speaker: tight focus on a speaker,
+// smooth equal-power hand-over between speakers (never a hard switch, whatever the spread).
+FOCUS_C = 2.0;
+LUT_SCALE = LUT_SIZE / LUT_MAX_U;
+
+INV_LN10_20 = 0.11512925464970229;
+TWO_PI = 2 * $pi;
+PI = $pi;
+INV_SQRT2 = 0.7071067811865475;
+
+node_x = 0;          // 0..4095
+node_y = 4096;       // 4096..8191
+node_out_ch = 8192;  // 8192..12287
+ch_ms = 16384;       // 16384..20479
+ch_peak = 20480;     // 20480..24575
+
+lpf_z1 = 24576;      // 24576..28671
+lpf_z2 = 28672;      // 28672..32767
+lpf2_z1 = 32768;     // 32768..36863
+lpf2_z2 = 36864;     // 36864..40959
+
+src_cur_g = 45000;   // 45000..61383
+src_tgt_g = 65000;   // 65000..81383
+src_step_g = 85000;  // 85000..101383
+
+lut_buf = 105000;    // 105000..106024
+
+disp_lvl = 110000;   // 110000..114095 (gfx-only smoothed meter)
+node_map = 115000;   // 115000..119095 custom speaker -> output (0..63, -1 = off), saved via @serialize
+mon_gl = 120000;     // 120000..124095 stereo preview gain L per node
+mon_gr = 124100;     // 124100..128195 stereo preview gain R per node
+out_use = 128300;    // 128300..128363 (gfx only) speakers per output
+out_trim_db = 128400; // 128400..128463 per-output trim (dB), saved via @serialize
+out_trim_g = 128500;  // 128500..128563 per-output trim (linear), read by the audio thread
+dist_buf = 130000;    // 130000..134095 (audio only) source->speaker distances
+src_dmin = 134200;    // 134200..134203 nearest-speaker distance per source (audio writes, gfx reads)
+src_pk = 134210;      // 134210..134213 input peak per source (audio writes, gfx reads)
+src_cr = 134220;      // 134220..134223 (gfx only) source colour components
+src_cg = 134224;
+src_cb = 134228;
+
+// Free speaker layouts (standard formats / custom positions). Saved via serialize.
+free_x = 144000;      // 144000..144063 speaker x (-1 left .. 1 right)
+free_y = 144100;      // 144100..144163 speaker y (-1 front/top .. 1 rear/bottom)
+spk_lock = 144200;    // 144200..144263 1 = position locked
+pf_gmax = 145000;     // 145000..146680 (gfx only) pattern field: loudest speaker gain
+pf_gsel = 146700;     // 146700..148380 (gfx only) pattern field: focused speaker gain
+pf_dist = 148400;     // 148400..152495 (gfx only) scratch distances
+pt_x = 152600;        // (gfx only) marching-squares scratch
+pt_y = 152610;
+seg_buf = 153000;     // 153000..302999 (gfx only) contour segments, 5 values each
+SEG_MAX = 30000;
+// Panning-mode state (see law_a / law_g).
+dl_cur = 304000;      // 304000..320383 (audio) ripple delay per source/speaker (samples, gliding)
+dl_tgt = 320400;      // 320400..336783 (audio) ripple delay targets
+sc_rnd = 336800;      // 336800..353183 (audio) scatter lottery values
+df_a = 353200;        // 353200..369583 (audio) diffuse level from
+df_b = 369600;        // 369600..385983 (audio) diffuse level to
+tri_a = 386000;       // Delaunay triangles of a free layout (audio writes, gfx reads)
+tri_b = 386300;
+tri_c = 386600;
+ed_a = 387000;        // triangle / line edges (fallback outside the speaker hull)
+ed_b = 387800;
+srt = 388600;         // (audio) sort scratch
+srt_p = 388700;
+tj_x = 388800;        // (audio) jittered positions (breaks co-circular ties)
+tj_y = 388900;
+pf_w = 389000;        // 389000..393095 (gfx only) pattern weights
+sc_ph = 393200;       // 393200..393203 (audio) scatter clock
+df_ph = 393210;       // 393210..393213 (audio) diffuse clock
+snap_i = 393220;      // 393220..393223 (audio) speaker held by NEAREST
+mpar = 393230;        // 393230..393249 per-mode params A/B (saved), loaded into slider57/58
+rp_buf = 400000;      // 4 x RP_LEN (audio) ripple delay lines, one per source
+RP_LEN = 300000;      // 1.5 s at 192 kHz
+tri_n = 0; ed_n = 0; tri_dirty = 1; tri_rev = 0;
+rp_w = 0; rp_tail = 0; rp_was = 0;
+tsl_i = 0;
+loop(4 * MAX_NODES,
+  sc_rnd[tsl_i] = 0.001 + rand(1) * 0.999;
+  df_a[tsl_i] = rand(1)^2;
+  df_b[tsl_i] = rand(1)^2;
+  tsl_i += 1;
+);
+tsl_i = 0;
+loop(4, snap_i[tsl_i] = -1; sc_ph[tsl_i] = 0; df_ph[tsl_i] = 0; tsl_i += 1;);
+tsl_i = 0;
+loop(20, mpar[tsl_i] = 0.5; tsl_i += 1;);
+mpar[8] = 0.294; mpar[9] = 0.1;    // inverse distance: 6 dB/doubling, small blur
+mpar[12] = 0.5;  mpar[13] = 0;     // line: length 1.0, angle 0
+mpar[14] = 0.3;  mpar[15] = 0.5;   // ripple: 0.31 s across, 6 dB/doubling
+mpar[16] = 0.5;  mpar[17] = 0;     // scatter: ~3.9 Hz, 1 grain
+mpar[18] = 0.5;  mpar[19] = 0.6;   // diffuse: 0.2 Hz drift, 60 %
+PF_N = 40;            // pattern field is (PF_N + 1)^2 points
+
+lay_mode = 0;         // 0 = grid (cols x rows), 1 = free layout
+free_n = 4;
+lay_preset = 0;       // 0 grid, 1..14 built-in, 101..108 user slot, 99 custom
+lay_rev = 0;
+spk_move = 0;
+show_pat = 0;
+i = 0;
+loop(64, spk_lock[i] = 0; i += 1;);
+free_x[0] = -0.85; free_y[0] = -0.85;
+free_x[1] = 0.85;  free_y[1] = -0.85;
+free_x[2] = -0.85; free_y[2] = 0.85;
+free_x[3] = 0.85;  free_y[3] = 0.85;
+
+src_colors = 107000; // 107000..107003
+src_colors[0] = 0x00E5FF;
+src_colors[1] = 0xFFAB00;
+src_colors[2] = 0xFF4081;
+src_colors[3] = 0x76FF03;
+
+// Per-source trajectory parameters live in sliders; tsl_tab[s*6 + p] is the slider
+// index of param p (0 mode, 1 speed, 2 size, 3 ratio, 4 detail, 5 dir) for source s.
+// Read-only after init, so both threads may use it.
+tsl_tab = 107010;    // 107010..107033
+tsl_tab[0] = 15; tsl_tab[1] = 16; tsl_tab[2] = 24; tsl_tab[3] = 25; tsl_tab[4] = 28; tsl_tab[5] = 29;
+tsl_i = 6;
+loop(18, tsl_tab[tsl_i] = 32 + tsl_i; tsl_i += 1;);
+src_phase = 107040;  // 107040..107043 trajectory phase per source (written by audio thread)
+// Trajectory morph (audio thread writes, gfx reads mo_ux/mo_uy): when the shape changes, the
+// offset glides from where the source is to the new path instead of jumping.
+mo_fx = 107050;      // 107050..107053 morph start offset x
+mo_fy = 107054;      // 107054..107057 morph start offset y
+mo_ux = 107058;      // 107058..107061 trajectory offset in use x
+mo_uy = 107062;      // 107062..107065 trajectory offset in use y
+mo_p = 107066;       // 107066..107069 morph progress 0..1
+mo_sig = 107070;     // 107070..107073 shape signature (-1 = not seen yet)
+tsl_i = 0;
+loop(4, mo_p[tsl_i] = 1; mo_ux[tsl_i] = 0; mo_uy[tsl_i] = 0; mo_sig[tsl_i] = -1; tsl_i += 1;);
+
+// Audio-thread only. Grid mode: speaker number = grid position (i + 1, row-major).
+// Free mode: speakers come from free_x/free_y, auto map = base out + speaker index.
+// reset clears filter/meter state (only on structural changes, so moving a speaker is click-free).
+function apply_grid_dims(c_in, r_in, p_ord, off_in, reset) local(i, col, row, eff_col, fx, fy, logical_idx, mapped_ch, use_custom) (
+  use_custom = map_mode >= 0.5;
+  lay_free = lay_mode >= 0.5;
+  grid_cols = min(max(floor(c_in + 0.5), 2), 64);
+  grid_rows = min(max(floor(r_in + 0.5), 1), 64);
+  num_nodes = lay_free ? min(max(floor(free_n + 0.5), 1), 64) : grid_cols * grid_rows;
+  out_offset = min(max(floor(off_in + 0.5), 0), 63);
+
+  i = 0;
+  loop(num_nodes,
+    lay_free ? (
+      node_x[i] = min(max(free_x[i], -1), 1);
+      node_y[i] = min(max(free_y[i], -1), 1);
+      fx = (node_x[i] + 1) * 0.5;
+      logical_idx = i;
+    ) : (
+      col = i % grid_cols;
+      row = floor(i / grid_cols);
+      fx = grid_cols > 1 ? (col / (grid_cols - 1)) : 0.5;
+      fy = grid_rows > 1 ? (row / (grid_rows - 1)) : 0.5;
+      node_x[i] = -0.88 + fx * 1.76;
+      node_y[i] = -0.88 + fy * 1.76;
+      eff_col = (p_ord == 1 && (row & 1) == 1) ? (grid_cols - 1 - col) : col;
+      logical_idx = row * grid_cols + eff_col;
+    );
+    mapped_ch = use_custom ? floor(node_map[i] + 0.5) : out_offset + logical_idx;
+    node_out_ch[i] = (mapped_ch >= 0 && mapped_ch < 64) ? mapped_ch : -1;
+    mon_gl[i] = cos(fx * PI * 0.5);
+    mon_gr[i] = sin(fx * PI * 0.5);
+
+    reset ? (
+      ch_ms[i] = 0;
+      ch_peak[i] = 0;
+      lpf_z1[i] = 0;
+      lpf_z2[i] = 0;
+      lpf2_z1[i] = 0;
+      lpf2_z2[i] = 0;
+    );
+    i += 1;
+  );
+
+  last_cols = grid_cols;
+  last_rows = grid_rows;
+  last_order = p_ord;
+  last_offset = out_offset;
+  last_map_mode = use_custom;
+  last_lay_mode = lay_free;
+  last_free_n = lay_free ? num_nodes : last_free_n;
+  tri_dirty = 1;
+  geo_rev += 1;
+  gains_dirty = 1;
+);
+
+// map_rev / lay_rev are bumped by @gfx/@serialize whenever node_map / the layout changes.
+function sync_grid_from_sliders() local(c_now, r_now, o_now, off_now, m_now, rev_now, l_now, n_now, lr_now, structural) (
+  c_now = min(max(floor(grid_cols_s + 0.5), 2), 64);
+  r_now = min(max(floor(grid_rows_s + 0.5), 1), 64);
+  o_now = floor(patch_order + 0.5);
+  off_now = min(max(floor(out_offset_s + 0.5), 0), 63);
+  m_now = map_mode >= 0.5;
+  rev_now = map_rev;
+  l_now = lay_mode >= 0.5;
+  n_now = min(max(floor(free_n + 0.5), 1), 64);
+  lr_now = lay_rev;
+  (c_now != last_cols || r_now != last_rows || o_now != last_order || off_now != last_offset
+    || m_now != last_map_mode || rev_now != last_map_rev || l_now != last_lay_mode
+    || (l_now && n_now != last_free_n) || lr_now != last_lay_rev) ? (
+    structural = l_now != last_lay_mode || (l_now ? n_now != last_free_n : (c_now != last_cols || r_now != last_rows));
+    apply_grid_dims(c_now, r_now, o_now, off_now, structural);
+    last_map_rev = rev_now;
+    last_lay_rev = lr_now;
+  );
+);
+
+i = 0;
+loop(MAX_NODES,
+  node_map[i] = i < 64 ? i : -1;
+  node_out_ch[i] = -1;
+  ch_ms[i] = 0;
+  ch_peak[i] = 0;
+  lpf_z1[i] = 0;
+  lpf_z2[i] = 0;
+  lpf2_z1[i] = 0;
+  lpf2_z2[i] = 0;
+  i += 1;
+);
+
+s = 0;
+loop(NUM_SRCS,
+  i = 0;
+  loop(MAX_NODES,
+    idx = s * MAX_NODES + i;
+    src_cur_g[idx] = 0;
+    src_tgt_g[idx] = 0;
+    src_step_g[idx] = 0;
+    i += 1;
+  );
+  s += 1;
+);
+
+hpf_y1_0 = 0; hpf_y1_1 = 0; hpf_y1_2 = 0; hpf_y1_3 = 0;
+hpf_x1_0 = 0; hpf_x1_1 = 0; hpf_x1_2 = 0; hpf_x1_3 = 0;
+
+memset(src_phase, 0, NUM_SRCS);
+memset(out_trim_db, 0, 64);
+i = 0;
+loop(64, out_trim_g[i] = 1.0; i += 1;);
+drag_mode = 0;
+active_slider = 0;
+prev_cap = 0;
+last_click_time = -10;
+block_counter = 0;
+
+edit_target = 0;
+edit_buf = 0;
+edit_has_digit = 0;
+view_mode = 0;
+sel_spk = 0;
+map_rev = 0;
+last_map_rev = 0;
+last_map_mode = -1;
+br_slot = 0;
+last_lay_mode = -1;
+last_free_n = -1;
+last_lay_rev = 0;
+pf_valid = 0;
+pf_row = 0;
+pf_geo = -1;
+seg_n = 0;
+drag_spk = -1;
+br_pending = 0;
+br_seen = 0;
+br_alive = 0;
+br_t0 = 0;
+br_msg_col = 0x94A3B8;
+strcpy(#br_msg, "");
+
+gains_dirty = 1;
+filters_dirty = 1;
+lut_dirty = 1;
+last_hpf = -1;
+last_lpf = -1;
+last_rolloff = -1;
+last_cols = 8;
+last_rows = 8;
+last_order = 0;
+last_offset = 0;
+last_srate = -1;
+
+rms_coeff = exp(-1.0 / (max(srate, 44100) * 0.160));
+rms_inv = 1.0 - rms_coeff;
+peak_decay = exp(-1.0 / (max(srate, 44100) * 0.650));
+
+function set_hex(hex, alpha) (
+  gfx_r = ((hex >> 16) & 0xFF) / 255;
+  gfx_g = ((hex >> 8) & 0xFF) / 255;
+  gfx_b = (hex & 0xFF) / 255;
+  gfx_a = alpha;
+);
+
+function draw_box(x, y, w, h, hex, alpha) (
+  set_hex(hex, alpha);
+  gfx_rect(x, y, w, h);
+);
+
+function rebuild_lut() local(k, u) (
+  k = 0;
+  loop(LUT_SIZE + 1,
+    u = (k / LUT_SIZE) * LUT_MAX_U;
+    // Raised-cosine window: 1 at the source, exactly 0 at the edge of the spread radius,
+    // so speakers outside the spread are silent. Rolloff sharpens the peak.
+    lut_buf[k] = (0.5 + 0.5 * cos(PI * u)) ^ (rolloff * 0.5);
+    k += 1;
+  );
+  last_rolloff = rolloff;
+  lut_dirty = 0;
+  gains_dirty = 1;
+);
+
+function lut_eval(u) local(uc, fpos, idx, frac) (
+  uc = min(max(u, 0.0), LUT_MAX_U);
+  fpos = uc * LUT_SCALE;
+  idx = min(floor(fpos), LUT_SIZE - 1);
+  frac = fpos - idx;
+  lut_buf[idx] + frac * (lut_buf[idx + 1] - lut_buf[idx]);
+);
+
+function calc_filter_coeffs() local(sr_use, fc_hp, w_hp, fc_lp, w_lp, cos_w, sin_w, alpha, a0, inv_a0) (
+  sr_use = max(srate, 44100);
+  fc_hp = min(max(hpf_hz, 0.1), 25.0);
+  w_hp = TWO_PI * fc_hp / sr_use;
+  hpf_alpha = 1.0 / (1.0 + w_hp);
+
+  fc_lp = min(max(lpf_hz, 20.0), 100.0);
+  w_lp = TWO_PI * fc_lp / sr_use;
+  cos_w = cos(w_lp);
+  sin_w = sin(w_lp);
+  alpha = sin_w * 0.5 * INV_SQRT2;
+  a0 = 1.0 + alpha;
+  inv_a0 = 1.0 / a0;
+
+  lp_b0 = ((1.0 - cos_w) * 0.5) * inv_a0;
+  lp_b1 = (1.0 - cos_w) * inv_a0;
+  lp_b2 = lp_b0;
+  lp_a1 = (-2.0 * cos_w) * inv_a0;
+  lp_a2 = (1.0 - alpha) * inv_a0;
+
+  last_hpf = hpf_hz;
+  last_lpf = lpf_hz;
+  last_srate = srate;
+  filters_dirty = 0;
+);
+
+function get_src_base_x(s) (
+  s == 0 ? slider2 : (s == 1 ? slider5 : (s == 2 ? slider8 : slider11));
+);
+function get_src_base_y(s) (
+  s == 0 ? slider3 : (s == 1 ? slider6 : (s == 2 ? slider9 : slider12));
+);
+function get_src_spr(s) local(sp) (
+  sp = s == 0 ? slider4 : (s == 1 ? slider7 : (s == 2 ? slider10 : slider13));
+  min(max(sp, 0.01), 1.5);
+);
+
+function set_src_base_xy_no_auto(s, nx, ny) (
+  nx = min(max(nx, -1.0), 1.0);
+  ny = min(max(ny, -1.0), 1.0);
+  s == 0 ? (slider2 = nx; slider3 = ny;);
+  s == 1 ? (slider5 = nx; slider6 = ny;);
+  s == 2 ? (slider8 = nx; slider9 = ny;);
+  s == 3 ? (slider11 = nx; slider12 = ny;);
+  gains_dirty = 1;
+);
+
+function commit_src_base_xy(s) (
+  s == 0 ? (slider_automate(slider2); slider_automate(slider3););
+  s == 1 ? (slider_automate(slider5); slider_automate(slider6););
+  s == 2 ? (slider_automate(slider8); slider_automate(slider9););
+  s == 3 ? (slider_automate(slider11); slider_automate(slider12););
+);
+
+function set_src_spr_no_auto(s, sp) (
+  sp = min(max(sp, 0.01), 1.5);
+  s == 0 ? slider4 = sp;
+  s == 1 ? slider7 = sp;
+  s == 2 ? slider10 = sp;
+  s == 3 ? slider13 = sp;
+  gains_dirty = 1;
+);
+
+function commit_src_spr(s) (
+  s == 0 ? slider_automate(slider4);
+  s == 1 ? slider_automate(slider7);
+  s == 2 ? slider_automate(slider10);
+  s == 3 ? slider_automate(slider13);
+);
+
+// @gfx runs on its own thread concurrently with @block/@sample, and EEL2
+// function params/locals are shared static storage. So the trajectory math
+// exists twice: traj_eval_audio (audio thread only) and traj_eval_gfx (UI only).
+// Keep both bodies identical. Shapes are seamless loops over ph = 0..1:
+//   1 Orbit, 2 Spiral (det turns), 3 Raster scan (det lines), 4 Lissajous (det:det+1),
+//   5 H-Line, 6 V-Line, 7 Figure 8, 8 Rose (k = det), 9 Square, 10 Star (det+3 points),
+//   11 Wander (det = complexity).
+function traj_eval_audio(ph, t_mode, t_sz, t_rat, t_det)
+  local(ang, tri, rad, rat, det, q, seg, f, ux, uy, n, a0, a1, r0, r1) (
+  rat = min(max(t_rat, 0.25), 2.5);
+  det = min(max(floor(t_det + 0.5), 1), 8);
+  ang = ph * TWO_PI;
+  tri = 1.0 - abs(2.0 * ph - 1.0);
+  ux = 0;
+  uy = 0;
+  t_mode == 1 ? (
+    ux = cos(ang);
+    uy = sin(ang);
+  ) : t_mode == 2 ? (
+    rad = 0.2 + 0.8 * tri;
+    ux = cos(ang * det) * rad;
+    uy = sin(ang * det) * rad;
+  ) : t_mode == 3 ? (
+    ux = sin(ang * det);
+    uy = 2.0 * tri - 1.0;
+  ) : t_mode == 4 ? (
+    ux = sin(ang * det);
+    uy = sin(ang * (det + 1));
+  ) : t_mode == 5 ? (
+    ux = sin(ang);
+  ) : t_mode == 6 ? (
+    uy = sin(ang);
+  ) : t_mode == 7 ? (
+    // Figure 8: lemniscate of Bernoulli
+    q = 1.0 + sin(ang) * sin(ang);
+    ux = cos(ang) / q;
+    uy = 1.4 * sin(ang) * cos(ang) / q;
+  ) : t_mode == 8 ? (
+    // Rose: r = cos(k * theta)
+    rad = cos(det * ang);
+    ux = rad * cos(ang);
+    uy = rad * sin(ang);
+  ) : t_mode == 9 ? (
+    // Square: constant-speed walk around the perimeter
+    q = ph * 4.0;
+    seg = floor(q);
+    f = q - seg;
+    seg = seg % 4;
+    seg == 0 ? (ux = -1 + 2 * f; uy = -1;)
+    : seg == 1 ? (ux = 1; uy = -1 + 2 * f;)
+    : seg == 2 ? (ux = 1 - 2 * f; uy = 1;)
+    : (ux = -1; uy = 1 - 2 * f;);
+  ) : t_mode == 10 ? (
+    // Star: det+3 points, straight edges between outer and inner vertices
+    n = det + 3;
+    q = ph * 2 * n;
+    seg = floor(q);
+    f = q - seg;
+    a0 = seg * PI / n - PI * 0.5;
+    a1 = a0 + PI / n;
+    r0 = (seg & 1) ? 0.42 : 1.0;
+    r1 = (seg & 1) ? 1.0 : 0.42;
+    ux = r0 * cos(a0) + (r1 * cos(a1) - r0 * cos(a0)) * f;
+    uy = r0 * sin(a0) + (r1 * sin(a1) - r0 * sin(a0)) * f;
+  ) : t_mode == 11 ? (
+    // Wander: organic drift; integer harmonics keep the loop seamless
+    ux = 0.55 * sin(ang + 0.3) + 0.30 * sin(3 * ang + 1.7) + 0.15 * sin((det + 3) * ang + 0.4);
+    uy = 0.55 * sin(2 * ang + 2.1) + 0.30 * cos(5 * ang + 0.6) + 0.15 * cos((det + 4) * ang + 1.3);
+  );
+  a_tx = ux * t_sz * rat;
+  a_ty = uy * t_sz / rat;
+);
+
+function traj_eval_gfx(ph, t_mode, t_sz, t_rat, t_det)
+  local(ang, tri, rad, rat, det, q, seg, f, ux, uy, n, a0, a1, r0, r1) (
+  rat = min(max(t_rat, 0.25), 2.5);
+  det = min(max(floor(t_det + 0.5), 1), 8);
+  ang = ph * TWO_PI;
+  tri = 1.0 - abs(2.0 * ph - 1.0);
+  ux = 0;
+  uy = 0;
+  t_mode == 1 ? (
+    ux = cos(ang);
+    uy = sin(ang);
+  ) : t_mode == 2 ? (
+    rad = 0.2 + 0.8 * tri;
+    ux = cos(ang * det) * rad;
+    uy = sin(ang * det) * rad;
+  ) : t_mode == 3 ? (
+    ux = sin(ang * det);
+    uy = 2.0 * tri - 1.0;
+  ) : t_mode == 4 ? (
+    ux = sin(ang * det);
+    uy = sin(ang * (det + 1));
+  ) : t_mode == 5 ? (
+    ux = sin(ang);
+  ) : t_mode == 6 ? (
+    uy = sin(ang);
+  ) : t_mode == 7 ? (
+    // Figure 8: lemniscate of Bernoulli
+    q = 1.0 + sin(ang) * sin(ang);
+    ux = cos(ang) / q;
+    uy = 1.4 * sin(ang) * cos(ang) / q;
+  ) : t_mode == 8 ? (
+    // Rose: r = cos(k * theta)
+    rad = cos(det * ang);
+    ux = rad * cos(ang);
+    uy = rad * sin(ang);
+  ) : t_mode == 9 ? (
+    // Square: constant-speed walk around the perimeter
+    q = ph * 4.0;
+    seg = floor(q);
+    f = q - seg;
+    seg = seg % 4;
+    seg == 0 ? (ux = -1 + 2 * f; uy = -1;)
+    : seg == 1 ? (ux = 1; uy = -1 + 2 * f;)
+    : seg == 2 ? (ux = 1 - 2 * f; uy = 1;)
+    : (ux = -1; uy = 1 - 2 * f;);
+  ) : t_mode == 10 ? (
+    // Star: det+3 points, straight edges between outer and inner vertices
+    n = det + 3;
+    q = ph * 2 * n;
+    seg = floor(q);
+    f = q - seg;
+    a0 = seg * PI / n - PI * 0.5;
+    a1 = a0 + PI / n;
+    r0 = (seg & 1) ? 0.42 : 1.0;
+    r1 = (seg & 1) ? 1.0 : 0.42;
+    ux = r0 * cos(a0) + (r1 * cos(a1) - r0 * cos(a0)) * f;
+    uy = r0 * sin(a0) + (r1 * sin(a1) - r0 * sin(a0)) * f;
+  ) : t_mode == 11 ? (
+    // Wander: organic drift; integer harmonics keep the loop seamless
+    ux = 0.55 * sin(ang + 0.3) + 0.30 * sin(3 * ang + 1.7) + 0.15 * sin((det + 3) * ang + 0.4);
+    uy = 0.55 * sin(2 * ang + 2.1) + 0.30 * cos(5 * ang + 0.6) + 0.15 * cos((det + 4) * ang + 1.3);
+  );
+  g_tx = ux * t_sz * rat;
+  g_ty = uy * t_sz / rat;
+);
+
+// Gain law of the panning modes. Writes un-normalized weights to wb[0..num_nodes-1] and
+// returns their sum of squares. Audio-thread copy (function locals are not thread-safe in EEL2).
+function law_a(ex, ey, spr, md, pa, pb, wb)
+  local(i, dx, dy, d, dmin, near, w, ssq, inv, ux, uy, hl, t, a_ex, blur2, inv2, fc, fr, c0, r0,
+        tx, ty, n00, k, ta, tb, tc, den, l1, l2, l3, found, bd, be, bt, ea, eb, vx, vy, ll) (
+  md == 6 ? (
+    hl = pa;
+    ux = cos(pb * PI);
+    uy = sin(pb * PI);
+  );
+  dmin = 100;
+  near = 0;
+  i = 0;
+  loop(num_nodes,
+    dx = node_x[i] - ex;
+    dy = node_y[i] - ey;
+    md == 6 ? (
+      // LINE / BAR: distance to a segment through the source.
+      t = min(max(dx * ux + dy * uy, -hl), hl);
+      dx -= t * ux;
+      dy -= t * uy;
+    );
+    d = sqrt(dx * dx + dy * dy);
+    dist_buf[i] = d;
+    d < dmin ? (dmin = d; near = i;);
+    i += 1;
+  );
+  law_near_a = near;
+  law_dmin_a = dmin;
+  ssq = 0;
+  (md == 2 || md == 3) ? (
+    i = 0;
+    loop(num_nodes, wb[i] = 0; i += 1;);
+    md == 3 ? (
+      wb[near] = 1;
+    ) : !lay_free ? (
+      // VBAP on a grid: each cell is split into two triangles; barycentric weights,
+      // sqrt for constant power. Continuous everywhere, at most 3 speakers.
+      fc = min(max((ex + 0.88) / 1.76, 0), 1) * (grid_cols - 1);
+      c0 = min(floor(fc), grid_cols - 2);
+      tx = fc - c0;
+      grid_rows < 2 ? (
+        wb[c0] = sqrt(1 - tx);
+        wb[c0 + 1] = sqrt(tx);
+      ) : (
+        fr = min(max((ey + 0.88) / 1.76, 0), 1) * (grid_rows - 1);
+        r0 = min(floor(fr), grid_rows - 2);
+        ty = fr - r0;
+        n00 = r0 * grid_cols + c0;
+        tx >= ty ? (
+          wb[n00] = sqrt(1 - tx);
+          wb[n00 + 1] = sqrt(tx - ty);
+          wb[n00 + 1 + grid_cols] = sqrt(ty);
+        ) : (
+          wb[n00] = sqrt(1 - ty);
+          wb[n00 + grid_cols] = sqrt(ty - tx);
+          wb[n00 + 1 + grid_cols] = sqrt(tx);
+        );
+      );
+    ) : (
+      // VBAP on a free layout: Delaunay triangle containing the source.
+      found = 0;
+      k = 0;
+      loop(tri_n,
+        !found ? (
+          ta = tri_a[k]; tb = tri_b[k]; tc = tri_c[k];
+          den = (node_y[tb] - node_y[tc]) * (node_x[ta] - node_x[tc]) + (node_x[tc] - node_x[tb]) * (node_y[ta] - node_y[tc]);
+          abs(den) > 0.0000001 ? (
+            l1 = ((node_y[tb] - node_y[tc]) * (ex - node_x[tc]) + (node_x[tc] - node_x[tb]) * (ey - node_y[tc])) / den;
+            l2 = ((node_y[tc] - node_y[ta]) * (ex - node_x[tc]) + (node_x[ta] - node_x[tc]) * (ey - node_y[tc])) / den;
+            l3 = 1 - l1 - l2;
+            (l1 >= -0.000001 && l2 >= -0.000001 && l3 >= -0.000001) ? (
+              found = 1;
+              wb[ta] = sqrt(max(l1, 0));
+              wb[tb] = sqrt(max(l2, 0));
+              wb[tc] = sqrt(max(l3, 0));
+            );
+          );
+        );
+        k += 1;
+      );
+      !found ? (
+        // Outside the speaker hull (or a line layout): pairwise on the nearest edge.
+        bd = 1000; be = -1; bt = 0;
+        k = 0;
+        loop(ed_n,
+          ea = ed_a[k]; eb = ed_b[k];
+          vx = node_x[eb] - node_x[ea];
+          vy = node_y[eb] - node_y[ea];
+          ll = vx * vx + vy * vy;
+          t = ll > 0.0000001 ? min(max(((ex - node_x[ea]) * vx + (ey - node_y[ea]) * vy) / ll, 0), 1) : 0;
+          dx = node_x[ea] + t * vx - ex;
+          dy = node_y[ea] + t * vy - ey;
+          d = dx * dx + dy * dy;
+          d < bd ? (bd = d; be = k; bt = t;);
+          k += 1;
+        );
+        be >= 0 ? (
+          wb[ed_a[be]] = sqrt(1 - bt);
+          wb[ed_b[be]] = sqrt(bt);
+        ) : (
+          wb[near] = 1;
+        );
+      );
+    );
+    ssq = 1;
+  ) : (
+    inv = md == 1 ? 1 / max(ring_band_g, 0.01) : 1 / (spr + FOCUS_C * dmin);
+    (md == 4 || md == 7) ? (
+      // DBAP 1/d^a: rolloff in dB per doubling of distance, relative to the nearest speaker.
+      a_ex = (md == 4 ? 1 + pa * 17 : pb * 12) / 6.0206;
+      blur2 = md == 4 ? (pb * 0.5)^2 + 0.0001 : 0.0025;
+      t = dmin * dmin + blur2;
+    );
+    inv2 = 1 / (2 * (0.5 * spr)^2);
+    i = 0;
+    loop(num_nodes,
+      d = dist_buf[i];
+      w = md == 1 ? lut_eval(abs(d - spr) * inv)
+        : (md == 4 || md == 7) ? ((d * d + blur2) / t)^(-0.5 * a_ex)
+        : md == 5 ? exp(-(d * d - dmin * dmin) * inv2)
+        : lut_eval((d - dmin) * inv);
+      w < 0.001 ? w = 0;
+      wb[i] = w;
+      ssq += w * w;
+      i += 1;
+    );
+    (ssq <= 0.000001 && num_nodes > 0) ? (wb[near] = 1; ssq = 1;);
+  );
+  ssq;
+);
+
+// Audio thread, VBAP on free layouts: Delaunay triangulation (brute force, n <= 64, only when
+// the layout changed). Tiny deterministic jitter breaks ties of co-circular speakers (squares),
+// so the triangles never overlap and the weights stay continuous.
+function build_tris() local(n, i, j, k, m, ax, ay, bx, by, cx, cy, d, ux, uy, r2, ok, a2, l2m, far, bd, dx, dy, t, kk) (
+  n = num_nodes;
+  tri_n = 0;
+  ed_n = 0;
+  i = 0;
+  loop(n,
+    tj_x[i] = node_x[i] + 0.00001 * ((i * 7) % 11);
+    tj_y[i] = node_y[i] + 0.00001 * ((i * 13) % 17);
+    i += 1;
+  );
+  i = 0;
+  loop(max(n - 2, 0),
+    j = i + 1;
+    loop(max(n - 2 - i, 0),
+      k = j + 1;
+      loop(max(n - 1 - j, 0),
+        ax = tj_x[i]; ay = tj_y[i];
+        bx = tj_x[j]; by = tj_y[j];
+        cx = tj_x[k]; cy = tj_y[k];
+        a2 = abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+        l2m = max(max((bx - ax)^2 + (by - ay)^2, (cx - bx)^2 + (cy - by)^2), (ax - cx)^2 + (ay - cy)^2);
+        // Skip slivers (near-collinear speakers): those are handled as pairs on the edges.
+        a2 > 0.02 * l2m && l2m > 0.0000001 ? (
+          d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+          ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d;
+          uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d;
+          r2 = (ax - ux)^2 + (ay - uy)^2;
+          ok = 1;
+          m = 0;
+          while (
+            (m != i && m != j && m != k && (tj_x[m] - ux)^2 + (tj_y[m] - uy)^2 < r2) ? ok = 0;
+            m += 1;
+            ok && m < n;
+          );
+          (ok && tri_n < 250) ? (
+            tri_a[tri_n] = i; tri_b[tri_n] = j; tri_c[tri_n] = k;
+            ed_a[ed_n] = i; ed_b[ed_n] = j;
+            ed_a[ed_n + 1] = j; ed_b[ed_n + 1] = k;
+            ed_a[ed_n + 2] = k; ed_b[ed_n + 2] = i;
+            ed_n += 3;
+            tri_n += 1;
+          );
+        );
+        k += 1;
+      );
+      j += 1;
+    );
+    i += 1;
+  );
+  tri_n == 0 && n >= 2 ? (
+    // Line-like layout: chain the speakers in order along their main direction.
+    far = 0; bd = -1;
+    i = 0;
+    loop(n,
+      dx = node_x[i] - node_x[0]; dy = node_y[i] - node_y[0];
+      dx * dx + dy * dy > bd ? (bd = dx * dx + dy * dy; far = i;);
+      i += 1;
+    );
+    dx = node_x[far] - node_x[0]; dy = node_y[far] - node_y[0];
+    i = 0;
+    loop(n,
+      srt[i] = i;
+      srt_p[i] = (node_x[i] - node_x[0]) * dx + (node_y[i] - node_y[0]) * dy;
+      i += 1;
+    );
+    i = 1;
+    loop(n - 1,
+      kk = srt[i]; t = srt_p[kk];
+      j = i - 1;
+      while (
+        (j >= 0 && srt_p[srt[j]] > t) ? (srt[j + 1] = srt[j]; j -= 1; ok = 1;) : ok = 0;
+        ok;
+      );
+      srt[j + 1] = kk;
+      i += 1;
+    );
+    i = 0;
+    loop(n - 1,
+      ed_a[ed_n] = srt[i]; ed_b[ed_n] = srt[i + 1];
+      ed_n += 1;
+      i += 1;
+    );
+  );
+  tri_dirty = 0;
+  tri_rev += 1;
+);
+
+// UI-thread only: effective source position -> g_ex / g_ey.
+function get_eff_xy(s) (
+  // Same offset the audio is panning with (includes the morph between shapes).
+  g_ex = get_src_base_x(s) + mo_ux[s];
+  g_ey = get_src_base_y(s) + mo_uy[s];
+  g_ex = min(max(g_ex, -1.0), 1.0);
+  g_ey = min(max(g_ey, -1.0), 1.0);
+);
+
+// Audio thread: linear-interpolated read of a ripple delay line, di samples back.
+function rp_read(base, di) local(p, ri, rf, ri2) (
+  p = rp_w - di;
+  p < 0 ? p += RP_LEN;
+  ri = floor(p);
+  rf = p - ri;
+  ri2 = ri + 1;
+  ri2 >= RP_LEN ? ri2 = 0;
+  base[ri] + (base[ri2] - base[ri]) * rf;
+);
+
+// Audio-thread only (called from @init/@block). Must not call UI helpers.
+function update_gains() local(s, i, bx, by, ph_d, ex, ey, spr, inv_spr, dx, dy, dist, metric, w, sum_sq, norm, master_lin, ring_band, inv_band, idx, active_n, tb, sp_x, sp_y, r_min, x_lim, y_lim, near_i, near_d, mo_e,
+  md, wb, k, rb, bi, bs, e, amt, la, lb, dl, t) (
+  md = min(max(floor(ring_mode + 0.5), 0), 9);
+  md == 2 && lay_free && tri_dirty ? build_tris();
+  master_lin = exp(master_db * INV_LN10_20);
+  active_n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+  // Speaker spacing (used for the ring width). Free layouts use the whole arena.
+  sp_x = 1.76 / max(grid_cols - 1, 1);
+  sp_y = grid_rows > 1 ? 1.76 / (grid_rows - 1) : 0;
+  r_min = max(sp_x, sp_y);
+  x_lim = lay_free ? 1.0 : 0.88;
+  y_lim = lay_free ? 1.0 : (grid_rows > 1 ? 0.88 : 0);
+  ring_band = lay_free ? 0.2 : max(0.14, r_min * 0.5);
+  ring_band_g = ring_band;
+  inv_band = 1.0 / ring_band;
+
+  s = 0;
+  loop(NUM_SRCS,
+    s == 0 ? (bx = slider2; by = slider3; spr = slider4;)
+    : s == 1 ? (bx = slider5; by = slider6; spr = slider7;)
+    : s == 2 ? (bx = slider8; by = slider9; spr = slider10;)
+    : (bx = slider11; by = slider12; spr = slider13;);
+    tb = s * 6;
+    a_tx = 0;
+    a_ty = 0;
+    (s < active_n && slider(tsl_tab[tb]) > 0) ? (
+      ph_d = slider(tsl_tab[tb + 5]) >= 0.5 ? 1.0 - src_phase[s] : src_phase[s];
+      traj_eval_audio(ph_d, slider(tsl_tab[tb]), slider(tsl_tab[tb + 2]), slider(tsl_tab[tb + 3]), slider(tsl_tab[tb + 4]));
+    );
+    // Morph: smoothstep crossfade from the old offset to the (still moving) new path.
+    mo_p[s] < 1 ? (
+      mo_e = mo_p[s] * mo_p[s] * (3 - 2 * mo_p[s]);
+      a_tx = mo_fx[s] + (a_tx - mo_fx[s]) * mo_e;
+      a_ty = mo_fy[s] + (a_ty - mo_fy[s]) * mo_e;
+    );
+    mo_ux[s] = a_tx;
+    mo_uy[s] = a_ty;
+    bx += a_tx;
+    by += a_ty;
+    // Panning happens inside the speaker area; outside it the source sticks to the edge.
+    ex = min(max(bx, -x_lim), x_lim);
+    ey = min(max(by, -y_lim), y_lim);
+    spr = min(max(spr, 0.01), 1.5);
+    wb = src_tgt_g + s * MAX_NODES;
+    sum_sq = 0;
+    s < active_n ? (
+      sum_sq = law_a(ex, ey, spr, md, mode_pa, mode_pb, wb);
+      near_i = law_near_a;
+      near_d = law_dmin_a;
+
+      md == 3 ? (
+        // NEAREST: hold the current speaker until another one is clearly closer (no chatter).
+        k = snap_i[s];
+        (k < 0 || k >= num_nodes) ? k = near_i;
+        dist_buf[near_i] < dist_buf[k] - 0.02 ? k = near_i;
+        snap_i[s] = k;
+        wb[near_i] = 0;
+        wb[k] = 1;
+        sum_sq = 1;
+      ) : md == 8 ? (
+        // SCATTER: pick N speakers inside the spread, weighted lottery (re-drawn by the clock).
+        rb = sc_rnd + s * MAX_NODES;
+        k = 1 + floor(mode_pb * 5 + 0.5);
+        loop(k,
+          bi = -1; bs = 0;
+          i = 0;
+          loop(num_nodes,
+            t = wb[i] * rb[i];
+            t > bs ? (bs = t; bi = i;);
+            i += 1;
+          );
+          bi >= 0 ? rb[bi] = -rb[bi];
+        );
+        sum_sq = 0;
+        i = 0;
+        loop(num_nodes,
+          rb[i] < 0 ? (rb[i] = -rb[i]; sum_sq += wb[i] * wb[i];) : wb[i] = 0;
+          i += 1;
+        );
+        sum_sq <= 0.000001 ? (wb[near_i] = 1; sum_sq = 1;);
+      ) : md == 9 ? (
+        // DIFFUSE: the focused blob blended with slowly drifting random levels on all speakers.
+        e = df_ph[s];
+        e = e * e * (3 - 2 * e);
+        amt = min(max(mode_pb, 0), 1);
+        la = df_a + s * MAX_NODES;
+        lb = df_b + s * MAX_NODES;
+        sum_sq = 0;
+        i = 0;
+        loop(num_nodes,
+          t = (1 - amt) * wb[i] + amt * (0.05 + 0.95 * (la[i] + (lb[i] - la[i]) * e));
+          wb[i] = t;
+          sum_sq += t * t;
+          i += 1;
+        );
+      );
+
+      md == 7 ? (
+        // RIPPLE: every speaker hears the source later the further away it is.
+        t = (0.02 + mode_pa * 0.98) * 0.5 * max(srate, 8000);
+        dl = dl_tgt + s * MAX_NODES;
+        i = 0;
+        loop(num_nodes,
+          dl[i] = min(dist_buf[i] * t, RP_LEN - 4);
+          i += 1;
+        );
+      );
+    ) : (
+      i = 0;
+      loop(num_nodes, wb[i] = 0; i += 1;);
+      near_d = 0;
+    );
+    src_dmin[s] = near_d;
+
+    norm = (s < active_n && sum_sq > 0.000001) ? (master_lin / sqrt(sum_sq)) : 0;
+    i = 0;
+    loop(num_nodes,
+      wb[i] *= norm;
+      i += 1;
+    );
+
+    s += 1;
+  );
+
+  gains_dirty = 0;
+);
+
+// ---- Per-source trajectory access for the selected source (UI thread only) ----
+function load_traj_ui() local(tb) (
+  tb = active_src * 6;
+  g_tm   = floor(slider(tsl_tab[tb]) + 0.5);
+  g_tsp  = slider(tsl_tab[tb + 1]);
+  g_tsz  = slider(tsl_tab[tb + 2]);
+  g_trat = slider(tsl_tab[tb + 3]);
+  g_tdet = slider(tsl_tab[tb + 4]);
+  g_tdir = slider(tsl_tab[tb + 5]) >= 0.5;
+  g_tph  = g_tdir ? 1.0 - src_phase[active_src] : src_phase[active_src];
+);
+
+function set_traj(prm, v) (
+  slider(tsl_tab[active_src * 6 + prm]) = v;
+  gains_dirty = 1;
+  load_traj_ui();
+);
+
+function automate_traj(prm) (
+  slider_automate(2 ^ (tsl_tab[active_src * 6 + prm] - 1));
+);
+
+// ---- Per-output trim (UI thread writes, audio thread reads out_trim_g) ----
+function set_out_trim(ch, db) (
+  ch >= 0 && ch < 64 ? (
+    out_trim_db[ch] = min(max(db, -24), 12);
+    out_trim_g[ch] = exp(out_trim_db[ch] * INV_LN10_20);
+  );
+);
+
+// ---- Panning modes (UI thread) ----
+function law_name(md) (
+  md == 0 ? strcpy(#law_lbl, "SOLID DBAP")
+  : md == 1 ? strcpy(#law_lbl, "RING WAVE")
+  : md == 2 ? strcpy(#law_lbl, "VBAP (PAIRWISE)")
+  : md == 3 ? strcpy(#law_lbl, "NEAREST (SNAP)")
+  : md == 4 ? strcpy(#law_lbl, "INVERSE DISTANCE")
+  : md == 5 ? strcpy(#law_lbl, "GAUSSIAN FOCUS")
+  : md == 6 ? strcpy(#law_lbl, "LINE / BAR")
+  : md == 7 ? strcpy(#law_lbl, "RIPPLE")
+  : md == 8 ? strcpy(#law_lbl, "SCATTER")
+  : strcpy(#law_lbl, "DIFFUSE");
+);
+
+// Each mode remembers its own A/B params; the active pair lives in slider57/58.
+function set_law_mode(nm) local(old) (
+  nm = min(max(floor(nm + 0.5), 0), 9);
+  old = min(max(floor(ring_mode + 0.5), 0), 9);
+  mpar[old * 2] = mode_pa;
+  mpar[old * 2 + 1] = mode_pb;
+  ring_mode = nm;
+  mode_pa = mpar[nm * 2];
+  mode_pb = mpar[nm * 2 + 1];
+  slider_automate(slider14);
+  slider_automate(slider57);
+  slider_automate(slider58);
+  gains_dirty = 1;
+);
+
+function law_short(md) (
+  md == 0 ? strcpy(#law_sh, "SOLID")
+  : md == 1 ? strcpy(#law_sh, "RING")
+  : md == 2 ? strcpy(#law_sh, "VBAP")
+  : md == 3 ? strcpy(#law_sh, "NEAREST")
+  : md == 4 ? strcpy(#law_sh, "INVERSE")
+  : md == 5 ? strcpy(#law_sh, "GAUSS")
+  : md == 6 ? strcpy(#law_sh, "LINE")
+  : md == 7 ? strcpy(#law_sh, "RIPPLE")
+  : md == 8 ? strcpy(#law_sh, "SCATTER")
+  : strcpy(#law_sh, "DIFFUSE");
+);
+
+function law_desc(md) (
+  md == 0 ? strcpy(#law_ds, "SOLID DBAP: smooth blob, SPREAD = size")
+  : md == 1 ? strcpy(#law_ds, "RING: ring at the SPREAD radius")
+  : md == 2 ? strcpy(#law_ds, "VBAP: sharpest, only 2-3 speakers")
+  : md == 3 ? strcpy(#law_ds, "NEAREST: one speaker, snaps with a fade")
+  : md == 4 ? strcpy(#law_ds, "INVERSE: classic DBAP, dB per doubling")
+  : md == 5 ? strcpy(#law_ds, "GAUSSIAN: soft round focus, SPREAD = size")
+  : md == 6 ? strcpy(#law_ds, "LINE / BAR: a wall of vibration")
+  : md == 7 ? strcpy(#law_ds, "RIPPLE: pulses travel out  (CPU heavy)")
+  : md == 8 ? strcpy(#law_ds, "SCATTER: random grains near the source")
+  : strcpy(#law_ds, "DIFFUSE: drifting bed on all  (CPU heavy)");
+);
+
+// Modes whose cost grows with the speaker count (flagged in the UI).
+function law_heavy(md) ( md == 7 || md == 9; );
+function law_heavy_now(md, n_src) (
+  md == 7 ? num_nodes * n_src >= 512
+  : md == 9 ? (mode_pb > 0.3 && num_nodes >= 256)
+  : 0;
+);
+
+// Label (with the real-unit value) of mode param A / B -> #pa_lbl / #pb_lbl. Returns 1 if used.
+function law_param_labels(md) (
+  md == 4 ? (
+    sprintf(#pa_lbl, "ROLLOFF  %.1f dB/2x", 1 + mode_pa * 17);
+    sprintf(#pb_lbl, "BLUR  %.2f", mode_pb * 0.5);
+    1;
+  ) : md == 6 ? (
+    sprintf(#pa_lbl, "LENGTH  %.2f", mode_pa * 2);
+    sprintf(#pb_lbl, "ANGLE  %.0f deg", mode_pb * 180);
+    1;
+  ) : md == 7 ? (
+    sprintf(#pa_lbl, "WAVE TIME  %.2f s", 0.02 + mode_pa * 0.98);
+    sprintf(#pb_lbl, "FALLOFF  %.1f dB/2x", mode_pb * 12);
+    1;
+  ) : md == 8 ? (
+    sprintf(#pa_lbl, "RATE  %.1f Hz", 0.5 * 60^mode_pa);
+    sprintf(#pb_lbl, "GRAINS  %d", 1 + floor(mode_pb * 5 + 0.5));
+    1;
+  ) : md == 9 ? (
+    sprintf(#pa_lbl, "DRIFT  %.2f Hz", 0.02 * 100^mode_pa);
+    sprintf(#pb_lbl, "AMOUNT  %.0f %%", mode_pb * 100);
+    1;
+  ) : (
+    md == 0 ? strcpy(#pa_lbl, "Smooth blob: SPREAD sets the size.")
+    : md == 1 ? strcpy(#pa_lbl, "Ring at the SPREAD radius around the source.")
+    : md == 2 ? strcpy(#pa_lbl, "Sharpest point: only the 2-3 surrounding speakers.")
+    : md == 3 ? strcpy(#pa_lbl, "One speaker at a time, short fade when it snaps.")
+    : strcpy(#pa_lbl, "Soft round focus: SPREAD sets the size.");
+    0;
+  );
+);
+
+function apply_slider_val(s_id, v) (
+  s_id == 212 ? (mode_pa = v; gains_dirty = 1;);
+  s_id == 213 ? (mode_pb = v; gains_dirty = 1;);
+  s_id == 210 ? set_out_trim(trim_ch, floor(v * 2 + 0.5) * 0.5);
+  s_id == 201 ? set_src_spr_no_auto(active_src, v);
+  s_id == 202 ? set_traj(1, v);
+  s_id == 203 ? (hpf_hz = v; filters_dirty = 1;);
+  s_id == 204 ? (lpf_hz = v; filters_dirty = 1;);
+  s_id == 205 ? (rolloff = v; lut_dirty = 1;);
+  s_id == 206 ? (master_db = v; gains_dirty = 1;);
+  s_id == 207 ? set_traj(2, v);
+  s_id == 208 ? set_traj(3, v);
+  s_id == 209 ? set_traj(4, v);
+  s_id == 211 ? morph_time = v;
+);
+
+function commit_slider_val(s_id) (
+  s_id == 212 ? slider_automate(slider57);
+  s_id == 213 ? slider_automate(slider58);
+  s_id == 210 ? sliderchange(-1);
+  s_id == 201 ? commit_src_spr(active_src);
+  s_id == 202 ? automate_traj(1);
+  s_id == 203 ? slider_automate(slider17);
+  s_id == 204 ? slider_automate(slider18);
+  s_id == 205 ? slider_automate(slider19);
+  s_id == 206 ? slider_automate(slider20);
+  s_id == 207 ? automate_traj(2);
+  s_id == 208 ? automate_traj(3);
+  s_id == 209 ? automate_traj(4);
+  s_id == 211 ? slider_automate(slider56);
+);
+
+// ---- Speaker map helpers (UI thread only) ----
+function gfx_auto_ch(i) local(col, row, eff_col, ch) (
+  lay_mode >= 0.5 ? (
+    ch = min(max(floor(out_offset_s + 0.5), 0), 63) + i;
+  ) : (
+    col = i % grid_cols;
+    row = floor(i / grid_cols);
+    eff_col = (floor(patch_order + 0.5) == 1 && (row & 1) == 1) ? (grid_cols - 1 - col) : col;
+    ch = min(max(floor(out_offset_s + 0.5), 0), 63) + row * grid_cols + eff_col;
+  );
+  ch < 64 ? ch : -1;
+);
+
+// Output (0..63, -1 = off) the speaker currently uses, computed on the UI side.
+function disp_ch(i) local(v) (
+  map_mode >= 0.5 ? (
+    v = floor(node_map[i] + 0.5);
+    (v >= 0 && v < 64) ? v : -1;
+  ) : gfx_auto_ch(i);
+);
+
+function copy_auto_to_custom() local(j) (
+  j = 0;
+  loop(num_nodes,
+    node_map[j] = gfx_auto_ch(j);
+    j += 1;
+  );
+  map_mode = 1;
+  slider_automate(slider30);
+  map_rev += 1;
+);
+
+function ensure_custom() (
+  map_mode < 0.5 ? copy_auto_to_custom();
+);
+
+function set_spk_out(i, ch) (
+  ensure_custom();
+  node_map[i] = ch;
+  map_rev += 1;
+);
+
+function fill_from_sel() local(j, start, ch) (
+  ensure_custom();
+  start = max(floor(node_map[sel_spk] + 0.5), 0);
+  j = sel_spk;
+  loop(num_nodes - sel_spk,
+    ch = start + (j - sel_spk);
+    node_map[j] = ch < 64 ? ch : -1;
+    j += 1;
+  );
+  map_rev += 1;
+);
+
+function clear_custom() local(j) (
+  map_mode = 1;
+  slider_automate(slider30);
+  j = 0;
+  loop(num_nodes,
+    node_map[j] = -1;
+    j += 1;
+  );
+  map_rev += 1;
+);
+
+// ---- Bridge to Mazon_Tactile_Bridge.lua via gmem (UI thread only) ----
+// gmem: [0] helper heartbeat, [1] command (0 idle, 1 apply sends, 2 export, 3 import,
+// 4 source tracks), [2] request token, [3] result token, [4] result code
+// (1 ok, 0 cancelled, <0 error), [5] import data ready, [7]/[8] result counts,
+// [10..22] panner settings, [100 + i] output of speaker i (0..63, -1 = off),
+// [4296 + k] trim of output k in dB, [6] = 1 when an import carries trims.
+// Layout: [24] lay_mode, [25] free_n, [26] lay_preset, [4400 + 2i]/[4401 + 2i] speaker x/y,
+// [4540 + i] lock, [9] = 1 when an import carries a free layout, [23] user preset slot (0..7),
+// [4690 + slot] slot used, [4700 + slot * 40 + c] slot name characters (0 terminated).
+// Commands 5 / 6 = save / load user layout preset, 7 = open the user guide (.md).
+function bridge_request(cmd) local(j) (
+  !br_alive ? (
+    strcpy(#br_msg, "Start the helper script first.");
+    br_msg_col = 0xF87171;
+  ) : gmem[1] != 0 ? (
+    strcpy(#br_msg, "Helper is busy, try again.");
+    br_msg_col = 0xFBBF24;
+  ) : (
+    req_token = floor(rand(16000000)) + 1;
+    sliderchange(slider37);
+    gmem[10] = num_nodes;
+    gmem[11] = grid_cols;
+    gmem[12] = grid_rows;
+    gmem[13] = map_mode >= 0.5;
+    gmem[14] = mon_mode >= 0.5;
+    gmem[15] = floor(mon_out_s + 0.5);
+    gmem[16] = floor(src1_in + 0.5);
+    gmem[17] = floor(src2_in + 0.5);
+    gmem[18] = floor(src3_in + 0.5);
+    gmem[19] = floor(src4_in + 0.5);
+    gmem[20] = floor(num_active_srcs + 0.5);
+    gmem[21] = floor(patch_order + 0.5);
+    gmem[22] = floor(out_offset_s + 0.5);
+    j = 0;
+    loop(num_nodes,
+      gmem[100 + j] = disp_ch(j);
+      j += 1;
+    );
+    j = 0;
+    loop(64,
+      gmem[MAX_NODES + 200 + j] = out_trim_db[j];
+      j += 1;
+    );
+    gmem[24] = lay_mode >= 0.5;
+    gmem[25] = lay_mode >= 0.5 ? floor(free_n + 0.5) : num_nodes;
+    gmem[26] = lay_preset;
+    j = 0;
+    loop(64,
+      gmem[4400 + j * 2] = j < num_nodes ? node_x[j] : 0;
+      gmem[4401 + j * 2] = j < num_nodes ? node_y[j] : 0;
+      gmem[4540 + j] = spk_lock[j];
+      j += 1;
+    );
+    gmem[23] = br_slot;
+    gmem[9] = 0;
+    gmem[6] = 0;
+    gmem[5] = 0;
+    gmem[2] = req_token;
+    gmem[1] = cmd;
+    br_pending = cmd;
+    br_t0 = time_precise();
+    strcpy(#br_msg, cmd == 2 || cmd == 3 ? "Waiting for file dialog..." : cmd == 5 ? "Name the preset in the helper dialog..." : "Working...");
+    br_msg_col = 0x94A3B8;
+  );
+);
+
+function bridge_poll() local(hb, code, n, j, v) (
+  hb = gmem[0];
+  !br_seen ? (
+    br_seen = 1;
+    last_hb = hb;
+    last_hb_t = -100;
+  ) : hb != last_hb ? (
+    last_hb = hb;
+    last_hb_t = time_precise();
+  );
+  // The helper's loop pauses while a file dialog is open, so a pending request counts as alive.
+  br_alive = (time_precise() - last_hb_t < 1.5) || (br_pending && gmem[1] != 0);
+
+  (br_pending && gmem[3] == req_token) ? (
+    code = gmem[4];
+    ((br_pending == 3 || br_pending == 6) && code == 1 && gmem[5] == 1) ? (
+      gmem[9] == 1 ? (
+        // Free layout: positions + locks. Grid imports keep using the COLS/ROWS sliders.
+        free_n = min(max(floor(gmem[25] + 0.5), 1), 64);
+        j = 0;
+        loop(64,
+          free_x[j] = min(max(gmem[4400 + j * 2], -1), 1);
+          free_y[j] = min(max(gmem[4401 + j * 2], -1), 1);
+          spk_lock[j] = gmem[4540 + j] > 0;
+          j += 1;
+        );
+        lay_mode = 1;
+        lay_preset = br_pending == 6 ? 101 + br_slot : 99;
+        gmem[9] = 0;
+      ) : (
+        lay_mode = 0;
+        lay_preset = 0;
+      );
+      lay_rev += 1;
+      sel_spk = 0;
+      n = min(max(gmem[10], 0), MAX_NODES);
+      j = 0;
+      loop(n,
+        v = floor(gmem[100 + j] + 0.5);
+        node_map[j] = (v >= 0 && v < 64) ? v : -1;
+        j += 1;
+      );
+      loop(MAX_NODES - n,
+        node_map[j] = -1;
+        j += 1;
+      );
+      gmem[6] == 1 ? (
+        j = 0;
+        loop(64,
+          set_out_trim(j, gmem[MAX_NODES + 200 + j]);
+          j += 1;
+        );
+        gmem[6] = 0;
+      );
+      gmem[5] = 0;
+      map_rev += 1;
+      sliderchange(-1);
+    );
+    code == 1 ? (
+      br_msg_col = 0x34D399;
+      br_pending == 1 ? sprintf(#br_msg, "%d hardware sends created (%d skipped).", gmem[7], gmem[8])
+      : br_pending == 2 ? strcpy(#br_msg, "Layout exported.")
+      : br_pending == 3 ? strcpy(#br_msg, "Layout imported.")
+      : br_pending == 5 ? sprintf(#br_msg, "Saved as user preset %d.", br_slot + 1)
+      : br_pending == 6 ? sprintf(#br_msg, "User preset %d loaded.", br_slot + 1)
+      : br_pending == 7 ? strcpy(#br_msg, "Guide opened.")
+      : br_pending == 4 && gmem[7] == 0 ? sprintf(#br_msg, "Source tracks up to date (%d re-ordered).", gmem[8])
+      : sprintf(#br_msg, "%d source track(s) created.", gmem[7]);
+    ) : code == 0 ? (
+      br_msg_col = 0x94A3B8;
+      strcpy(#br_msg, "Cancelled.");
+    ) : (
+      br_msg_col = 0xF87171;
+      code == -1 ? strcpy(#br_msg, "Helper could not find this panner.")
+      : strcpy(#br_msg, "Failed - see the helper's message.");
+    );
+    br_pending = 0;
+  );
+  (br_pending && gmem[1] == 0 && gmem[3] != req_token) ? (
+    // Request was dropped (helper restarted); give up quietly.
+    time_precise() - br_t0 > 5 ? (br_pending = 0; strcpy(#br_msg, ""););
+  );
+);
+
+// ---- Speaker layouts (UI thread only) ----
+function rect_line(x, y, w, h) (
+  gfx_rect(x, y, w, 1);
+  gfx_rect(x, y + h - 1, w, 1);
+  gfx_rect(x, y, 1, h);
+  gfx_rect(x + w - 1, y, 1, h);
+);
+
+function flash(msg, col) (
+  strcpy(#fl_msg, msg);
+  fl_col = col;
+  fl_t = time_precise();
+);
+
+function lay_name(id) (
+  id == 0 ? sprintf(#lay_lbl, "GRID %dx%d", grid_cols, grid_rows)
+  : id == 1 ? strcpy(#lay_lbl, "MONO")
+  : id == 2 ? strcpy(#lay_lbl, "STEREO")
+  : id == 3 ? strcpy(#lay_lbl, "LCR")
+  : id == 4 ? strcpy(#lay_lbl, "QUAD")
+  : id == 5 ? strcpy(#lay_lbl, "5.0")
+  : id == 6 ? strcpy(#lay_lbl, "5.1")
+  : id == 7 ? strcpy(#lay_lbl, "7.1")
+  : id == 8 ? strcpy(#lay_lbl, "HEXAGON")
+  : id == 9 ? strcpy(#lay_lbl, "OCTOPHONIC")
+  : id == 10 ? strcpy(#lay_lbl, "RING 12")
+  : id == 11 ? strcpy(#lay_lbl, "RING 16")
+  : id == 12 ? strcpy(#lay_lbl, "LINE 4")
+  : id == 13 ? strcpy(#lay_lbl, "LINE 8")
+  : id == 14 ? strcpy(#lay_lbl, "CORNERS + CENTER")
+  : (id >= 101 && id <= 108) ? sprintf(#lay_lbl, "USER %d", id - 100)
+  : strcpy(#lay_lbl, "CUSTOM");
+);
+
+// Name of user preset slot (0..7) published by the helper as character codes.
+function user_name(slot) local(k, ch, go) (
+  strcpy(#un_lbl, "");
+  gmem[4690 + slot] > 0 ? (
+    k = 0;
+    go = 1;
+    loop(39,
+      ch = go ? floor(gmem[4700 + slot * 40 + k] + 0.5) : 0;
+      (ch >= 32 && ch < 127) ? (
+        sprintf(#un_ch, "%c", ch);
+        strcat(#un_lbl, #un_ch);
+      ) : go = 0;
+      k += 1;
+    );
+  );
+  gmem[4690 + slot] > 0;
+);
+
+// Azimuth in degrees (0 = front/top, + = clockwise). square = 1 projects onto the room walls.
+function spk_az(i, az, r, square) local(a, sx, sy, m) (
+  a = az * PI / 180;
+  sx = sin(a);
+  sy = -cos(a);
+  m = square ? max(abs(sx), abs(sy)) : 1;
+  free_x[i] = sx / m * r;
+  free_y[i] = sy / m * r;
+);
+
+function spk_xy(i, x, y) (
+  free_x[i] = x;
+  free_y[i] = y;
+);
+
+function load_builtin(id) local(n, k) (
+  n = 0;
+  id == 1 ? (spk_xy(0, 0, 0); n = 1;)
+  : id == 2 ? (spk_az(0, -30, 0.85, 1); spk_az(1, 30, 0.85, 1); n = 2;)
+  : id == 3 ? (spk_az(0, -30, 0.85, 1); spk_az(1, 30, 0.85, 1); spk_az(2, 0, 0.85, 1); n = 3;)
+  : id == 4 ? (spk_az(0, -45, 0.85, 1); spk_az(1, 45, 0.85, 1); spk_az(2, -135, 0.85, 1); spk_az(3, 135, 0.85, 1); n = 4;)
+  : id == 5 ? (spk_az(0, -30, 0.85, 1); spk_az(1, 30, 0.85, 1); spk_az(2, 0, 0.85, 1);
+               spk_az(3, -110, 0.85, 1); spk_az(4, 110, 0.85, 1); n = 5;)
+  : id == 6 ? (spk_az(0, -30, 0.85, 1); spk_az(1, 30, 0.85, 1); spk_az(2, 0, 0.85, 1); spk_xy(3, 0, 0);
+               spk_az(4, -110, 0.85, 1); spk_az(5, 110, 0.85, 1); n = 6;)
+  : id == 7 ? (spk_az(0, -30, 0.85, 1); spk_az(1, 30, 0.85, 1); spk_az(2, 0, 0.85, 1); spk_xy(3, 0, 0);
+               spk_az(4, -90, 0.85, 1); spk_az(5, 90, 0.85, 1); spk_az(6, -150, 0.85, 1); spk_az(7, 150, 0.85, 1); n = 8;)
+  : id == 8 ? (k = 0; loop(6, spk_az(k, -30 + 60 * k, 0.85, 0); k += 1;); n = 6;)
+  : id == 9 ? (k = 0; loop(8, spk_az(k, -22.5 + 45 * k, 0.85, 0); k += 1;); n = 8;)
+  : id == 10 ? (k = 0; loop(12, spk_az(k, -15 + 30 * k, 0.85, 0); k += 1;); n = 12;)
+  : id == 11 ? (k = 0; loop(16, spk_az(k, -11.25 + 22.5 * k, 0.85, 0); k += 1;); n = 16;)
+  : id == 12 ? (k = 0; loop(4, spk_xy(k, -0.85 + 1.7 * k / 3, 0); k += 1;); n = 4;)
+  : id == 13 ? (k = 0; loop(8, spk_xy(k, -0.85 + 1.7 * k / 7, 0); k += 1;); n = 8;)
+  : id == 14 ? (spk_az(0, -45, 0.85, 1); spk_az(1, 45, 0.85, 1); spk_az(2, -135, 0.85, 1); spk_az(3, 135, 0.85, 1);
+                spk_xy(4, 0, 0); n = 5;);
+  n > 0 ? (
+    k = 0;
+    loop(64, spk_lock[k] = 0; k += 1;);
+    free_n = n;
+    lay_mode = 1;
+    lay_preset = id;
+    // Standard formats use the standard channel order: speaker n -> base out + n.
+    map_mode >= 0.5 ? (map_mode = 0; slider_automate(slider30););
+    sel_spk = 0;
+    lay_rev += 1;
+    sliderchange(-1);
+  );
+);
+
+function set_grid_layout() (
+  lay_mode = 0;
+  lay_preset = 0;
+  sel_spk = 0;
+  lay_rev += 1;
+  sliderchange(-1);
+);
+
+// Turns the current grid into an editable free layout (keeps positions and outputs).
+function grid_to_free() local(j) (
+  lay_mode >= 0.5 ? 1 : num_nodes > 64 ? (
+    strcpy(#br_msg, "Grids over 64 speakers can't be edited freely.");
+    br_msg_col = 0xFBBF24;
+    0;
+  ) : (
+    (map_mode < 0.5 && patch_order >= 0.5) ? copy_auto_to_custom();
+    j = 0;
+    loop(num_nodes,
+      free_x[j] = node_x[j];
+      free_y[j] = node_y[j];
+      spk_lock[j] = 0;
+      j += 1;
+    );
+    free_n = num_nodes;
+    lay_mode = 1;
+    lay_preset = 99;
+    lay_rev += 1;
+    1;
+  );
+);
+
+// First output (0..63) not used by speakers 0..count-1, or -1.
+function find_free_out(count) local(j, k, r) (
+  k = 0;
+  loop(64, out_use[k] = 0; k += 1;);
+  j = 0;
+  loop(count,
+    k = floor(node_map[j] + 0.5);
+    (k >= 0 && k < 64) ? out_use[k] = 1;
+    j += 1;
+  );
+  r = -1;
+  k = 63;
+  loop(64,
+    !out_use[k] ? r = k;
+    k -= 1;
+  );
+  r;
+);
+
+function set_free_count(n) local(j, a, rr) (
+  n = min(max(floor(n + 0.5), 1), 64);
+  grid_to_free() ? (
+    j = free_n;
+    loop(max(n - free_n, 0),
+      // New speakers appear on a small spiral around the centre, ready to drag.
+      a = j * 2.39996;
+      rr = 0.15 + 0.08 * (j % 5);
+      free_x[j] = cos(a) * rr;
+      free_y[j] = sin(a) * rr;
+      spk_lock[j] = 0;
+      map_mode >= 0.5 ? node_map[j] = find_free_out(j);
+      j += 1;
+    );
+    free_n = n;
+    sel_spk = min(sel_spk, n - 1);
+    lay_preset = 99;
+    lay_rev += 1;
+    map_rev += 1;
+    sliderchange(-1);
+  );
+);
+
+function delete_free_spk(i) local(j) (
+  (lay_mode >= 0.5 && free_n > 1 && i >= 0 && i < free_n) ? (
+    j = i;
+    loop(free_n - 1 - i,
+      free_x[j] = free_x[j + 1];
+      free_y[j] = free_y[j + 1];
+      spk_lock[j] = spk_lock[j + 1];
+      node_map[j] = node_map[j + 1];
+      j += 1;
+    );
+    node_map[free_n - 1] = -1;
+    spk_lock[free_n - 1] = 0;
+    free_n -= 1;
+    sel_spk = min(sel_spk, free_n - 1);
+    lay_preset = 99;
+    lay_rev += 1;
+    map_rev += 1;
+    sliderchange(-1);
+  );
+);
+
+// ---- Radiation patterns: the audio gain law evaluated on a (PF_N+1)^2 field (UI thread) ----
+// lut_eval's locals belong to the audio thread, so the UI keeps its own copy.
+function lut_eval_g(u) local(uc, fpos, idx, frac) (
+  uc = min(max(u, 0.0), LUT_MAX_U);
+  fpos = uc * LUT_SCALE;
+  idx = min(floor(fpos), LUT_SIZE - 1);
+  frac = fpos - idx;
+  lut_buf[idx] + frac * (lut_buf[idx + 1] - lut_buf[idx]);
+);
+
+// Gain law of the panning modes. Writes un-normalized weights to wb[0..num_nodes-1] and
+// returns their sum of squares. UI-thread copy (function locals are not thread-safe in EEL2).
+function law_g(ex, ey, spr, md, pa, pb, wb)
+  local(i, dx, dy, d, dmin, near, w, ssq, inv, ux, uy, hl, t, a_ex, blur2, inv2, fc, fr, c0, r0,
+        tx, ty, n00, k, ta, tb, tc, den, l1, l2, l3, found, bd, be, bt, ea, eb, vx, vy, ll) (
+  md == 6 ? (
+    hl = pa;
+    ux = cos(pb * PI);
+    uy = sin(pb * PI);
+  );
+  dmin = 100;
+  near = 0;
+  i = 0;
+  loop(num_nodes,
+    dx = node_x[i] - ex;
+    dy = node_y[i] - ey;
+    md == 6 ? (
+      // LINE / BAR: distance to a segment through the source.
+      t = min(max(dx * ux + dy * uy, -hl), hl);
+      dx -= t * ux;
+      dy -= t * uy;
+    );
+    d = sqrt(dx * dx + dy * dy);
+    pf_dist[i] = d;
+    d < dmin ? (dmin = d; near = i;);
+    i += 1;
+  );
+  law_near_g = near;
+  law_dmin_g = dmin;
+  ssq = 0;
+  (md == 2 || md == 3) ? (
+    i = 0;
+    loop(num_nodes, wb[i] = 0; i += 1;);
+    md == 3 ? (
+      wb[near] = 1;
+    ) : !lay_free ? (
+      // VBAP on a grid: each cell is split into two triangles; barycentric weights,
+      // sqrt for constant power. Continuous everywhere, at most 3 speakers.
+      fc = min(max((ex + 0.88) / 1.76, 0), 1) * (grid_cols - 1);
+      c0 = min(floor(fc), grid_cols - 2);
+      tx = fc - c0;
+      grid_rows < 2 ? (
+        wb[c0] = sqrt(1 - tx);
+        wb[c0 + 1] = sqrt(tx);
+      ) : (
+        fr = min(max((ey + 0.88) / 1.76, 0), 1) * (grid_rows - 1);
+        r0 = min(floor(fr), grid_rows - 2);
+        ty = fr - r0;
+        n00 = r0 * grid_cols + c0;
+        tx >= ty ? (
+          wb[n00] = sqrt(1 - tx);
+          wb[n00 + 1] = sqrt(tx - ty);
+          wb[n00 + 1 + grid_cols] = sqrt(ty);
+        ) : (
+          wb[n00] = sqrt(1 - ty);
+          wb[n00 + grid_cols] = sqrt(ty - tx);
+          wb[n00 + 1 + grid_cols] = sqrt(tx);
+        );
+      );
+    ) : (
+      // VBAP on a free layout: Delaunay triangle containing the source.
+      found = 0;
+      k = 0;
+      loop(tri_n,
+        !found ? (
+          ta = tri_a[k]; tb = tri_b[k]; tc = tri_c[k];
+          den = (node_y[tb] - node_y[tc]) * (node_x[ta] - node_x[tc]) + (node_x[tc] - node_x[tb]) * (node_y[ta] - node_y[tc]);
+          abs(den) > 0.0000001 ? (
+            l1 = ((node_y[tb] - node_y[tc]) * (ex - node_x[tc]) + (node_x[tc] - node_x[tb]) * (ey - node_y[tc])) / den;
+            l2 = ((node_y[tc] - node_y[ta]) * (ex - node_x[tc]) + (node_x[ta] - node_x[tc]) * (ey - node_y[tc])) / den;
+            l3 = 1 - l1 - l2;
+            (l1 >= -0.000001 && l2 >= -0.000001 && l3 >= -0.000001) ? (
+              found = 1;
+              wb[ta] = sqrt(max(l1, 0));
+              wb[tb] = sqrt(max(l2, 0));
+              wb[tc] = sqrt(max(l3, 0));
+            );
+          );
+        );
+        k += 1;
+      );
+      !found ? (
+        // Outside the speaker hull (or a line layout): pairwise on the nearest edge.
+        bd = 1000; be = -1; bt = 0;
+        k = 0;
+        loop(ed_n,
+          ea = ed_a[k]; eb = ed_b[k];
+          vx = node_x[eb] - node_x[ea];
+          vy = node_y[eb] - node_y[ea];
+          ll = vx * vx + vy * vy;
+          t = ll > 0.0000001 ? min(max(((ex - node_x[ea]) * vx + (ey - node_y[ea]) * vy) / ll, 0), 1) : 0;
+          dx = node_x[ea] + t * vx - ex;
+          dy = node_y[ea] + t * vy - ey;
+          d = dx * dx + dy * dy;
+          d < bd ? (bd = d; be = k; bt = t;);
+          k += 1;
+        );
+        be >= 0 ? (
+          wb[ed_a[be]] = sqrt(1 - bt);
+          wb[ed_b[be]] = sqrt(bt);
+        ) : (
+          wb[near] = 1;
+        );
+      );
+    );
+    ssq = 1;
+  ) : (
+    inv = md == 1 ? 1 / max(ring_band_g, 0.01) : 1 / (spr + FOCUS_C * dmin);
+    (md == 4 || md == 7) ? (
+      // DBAP 1/d^a: rolloff in dB per doubling of distance, relative to the nearest speaker.
+      a_ex = (md == 4 ? 1 + pa * 17 : pb * 12) / 6.0206;
+      blur2 = md == 4 ? (pb * 0.5)^2 + 0.0001 : 0.0025;
+      t = dmin * dmin + blur2;
+    );
+    inv2 = 1 / (2 * (0.5 * spr)^2);
+    i = 0;
+    loop(num_nodes,
+      d = pf_dist[i];
+      w = md == 1 ? lut_eval_g(abs(d - spr) * inv)
+        : (md == 4 || md == 7) ? ((d * d + blur2) / t)^(-0.5 * a_ex)
+        : md == 5 ? exp(-(d * d - dmin * dmin) * inv2)
+        : lut_eval_g((d - dmin) * inv);
+      w < 0.001 ? w = 0;
+      wb[i] = w;
+      ssq += w * w;
+      i += 1;
+    );
+    (ssq <= 0.000001 && num_nodes > 0) ? (wb[near] = 1; ssq = 1;);
+  );
+  ssq;
+);
+
+function pf_point(x, y, focus) local(i, ex, ey, w, ssq, wmax, wf, nrm) (
+  ex = min(max(x, -pf_xl), pf_xl);
+  ey = min(max(y, -pf_yl), pf_yl);
+  ssq = law_g(ex, ey, pf_spr, pf_md, pf_pa, pf_pb, pf_w);
+  wmax = 0;
+  wf = 0;
+  i = 0;
+  loop(pf_nn,
+    w = pf_w[i];
+    w > wmax ? wmax = w;
+    i == focus ? wf = w;
+    i += 1;
+  );
+  nrm = 1 / sqrt(max(ssq, 0.000001));
+  pf_gm = wmax * nrm;
+  pf_gs = wf * nrm;
+);
+
+function pf_add_seg(x1, y1, x2, y2, kind) local(b) (
+  seg_n < SEG_MAX ? (
+    b = seg_n * 5;
+    seg_buf[b] = -1 + 2 * x1 / PF_N;
+    seg_buf[b + 1] = -1 + 2 * y1 / PF_N;
+    seg_buf[b + 2] = -1 + 2 * x2 / PF_N;
+    seg_buf[b + 3] = -1 + 2 * y2 / PF_N;
+    seg_buf[b + 4] = kind;
+    seg_n += 1;
+  );
+);
+
+// Marching squares over one field. Levels: -1, -3, -6, -10, -20 dB (amplitude).
+function pf_contours(fld, f_id, n_lv) local(r, c, li, lv, v0, v1, v2, v3, nc, t, ctr, st, kd) (
+  st = PF_N + 1;
+  li = 0;
+  loop(n_lv,
+    lv = li == 0 ? 0.891 : li == 1 ? 0.708 : li == 2 ? 0.501 : li == 3 ? 0.316 : 0.1;
+    kd = f_id * 10 + li;
+    r = 0;
+    loop(PF_N,
+      c = 0;
+      loop(PF_N,
+        v0 = fld[r * st + c];
+        v1 = fld[r * st + c + 1];
+        v2 = fld[(r + 1) * st + c + 1];
+        v3 = fld[(r + 1) * st + c];
+        nc = 0;
+        (v0 >= lv) != (v1 >= lv) ? (t = (lv - v0) / (v1 - v0); pt_x[nc] = c + t; pt_y[nc] = r; nc += 1;);
+        (v1 >= lv) != (v2 >= lv) ? (t = (lv - v1) / (v2 - v1); pt_x[nc] = c + 1; pt_y[nc] = r + t; nc += 1;);
+        (v3 >= lv) != (v2 >= lv) ? (t = (lv - v3) / (v2 - v3); pt_x[nc] = c + t; pt_y[nc] = r + 1; nc += 1;);
+        (v0 >= lv) != (v3 >= lv) ? (t = (lv - v0) / (v3 - v0); pt_x[nc] = c; pt_y[nc] = r + t; nc += 1;);
+        nc == 2 ? pf_add_seg(pt_x[0], pt_y[0], pt_x[1], pt_y[1], kd);
+        nc == 4 ? (
+          // Saddle (points are top, right, bottom, left): the cell centre picks the pairing.
+          ctr = (v0 + v1 + v2 + v3) * 0.25;
+          (v0 >= lv) == (ctr >= lv) ? (
+            pf_add_seg(pt_x[0], pt_y[0], pt_x[1], pt_y[1], kd);
+            pf_add_seg(pt_x[2], pt_y[2], pt_x[3], pt_y[3], kd);
+          ) : (
+            pf_add_seg(pt_x[0], pt_y[0], pt_x[3], pt_y[3], kd);
+            pf_add_seg(pt_x[1], pt_y[1], pt_x[2], pt_y[2], kd);
+          );
+        );
+        c += 1;
+      );
+      r += 1;
+    );
+    li += 1;
+  );
+);
+
+// Recomputes the field a few rows per frame whenever anything that shapes it changes.
+// The previous contours stay on screen until the new set is complete (no flicker).
+function pf_update(focus) local(spr, rows_pf, c, st) (
+  spr = min(max(get_src_spr(active_src), 0.01), 1.5);
+  (spr != pf_spr || rolloff != pf_roll || ring_mode != pf_md || geo_rev != pf_geo
+    || focus != pf_focus || ring_band_g != pf_band || num_nodes != pf_nn
+    || mode_pa != pf_pa || mode_pb != pf_pb || tri_rev != pf_tri) ? (
+    pf_spr = spr;
+    pf_inv_spr = 1 / spr;
+    pf_roll = rolloff;
+    pf_md = min(max(floor(ring_mode + 0.5), 0), 9);
+    pf_pa = mode_pa;
+    pf_pb = mode_pb;
+    pf_tri = tri_rev;
+    pf_geo = geo_rev;
+    pf_focus = focus;
+    pf_band = ring_band_g;
+    pf_inv_band = 1 / max(ring_band_g, 0.01);
+    pf_nn = num_nodes;
+    pf_xl = lay_free ? 1.0 : 0.88;
+    pf_yl = lay_free ? 1.0 : (grid_rows > 1 ? 0.88 : 0);
+    pf_row = 0;
+  );
+  st = PF_N + 1;
+  pf_row <= PF_N ? (
+    rows_pf = max(1, floor(60000 / (st * max(pf_nn, 1))));
+    loop(rows_pf,
+      pf_row <= PF_N ? (
+        c = 0;
+        loop(st,
+          pf_point(-1 + 2 * c / PF_N, -1 + 2 * pf_row / PF_N, pf_focus);
+          pf_gmax[pf_row * st + c] = pf_gm;
+          pf_gsel[pf_row * st + c] = pf_gs;
+          c += 1;
+        );
+        pf_row += 1;
+      );
+    );
+    pf_row > PF_N ? (
+      seg_n = 0;
+      pf_contours(pf_gmax, 0, 4);
+      pf_focus >= 0 ? pf_contours(pf_gsel, 1, 5);
+      pf_valid = 1;
+    );
+  );
+);
+
+function open_layout_menu(mx, my) local(k, ret, has) (
+  strcpy(#menu, lay_mode >= 0.5 ? "GRID  (columns x rows)" : "!GRID  (columns x rows)");
+  strcat(#menu, "|#STANDARD");
+  k = 1;
+  loop(14,
+    k == 8 ? strcat(#menu, "|#RINGS / ARRAYS");
+    lay_name(k);
+    strcat(#menu, (lay_mode >= 0.5 && lay_preset == k) ? "|!" : "|");
+    strcat(#menu, #lay_lbl);
+    k += 1;
+  );
+  strcat(#menu, br_alive ? "|#USER PRESETS" : "|#USER PRESETS  (start Mazon_Tactile_Bridge.lua)");
+  k = 0;
+  loop(8,
+    has = user_name(k);
+    (has && br_alive) ? (
+      sprintf(#m_item, "|%sUser %d:  %s", lay_preset == 101 + k ? "!" : "", k + 1, #un_lbl);
+    ) : (
+      sprintf(#m_item, "|#User %d:  (empty)", k + 1);
+    );
+    strcat(#menu, #m_item);
+    k += 1;
+  );
+  strcat(#menu, "|#SAVE CURRENT LAYOUT AS");
+  k = 0;
+  loop(8,
+    has = user_name(k);
+    has ? sprintf(#m_item, "|%sUser %d  (replace %s)", br_alive ? "" : "#", k + 1, #un_lbl)
+        : sprintf(#m_item, "|%sUser %d", br_alive ? "" : "#", k + 1);
+    strcat(#menu, #m_item);
+    k += 1;
+  );
+  gfx_x = mx;
+  gfx_y = my;
+  ret = gfx_showmenu(#menu);
+  // 1 grid | 2 hdr | 3-9 standard | 10 hdr | 11-17 rings/arrays | 18 hdr | 19-26 load | 27 hdr | 28-35 save
+  ret == 1 ? set_grid_layout()
+  : (ret >= 3 && ret <= 9) ? load_builtin(ret - 2)
+  : (ret >= 11 && ret <= 17) ? load_builtin(ret - 3)
+  : (ret >= 19 && ret <= 26) ? (br_slot = ret - 19; bridge_request(6);)
+  : (ret >= 28 && ret <= 35) ? (br_slot = ret - 28; bridge_request(5););
+);
+
+function commit_number_edit(target, val) local(clamped) (
+  target == 1 ? (
+    clamped = min(max(floor(val + 0.5), 2), 64);
+    grid_cols_s = clamped;
+    slider_automate(slider22);
+  ) : target == 2 ? (
+    clamped = min(max(floor(val + 0.5), 1), 64);
+    grid_rows_s = clamped;
+    slider_automate(slider23);
+  ) : target == 3 ? (
+    clamped = min(max(floor(val + 0.5), 0), 63);
+    out_offset_s = clamped;
+    slider_automate(slider27);
+  ) : target == 4 ? (
+    // Selected speaker -> output (0 = off)
+    clamped = min(max(floor(val + 0.5), 0), 64);
+    set_spk_out(sel_spk, clamped - 1);
+  ) : target == 5 ? (
+    src1_in = min(max(floor(val + 0.5), 1), 4); slider_automate(slider31);
+  ) : target == 6 ? (
+    src2_in = min(max(floor(val + 0.5), 1), 4); slider_automate(slider32);
+  ) : target == 7 ? (
+    src3_in = min(max(floor(val + 0.5), 1), 4); slider_automate(slider33);
+  ) : target == 8 ? (
+    src4_in = min(max(floor(val + 0.5), 1), 4); slider_automate(slider34);
+  ) : target == 9 ? (
+    mon_out_s = min(max(floor(val + 0.5), 1), 63) - 1;
+    slider_automate(slider36);
+  ) : target == 10 ? (
+    set_free_count(val);
+  );
+);
+
+// dec < 0: the label already contains the value (no number printed).
+function draw_bar_xw(sx, sw, sy, label, val, vmin, vmax, s_id, col_h, dec)
+  local(sh, nv, hov, f_sm, tw, th, bar_y, new_v, fill_w) (
+  sh = floor(13 * ui_scale + 0.5);
+  f_sm = max(floor(11 * ui_scale + 0.5), 11);
+
+  gfx_setfont(1, "Arial", f_sm);
+  set_hex(0xCBD5E1, 1.0);
+  gfx_x = sx; gfx_y = sy;
+  gfx_drawstr(label);
+
+  dec >= 0 ? (
+    sprintf(#val_txt, dec == 0 ? "%.0f" : (dec == 1 ? "%.1f" : "%.2f"), val);
+    gfx_measurestr(#val_txt, tw, th);
+    set_hex(col_h, 1.0);
+    gfx_x = sx + sw - tw; gfx_y = sy;
+    gfx_drawstr(#val_txt);
+  ) : (
+    gfx_measurestr(label, tw, th);
+  );
+
+  bar_y = sy + th + floor(2 * ui_scale + 0.5);
+  hov = (mouse_x >= sx && mouse_x <= sx + sw && mouse_y >= sy && mouse_y <= bar_y + sh);
+
+  ((mouse_cap & 1) && !(prev_cap & 1) && hov && drag_mode == 0) ? (
+    edit_target = 0;
+    drag_mode = 2;
+    active_slider = s_id;
+  );
+
+  ((mouse_cap & 1) && drag_mode == 2 && active_slider == s_id) ? (
+    new_v = min(max(vmin + ((mouse_x - sx) / sw) * (vmax - vmin), vmin), vmax);
+    dec == 0 ? new_v = floor(new_v + 0.5);
+    val = new_v;
+    apply_slider_val(s_id, new_v);
+  );
+
+  draw_box(sx, bar_y, sw, sh, 0x090C10, 1.0);
+  nv = min(max((val - vmin) / (vmax - vmin), 0), 1);
+  nv > 0.005 ? (
+    fill_w = max(floor(sw * nv + 0.5), floor(6 * ui_scale + 0.5));
+    draw_box(sx, bar_y, fill_w, sh, col_h, 0.90);
+  );
+
+  val;
+);
+
+function draw_bar(sy, label, val, vmin, vmax, s_id, col_h, dec) (
+  draw_bar_xw(px + floor(12 * ui_scale + 0.5), pw - floor(24 * ui_scale + 0.5), sy, label, val, vmin, vmax, s_id, col_h, dec);
+);
+
+function draw_num_row(sy, label, cur_val, vmin, vmax, target_id, col_h)
+  local(sx, sw, row_h, f_sm, box_w, box_x, btn_w, minus_x, plus_x, tw, th, click_new) (
+  sx = nr_w > 0 ? nr_x : px + floor(12 * ui_scale + 0.5);
+  sw = nr_w > 0 ? nr_w : pw - floor(24 * ui_scale + 0.5);
+  row_h = floor(22 * ui_scale + 0.5);
+  f_sm = max(floor(11 * ui_scale + 0.5), 11);
+  btn_w = floor(22 * ui_scale + 0.5);
+  box_w = floor((nr_w > 0 ? 34 : 48) * ui_scale + 0.5);
+  plus_x = sx + sw - btn_w;
+  box_x = plus_x - box_w - floor(4 * ui_scale + 0.5);
+  minus_x = box_x - btn_w - floor(4 * ui_scale + 0.5);
+
+  gfx_setfont(1, "Arial", f_sm, 'b');
+  set_hex(0xCBD5E1, 1.0);
+  gfx_x = sx; gfx_y = sy + floor((row_h - f_sm) * 0.5);
+  gfx_drawstr(label);
+
+  draw_box(minus_x, sy, btn_w, row_h, 0x1A2230, 1.0);
+  set_hex(0xE2E8F0, 1.0);
+  gfx_measurestr("-", tw, th);
+  gfx_x = minus_x + floor((btn_w - tw) * 0.5 + 0.5);
+  gfx_y = sy + floor((row_h - th) * 0.5 + 0.5);
+  gfx_drawstr("-");
+
+  draw_box(plus_x, sy, btn_w, row_h, 0x1A2230, 1.0);
+  set_hex(0xE2E8F0, 1.0);
+  gfx_measurestr("+", tw, th);
+  gfx_x = plus_x + floor((btn_w - tw) * 0.5 + 0.5);
+  gfx_y = sy + floor((row_h - th) * 0.5 + 0.5);
+  gfx_drawstr("+");
+
+  draw_box(box_x, sy, box_w, row_h, edit_target == target_id ? 0x173545 : 0x090C10, 1.0);
+  set_hex(edit_target == target_id ? 0x38BDF8 : 0x334155, 1.0);
+  gfx_rect(box_x, sy, box_w, 1);
+  gfx_rect(box_x, sy + row_h - 1, box_w, 1);
+  gfx_rect(box_x, sy, 1, row_h);
+  gfx_rect(box_x + box_w - 1, sy, 1, row_h);
+
+  edit_target == target_id && edit_has_digit ? (
+    sprintf(#num_txt, "%d", edit_buf);
+  ) : (
+    sprintf(#num_txt, "%d", floor(cur_val + 0.5));
+  );
+  gfx_measurestr(#num_txt, tw, th);
+  set_hex(col_h, 1.0);
+  gfx_x = box_x + floor((box_w - tw) * 0.5 + 0.5);
+  gfx_y = sy + floor((row_h - th) * 0.5 + 0.5);
+  gfx_drawstr(#num_txt);
+
+  click_new = (mouse_cap & 1) && !(prev_cap & 1) && drag_mode == 0;
+  click_new && mouse_x >= minus_x && mouse_x <= minus_x + btn_w && mouse_y >= sy && mouse_y <= sy + row_h ? (
+    edit_target = 0;
+    commit_number_edit(target_id, max(floor(cur_val + 0.5) - 1, vmin));
+  );
+  click_new && mouse_x >= plus_x && mouse_x <= plus_x + btn_w && mouse_y >= sy && mouse_y <= sy + row_h ? (
+    edit_target = 0;
+    commit_number_edit(target_id, min(floor(cur_val + 0.5) + 1, vmax));
+  );
+  click_new && mouse_x >= box_x && mouse_x <= box_x + box_w && mouse_y >= sy && mouse_y <= sy + row_h ? (
+    edit_target = target_id;
+    edit_buf = 0;
+    edit_has_digit = 0;
+  );
+);
+
+function traj_label(md) (
+  md == 0 ? strcpy(#t_lbl, "OFF")
+  : md == 1 ? strcpy(#t_lbl, "ORBIT")
+  : md == 2 ? strcpy(#t_lbl, "SPIRAL")
+  : md == 3 ? strcpy(#t_lbl, "SCAN")
+  : md == 4 ? strcpy(#t_lbl, "LISSA")
+  : md == 5 ? strcpy(#t_lbl, "H-LINE")
+  : md == 6 ? strcpy(#t_lbl, "V-LINE")
+  : md == 7 ? strcpy(#t_lbl, "FIG-8")
+  : md == 8 ? strcpy(#t_lbl, "ROSE")
+  : md == 9 ? strcpy(#t_lbl, "SQUARE")
+  : md == 10 ? strcpy(#t_lbl, "STAR")
+  : strcpy(#t_lbl, "WANDER");
+);
+
+// Visual trajectory picker tile: live mini-preview of the shape (uses current
+// aspect/detail), with an animated dot showing phase + direction when selected.
+function draw_traj_tile(x, y, w, h, md)
+  local(sel, hov, lbl_h, icx, icy, ih, rat, k, segs, j, p0x, p0y, p1x, p1y, dph, tw2, th2) (
+  sel = (g_tm == md);
+  hov = (mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h);
+  draw_box(x, y, w, h, sel ? g_tcol_dk : (hov ? 0x1F2937 : 0x151B26), 1.0);
+  set_hex(sel ? g_tcol : (hov ? 0x475569 : 0x283242), 1.0);
+  gfx_rect(x, y, w, 1);
+  gfx_rect(x, y + h - 1, w, 1);
+  gfx_rect(x, y, 1, h);
+  gfx_rect(x + w - 1, y, 1, h);
+
+  lbl_h = floor(14 * ui_scale + 0.5);
+  ih = min(w, h - lbl_h) * 0.5 - floor(5 * ui_scale + 0.5);
+  icx = x + w * 0.5;
+  icy = y + (h - lbl_h) * 0.5 + 2;
+
+  md == 0 ? (
+    set_hex(sel ? g_tcol : 0x64748B, 0.9);
+    gfx_circle(icx, icy, ih * 0.65, 0);
+    gfx_line(icx - ih * 0.46, icy + ih * 0.46, icx + ih * 0.46, icy - ih * 0.46);
+  ) : (
+    rat = min(max(g_trat, 0.25), 2.5);
+    k = ih / max(rat, 1.0 / rat);
+    set_hex(sel ? g_tcol : 0x64748B, sel ? 0.95 : 0.80);
+    segs = 64 + 12 * min(max(floor(g_tdet + 0.5), 1), 8);
+    traj_eval_gfx(0, md, 1.0, rat, g_tdet);
+    p0x = icx + g_tx * k;
+    p0y = icy + g_ty * k;
+    j = 1;
+    loop(segs,
+      traj_eval_gfx(j / segs, md, 1.0, rat, g_tdet);
+      p1x = icx + g_tx * k;
+      p1y = icy + g_ty * k;
+      gfx_line(p0x, p0y, p1x, p1y, 1);
+      p0x = p1x;
+      p0y = p1y;
+      j += 1;
+    );
+    sel ? (
+      dph = g_tph;
+      traj_eval_gfx(dph, md, 1.0, rat, g_tdet);
+      set_hex(0xFFFFFF, 1.0);
+      gfx_circle(icx + g_tx * k, icy + g_ty * k, max(floor(2.5 * ui_scale + 0.5), 2), 1);
+    );
+  );
+
+  gfx_setfont(1, "Arial", max(floor(9 * ui_scale + 0.5), 9), 'b');
+  traj_label(md);
+  gfx_measurestr(#t_lbl, tw2, th2);
+  tw2 > w - 4 ? (
+    gfx_setfont(1, "Arial", max(floor(8 * ui_scale + 0.5), 8));
+    gfx_measurestr(#t_lbl, tw2, th2);
+  );
+  set_hex(sel ? g_tcol : 0xCBD5E1, sel ? 1.0 : 0.85);
+  gfx_x = x + floor((w - tw2) * 0.5 + 0.5);
+  gfx_y = y + h - lbl_h + floor((lbl_h - th2) * 0.5);
+  gfx_drawstr(#t_lbl);
+
+  ((mouse_cap & 1) && !(prev_cap & 1) && hov && drag_mode == 0) ? (
+    edit_target = 0;
+    set_traj(0, md);
+    automate_traj(0);
+  );
+);
+
+// Visual panning-mode tile: a mini speaker grid lit by that mode's own
+// spreading shape around a small source (animated when selected or hovered).
+function pan_hash(i, k) local(v) (
+  v = sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453;
+  v - floor(v);
+);
+
+function draw_pan_tile(x, y, w, h, md)
+  local(sel, hov, lbl_h, ix, iy, iw, ih, nc, nr, asp, c, r, i, u, v, dx, dy, d, wgt, smx, smy,
+        t, dmin, ca, sa, q, rr, rmax, col, tw2, th2, bx2, by2, bw2, bh2) (
+  sel = (pan_cur == md);
+  hov = (mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h);
+  hov ? (pan_hov = md;);
+  draw_box(x, y, w, h, sel ? 0x193B4D : (hov ? 0x1F2937 : 0x151B26), 1.0);
+  set_hex(sel ? 0x38BDF8 : (hov ? 0x475569 : 0x283242), 1.0);
+  rect_line(x, y, w, h);
+
+  lbl_h = floor(12 * ui_scale + 0.5);
+  ix = x + 3; iy = y + 3;
+  iw = w - 6; ih = h - lbl_h - 4;
+  nc = 7; nr = 3;
+  asp = ih / max(iw, 1);
+  rmax = min(iw / nc, ih / nr) * 0.45;
+  t = (sel || hov) ? time_precise() : 2.1 + md * 0.37;
+  smx = 0.42 * sin(t * 0.9);
+  smy = 0.5 * asp * sin(t * 1.3);
+  ca = cos(0.45 + (sel || hov ? t * 0.3 : 0)); sa = sin(0.45 + (sel || hov ? t * 0.3 : 0));
+  rr = (t * 0.5 - floor(t * 0.5)) * 1.4;
+  col = sel ? 0x38BDF8 : 0x94A3B8;
+
+  dmin = 100;
+  md == 3 ? (
+    i = 0;
+    loop(nc * nr,
+      u = ((i % nc) + 0.5) / nc * 2 - 1;
+      v = ((floor(i / nc) + 0.5) / nr * 2 - 1) * asp;
+      dmin = min(dmin, sqrt(sqr(u - smx) + sqr(v - smy)));
+      i += 1;
+    );
+  );
+  i = 0;
+  loop(nc * nr,
+    c = i % nc; r = floor(i / nc);
+    u = (c + 0.5) / nc * 2 - 1;
+    v = ((r + 0.5) / nr * 2 - 1) * asp;
+    dx = u - smx; dy = v - smy;
+    d = sqrt(dx * dx + dy * dy);
+    q = min(max(dx * ca + dy * sa, -0.55), 0.55);
+    wgt = md == 0 ? (d < 0.9 ? 0.5 + 0.5 * cos($pi * d / 0.9) : 0)
+    : md == 1 ? max(0, 1 - abs(d - 0.55) / 0.28)
+    : md == 2 ? max(0, 1 - d / 0.38)
+    : md == 3 ? (d <= dmin + 0.000001 ? 1 : 0)
+    : md == 4 ? 1 / (1 + sqr(d / 0.25))
+    : md == 5 ? exp(-d * d / (2 * 0.28 * 0.28))
+    : md == 6 ? max(0, 1 - sqrt(sqr(dx - q * ca) + sqr(dy - q * sa)) / 0.3)
+    : md == 7 ? max(0, 1 - abs(d - rr) / 0.22) * (1 - rr / 1.4)
+    : md == 8 ? ((d < 0.8 && pan_hash(i, floor(t * 5)) < 0.35) ? 1 - d / 0.8 : 0)
+    : min(0.18 + 0.14 * sin(t * 1.7 + i * 2.3) + 0.6 * max(0, 1 - d / 0.6), 1);
+    wgt > 0.04 ? (
+      set_hex(col, 0.30 + 0.70 * wgt);
+      gfx_circle(ix + (c + 0.5) * iw / nc, iy + (r + 0.5) * ih / nr, 1 + wgt * rmax, 1);
+    ) : (
+      set_hex(0x334155, 1.0);
+      gfx_rect(ix + floor((c + 0.5) * iw / nc), iy + floor((r + 0.5) * ih / nr), 1, 1);
+    );
+    i += 1;
+  );
+  set_hex(0xFFFFFF, sel ? 0.95 : 0.6);
+  gfx_circle(ix + (smx + 1) * 0.5 * iw, iy + (smy / asp + 1) * 0.5 * ih, 1.5, 1);
+
+  law_heavy(md) ? (
+    gfx_setfont(1, "Arial", max(floor(8 * ui_scale + 0.5), 8), 'b');
+    gfx_measurestr("CPU", tw2, th2);
+    bw2 = tw2 + 4; bh2 = th2;
+    bx2 = x + w - bw2 - 1; by2 = y + 1;
+    draw_box(bx2, by2, bw2, bh2, 0x3A2A08, 1.0);
+    set_hex(0xF59E0B, 1.0);
+    gfx_x = bx2 + 2; gfx_y = by2;
+    gfx_drawstr("CPU");
+  );
+
+  gfx_setfont(1, "Arial", max(floor(9 * ui_scale + 0.5), 9), 'b');
+  law_short(md);
+  gfx_measurestr(#law_sh, tw2, th2);
+  tw2 > w - 4 ? (
+    gfx_setfont(1, "Arial", max(floor(8 * ui_scale + 0.5), 8));
+    gfx_measurestr(#law_sh, tw2, th2);
+  );
+  set_hex(sel ? 0x38BDF8 : 0xCBD5E1, sel ? 1.0 : 0.85);
+  gfx_x = x + floor((w - tw2) * 0.5 + 0.5);
+  gfx_y = y + h - lbl_h + floor((lbl_h - th2) * 0.5) - 1;
+  gfx_drawstr(#law_sh);
+
+  ((mouse_cap & 1) && !(prev_cap & 1) && hov && drag_mode == 0) ? (
+    edit_target = 0;
+    md != pan_cur ? (set_law_mode(md););
+  );
+);
+
+// ---- Source management (UI thread only) ----
+function dim_hex(hex, f) (
+  (floor(((hex >> 16) & 0xFF) * f) << 16) | (floor(((hex >> 8) & 0xFF) * f) << 8) | floor((hex & 0xFF) * f);
+);
+
+function set_sl(idx, v) (
+  slider(idx) = v;
+  sliderchange(2 ^ (idx - 1));
+);
+
+// Removes source k; later sources move down one slot (keeping their position,
+// trajectory and input), and the freed slot is reset for the next "+ ADD".
+function delete_src(k) local(n, j, q, freed_in) (
+  n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+  (n > 1 && k < n) ? (
+    freed_in = slider(31 + k);
+    j = k;
+    loop(n - 1 - k,
+      q = 0;
+      loop(3, set_sl(2 + j * 3 + q, slider(2 + (j + 1) * 3 + q)); q += 1;);
+      q = 0;
+      loop(6, set_sl(tsl_tab[j * 6 + q], slider(tsl_tab[(j + 1) * 6 + q])); q += 1;);
+      set_sl(31 + j, slider(32 + j));
+      src_phase[j] = src_phase[j + 1];
+      j += 1;
+    );
+    set_sl(2 + j * 3, 0); set_sl(3 + j * 3, 0); set_sl(4 + j * 3, 0.35);
+    set_sl(tsl_tab[j * 6], 0);     set_sl(tsl_tab[j * 6 + 1], 0.25);
+    set_sl(tsl_tab[j * 6 + 2], 0.30); set_sl(tsl_tab[j * 6 + 3], 1.0);
+    set_sl(tsl_tab[j * 6 + 4], 2);  set_sl(tsl_tab[j * 6 + 5], 0);
+    set_sl(31 + j, freed_in);
+    src_phase[j] = 0;
+    set_sl(21, n - 1);
+    set_sl(1, min(k, n - 2));
+    sliderchange(-1);
+    gains_dirty = 1;
+  );
+);
+
+// ---- Generic UI helpers (UI thread only) ----
+function draw_btn(x, y, w, h, lbl, on, bg_on, fg_on) local(tw, th, hov) (
+  hov = (mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h);
+  draw_box(x, y, w, h, on ? bg_on : (hov ? 0x222B3A : 0x1A2230), 1.0);
+  set_hex(on ? fg_on : 0xE2E8F0, 1.0);
+  gfx_measurestr(lbl, tw, th);
+  gfx_x = x + floor((w - tw) * 0.5 + 0.5);
+  gfx_y = y + floor((h - th) * 0.5 + 0.5);
+  gfx_drawstr(lbl);
+  (mouse_cap & 1) && !(prev_cap & 1) && drag_mode == 0 && hov;
+);
+
+function draw_section(y, txt, col) local(x, w, tw, th) (
+  x = px + floor(12 * ui_scale + 0.5);
+  w = pw - floor(24 * ui_scale + 0.5);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  set_hex(col, 1.0);
+  gfx_x = x; gfx_y = y;
+  gfx_drawstr(txt);
+  gfx_measurestr(txt, tw, th);
+  set_hex(col, 0.25);
+  gfx_rect(x + tw + 8, y + floor(th * 0.5), max(w - tw - 8, 0), 1);
+  y + th + floor(5 * ui_scale + 0.5);
+);
+
+// ---- Help layer ("?" button / F1): drawn over the arena, content follows the tab ----
+function hl_head(txt) (
+  gfx_setfont(1, "Arial", max(floor(12 * ui_scale + 0.5), 12), 'b');
+  set_hex(0x38BDF8, 1.0);
+  hl_y += floor(6 * ui_scale + 0.5);
+  gfx_x = hl_x; gfx_y = hl_y;
+  gfx_drawstr(txt);
+  hl_y += floor(17 * ui_scale + 0.5);
+);
+
+// "keys | what it does" row.
+function hl_row(k, txt) (
+  gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11), 'b');
+  set_hex(0xFDE68A, 1.0);
+  gfx_x = hl_x + floor(8 * ui_scale + 0.5); gfx_y = hl_y;
+  gfx_drawstr(k);
+  gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11));
+  set_hex(0xCBD5E1, 1.0);
+  gfx_x = hl_x + floor(150 * ui_scale + 0.5); gfx_y = hl_y;
+  gfx_drawstr(txt);
+  hl_y += floor(15 * ui_scale + 0.5);
+);
+
+function draw_help() local(hx, hy, hw, hh, bw2, bh2, md, tm) (
+  hx = ax + 1; hy = ay + 1;
+  hw = arena_size - 2; hh = arena_size - 2;
+  draw_box(hx, hy, hw, hh, 0x0B0E13, 0.94);
+  set_hex(0x38BDF8, 0.6);
+  rect_line(hx, hy, hw, hh);
+  hl_x = hx + floor(16 * ui_scale + 0.5);
+  hl_y = hy + floor(12 * ui_scale + 0.5);
+
+  gfx_setfont(1, "Arial", max(floor(15 * ui_scale + 0.5), 14), 'b');
+  set_hex(0xF1F5F9, 1.0);
+  gfx_x = hl_x; gfx_y = hl_y;
+  gfx_drawstr(view_mode == 1 ? "HELP  -  ROUTING" : "HELP  -  PANNER");
+
+  gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11), 'b');
+  bh2 = floor(20 * ui_scale + 0.5);
+  bw2 = floor(130 * ui_scale + 0.5);
+  draw_btn(hx + hw - bw2 - floor(56 * ui_scale + 0.5) - 8, hy + 8, bw2, bh2, "OPEN FULL GUIDE", br_pending == 7, 0x123528, 0x34D399) ? (
+    help_req = 1;
+    bridge_request(7);
+  );
+  draw_btn(hx + hw - floor(56 * ui_scale + 0.5) - 8, hy + 8, floor(56 * ui_scale + 0.5), bh2, "CLOSE", 0, 0, 0) ? (help_on = 0;);
+  hl_y += floor(22 * ui_scale + 0.5);
+
+  view_mode == 1 ? (
+    hl_head("SPEAKER  >  OUTPUT MAP");
+    hl_row("AUTO", "speakers follow BASE OUT + AUTO ORDER");
+    hl_row("CUSTOM", "pick a speaker, then click an output");
+    hl_row("Click output", "assign the selected speaker");
+    hl_row("R-click output", "clear it");
+    hl_row("Type nr + Enter", "assign and jump to the next speaker");
+    hl_row("Arrow keys", "select speaker (free layouts: nearest)");
+    hl_row("Del", "unassign the selected speaker");
+    hl_row("COPY AUTO", "start the custom map from the auto map");
+    hl_row("FILL > SEL", "number the next speakers in order");
+    hl_head("OUTPUT LEVELS");
+    hl_row("TRIM bar", "trim of the selected speaker's output");
+    hl_row("RESET ALL TRIMS", "every output back to 0 dB");
+    hl_row("PREVIEW", "stereo fold-down on 2 outputs (headphones)");
+    hl_head("HELPER  (Mazon_Tactile_Bridge.lua)");
+    hl_row("APPLY TO SOUNDCARD", "hardware sends: OUT n = HW OUT n");
+    hl_row("SRC TRACKS", "child tracks Tactile Src 1..n, coloured");
+    hl_row("EXPORT / IMPORT", "layout + map + trims as .json");
+    hl_row("Status", br_alive ? "helper running" : "helper NOT running - start it first");
+  ) : (
+    hl_head("ARENA  -  SOURCES");
+    hl_row("Click / drag", "select and move a source");
+    hl_row("Shift + drag", "fine move");
+    hl_row("Double-click", "source back to the centre");
+    hl_row("Wheel", "spread of the selected source");
+    hl_row("Shift + wheel", "trim the speaker under the mouse");
+    hl_row("R-click speaker", "trim back to 0 dB");
+    hl_head("ARENA  -  MOVE MODE (speakers)");
+    hl_row("Drag", "move a speaker  (Ctrl = snap)");
+    hl_row("Alt + click", "add a speaker");
+    hl_row("Del", "delete the speaker under the mouse");
+    hl_row("R-click", "lock / unlock it");
+    hl_head("PANEL");
+    hl_row("S1..S4 chips", "select,  x = delete,  + ADD = new source");
+    hl_row("LAYOUT v", "grid, standard rigs, user presets");
+    hl_row("PATTERN", "show the radiation shape of the mode");
+    hl_row("TRAJECTORY tiles", "path of the selected source");
+    hl_row("MORPH TIME", "shape changes glide instead of jumping");
+    hl_row("PANNING tiles", "panning law  (hover a tile for info)");
+    hl_head("RIGHT NOW");
+    tm = floor(g_tm + 0.5);
+    traj_label(tm);
+    tm > 0 ? sprintf(#hl_s, "%s at %.2f Hz, size %.2f", #t_lbl, g_tsp, g_tsz) : strcpy(#hl_s, "no trajectory (static)");
+    sprintf(#hl_k, "S%d path", active_src + 1);
+    hl_row(#hl_k, #hl_s);
+    md = min(max(floor(ring_mode + 0.5), 0), 9);
+    law_desc(md);
+    hl_row("Panning", #law_ds);
+    law_heavy_now(md, active_n) ? hl_row("CPU", "heavy for this many speakers - watch the meter");
+  );
+
+  hl_y += floor(8 * ui_scale + 0.5);
+  gfx_setfont(1, "Arial", max(floor(10 * ui_scale + 0.5), 10));
+  set_hex(0x64748B, 1.0);
+  gfx_x = hl_x; gfx_y = hl_y;
+  gfx_drawstr("?  or  F1  toggles this help      Esc closes it");
+  (help_req && strlen(#br_msg) > 0) ? (
+    hl_y += floor(16 * ui_scale + 0.5);
+    set_hex(br_msg_col, 1.0);
+    gfx_x = hl_x; gfx_y = hl_y;
+    gfx_drawstr(#br_msg);
+  );
+);
+
+function legend_item(x, y, col, txt) local(sz, tw, th) (
+  sz = floor(10 * ui_scale + 0.5);
+  draw_box(x, y + 1, sz, sz, col, 1.0);
+  set_hex(0x94A3B8, 1.0);
+  gfx_x = x + sz + 4; gfx_y = y;
+  gfx_drawstr(txt);
+  gfx_measurestr(txt, tw, th);
+  x + sz + 4 + tw + floor(12 * ui_scale + 0.5);
+);
+
+// ---- ROUTING view: speaker grid -> output patch (left area) ----
+function draw_routing_view()
+  local(m, f_s, f_b, tw, th, th_s, hdr_h, lbl_h, gx0, gy0, gw, gh, cell, gox, goy, pc, i, col, row,
+        x0, y0, ch, bad, mon_l, k, bw16, bh4, strip_y, ox, oy, used, is_mon, hov, cl, cr, sel_ch, j, lx, ly,
+        side, dmn, dx, dy, dd, half, px0, py0) (
+  m = floor(10 * ui_scale + 0.5);
+  cl = (mouse_cap & 1) && !(prev_cap & 1) && drag_mode == 0;
+  cr = (mouse_cap & 2) && !(prev_cap & 2);
+  mon_l = mon_mode >= 0.5 ? min(max(floor(mon_out_s + 0.5), 0), 62) : -10;
+  sel_spk = min(max(sel_spk, 0), max(num_nodes - 1, 0));
+
+  k = 0;
+  loop(64, out_use[k] = 0; k += 1;);
+  i = 0;
+  loop(num_nodes,
+    ch = disp_ch(i);
+    ch >= 0 ? out_use[ch] += 1;
+    i += 1;
+  );
+  sel_ch = disp_ch(sel_spk);
+
+  draw_box(ax, ay, arena_size, arena_size, 0x12161E, 1.0);
+
+  f_b = max(floor(13 * ui_scale + 0.5), 12);
+  f_s = max(floor(10 * ui_scale + 0.5), 10);
+  gfx_setfont(1, "Arial", f_b, 'b');
+  set_hex(0xF1F5F9, 1.0);
+  gfx_x = ax + m; gfx_y = ay + m;
+  gfx_drawstr("SPEAKER  >  OUTPUT MAP");
+  gfx_measurestr("SPEAKER", tw, th);
+
+  gfx_setfont(1, "Arial", f_s);
+  gfx_measurestr("0", tw, th_s);
+  set_hex(map_mode >= 0.5 ? 0xC4B5FD : 0x94A3B8, 1.0);
+  gfx_x = ax + m; gfx_y = ay + m + th + 3;
+  gfx_drawstr(map_mode >= 0.5
+    ? "CUSTOM: click a speaker, then an output (or type number + Enter). Arrows move, Del = off."
+    : "AUTO: patch order + base out. Click any output below to start a custom map.");
+
+  ly = ay + m + th + 3 + th_s + 5;
+  lx = ax + m;
+  lx = legend_item(lx, ly, 0x0E4A5C, "assigned");
+  lx = legend_item(lx, ly, 0x7C2D12, "shared / clash");
+  lx = legend_item(lx, ly, 0x4A1D3F, "stereo preview");
+  lx = legend_item(lx, ly, 0x1A1F28, "off");
+  legend_item(lx, ly, 0xFBBF24, "selected");
+  hdr_h = (ly - ay) + th_s + m;
+
+  bh4 = floor(20 * ui_scale + 0.5);
+  bw16 = floor((arena_size - 2 * m - 15 * 2) / 16);
+  strip_y = ay + arena_size - m - (4 * bh4 + 3 * 2);
+  lbl_h = th_s + 6;
+  gfx_setfont(1, "Arial", f_s, 'b');
+  set_hex(0x94A3B8, 1.0);
+  gfx_x = ax + m; gfx_y = strip_y - lbl_h;
+  gfx_drawstr("OUTPUTS 1-64 (track channels)   L-click: assign   R-click: clear   bar: trimmed (+ amber / - blue)");
+
+  gx0 = ax + m;
+  gy0 = ay + hdr_h;
+  gw = arena_size - 2 * m;
+  gh = strip_y - lbl_h - m - gy0;
+  lay_free ? (
+    // Free layout: every speaker sits where it really is (front = top), sized so none overlap.
+    side = min(gw, gh);
+    dmn = 2;
+    i = 0;
+    loop(num_nodes,
+      j = i + 1;
+      loop(num_nodes - 1 - i,
+        dx = node_x[i] - node_x[j];
+        dy = node_y[i] - node_y[j];
+        dd = sqrt(dx * dx + dy * dy);
+        dd > 0.06 ? dmn = min(dmn, dd);
+        j += 1;
+      );
+      i += 1;
+    );
+    cell = floor(min(max(0.46 * dmn * side / (1 + 0.46 * dmn), 16), side * 0.2));
+    half = side * 0.5 - cell * 0.5 - 2;
+    gox = gx0 + floor(gw * 0.5);
+    goy = gy0 + floor(gh * 0.5);
+    draw_box(gox - side * 0.5, goy - side * 0.5, side, side, 0x0D1117, 1.0);
+    set_hex(0x1E293B, 1.0);
+    rect_line(gox - side * 0.5, goy - side * 0.5, side, side);
+    gfx_line(gox, goy - side * 0.5, gox, goy + side * 0.5);
+    gfx_line(gox - side * 0.5, goy, gox + side * 0.5, goy);
+    gfx_setfont(1, "Arial", f_s, 'b');
+    set_hex(0x64748B, 1.0);
+    gfx_measurestr("FRONT", tw, th);
+    gfx_x = gox - tw * 0.5; gfx_y = goy - side * 0.5 + 3;
+    gfx_drawstr("FRONT");
+    // Speaker order (1 > 2 > 3 ...) as a faint chain.
+    set_hex(0x38BDF8, 0.30);
+    i = 1;
+    loop(num_nodes - 1,
+      gfx_line(gox + node_x[i - 1] * half, goy + node_y[i - 1] * half, gox + node_x[i] * half, goy + node_y[i] * half, 1);
+      i += 1;
+    );
+  ) : (
+    cell = max(floor(min(gw / rv_cols, gh / rv_rows)), 2);
+    gox = gx0 + floor((gw - cell * rv_cols) * 0.5);
+    goy = gy0 + floor((gh - cell * rv_rows) * 0.5);
+  );
+  pc = cell >= 14 ? 2 : (cell >= 6 ? 1 : 0);
+
+  i = 0;
+  loop(num_nodes,
+    lay_free ? (
+      x0 = floor(gox + node_x[i] * half - cell * 0.5);
+      y0 = floor(goy + node_y[i] * half - cell * 0.5);
+    ) : (
+      col = i % rv_cols;
+      row = floor(i / rv_cols);
+      x0 = gox + col * cell;
+      y0 = goy + row * cell;
+    );
+    ch = disp_ch(i);
+    bad = ch >= 0 && (out_use[ch] > 1 || ch == mon_l || ch == mon_l + 1);
+    draw_box(x0 + pc, y0 + pc, cell - 2 * pc, cell - 2 * pc, ch < 0 ? 0x1A1F28 : (bad ? 0x7C2D12 : 0x0E4A5C), 1.0);
+    i == sel_spk ? (
+      set_hex(0xFBBF24, 1.0);
+      gfx_rect(x0, y0, cell, 2);
+      gfx_rect(x0, y0 + cell - 2, cell, 2);
+      gfx_rect(x0, y0, 2, cell);
+      gfx_rect(x0 + cell - 2, y0, 2, cell);
+    );
+    cell >= 34 ? (
+      gfx_setfont(1, "Arial", f_s);
+      set_hex(0x94A3B8, 0.9);
+      gfx_x = x0 + pc + 3; gfx_y = y0 + pc + 2;
+      gfx_drawnumber(i + 1, 0);
+    );
+    cell >= 18 ? (
+      gfx_setfont(1, "Arial", cell >= 34 ? f_b : f_s, 'b');
+      ch >= 0 ? sprintf(#c_txt, "%d", ch + 1) : strcpy(#c_txt, "-");
+      gfx_measurestr(#c_txt, tw, th);
+      set_hex(ch < 0 ? 0x475569 : 0xF1F5F9, 1.0);
+      gfx_x = x0 + floor((cell - tw) * 0.5);
+      gfx_y = y0 + floor((cell - th) * 0.5) + (cell >= 34 ? floor(4 * ui_scale + 0.5) : 0);
+      gfx_drawstr(#c_txt);
+    );
+    hov = (mouse_x >= x0 && mouse_x < x0 + cell && mouse_y >= y0 && mouse_y < y0 + cell);
+    hov && cl ? (
+      sel_spk = i;
+      edit_target = 4;
+      edit_buf = 0;
+      edit_has_digit = 0;
+    );
+    hov && cr ? (
+      sel_spk = i;
+      set_spk_out(i, -1);
+    );
+    i += 1;
+  );
+
+  gfx_setfont(1, "Arial", f_s, 'b');
+  k = 0;
+  loop(64,
+    ox = gx0 + (k % 16) * (bw16 + 2);
+    oy = strip_y + floor(k / 16) * (bh4 + 2);
+    used = out_use[k];
+    is_mon = (k == mon_l || k == mon_l + 1);
+    draw_box(ox, oy, bw16, bh4,
+      is_mon ? (used ? 0x7F1D1D : 0x4A1D3F) : (used > 1 ? 0x7C2D12 : (used == 1 ? 0x0E4A5C : 0x151B26)), 1.0);
+    k == sel_ch ? (
+      set_hex(0xFBBF24, 1.0);
+      gfx_rect(ox, oy, bw16, 2);
+      gfx_rect(ox, oy + bh4 - 2, bw16, 2);
+      gfx_rect(ox, oy, 2, bh4);
+      gfx_rect(ox + bw16 - 2, oy, 2, bh4);
+    );
+    sprintf(#o_txt, "%d", k + 1);
+    gfx_measurestr(#o_txt, tw, th);
+    set_hex((used || is_mon) ? 0xF1F5F9 : 0x64748B, 1.0);
+    gfx_x = ox + floor((bw16 - tw) * 0.5);
+    gfx_y = oy + floor((bh4 - th) * 0.5);
+    gfx_drawstr(#o_txt);
+    out_trim_db[k] != 0 ? draw_box(ox + 2, oy + bh4 - 4, bw16 - 4, 2, out_trim_db[k] > 0 ? 0xFBBF24 : 0x60A5FA, 1.0);
+    hov = (mouse_x >= ox && mouse_x < ox + bw16 && mouse_y >= oy && mouse_y < oy + bh4);
+    hov && cl ? (
+      set_spk_out(sel_spk, k);
+      sel_spk = (sel_spk + 1) % max(num_nodes, 1);
+      edit_target = 4;
+      edit_buf = 0;
+      edit_has_digit = 0;
+    );
+    hov && cr ? (
+      ensure_custom();
+      j = 0;
+      loop(num_nodes,
+        floor(node_map[j] + 0.5) == k ? node_map[j] = -1;
+        j += 1;
+      );
+      map_rev += 1;
+    );
+    k += 1;
+  );
+);
+
+// ---- ROUTING view: right panel ----
+function draw_panel_routing(y0) local(y, x, w, bh2, gp, hw, w3, s, v, f_i, k) (
+  x = px + floor(12 * ui_scale + 0.5);
+  w = pw - floor(24 * ui_scale + 0.5);
+  bh2 = floor(20 * ui_scale + 0.5);
+  gp = floor(4 * ui_scale + 0.5);
+  hw = floor((w - gp) * 0.5);
+  w3 = floor((w - gp * 2) / 3);
+
+  y = draw_section(y0, "SPEAKER MAP", 0xA78BFA);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, hw, bh2, "AUTO", map_mode < 0.5, 0x241E3B, 0xC4B5FD) ? (
+    edit_target = 0;
+    map_mode = 0;
+    slider_automate(slider30);
+  );
+  draw_btn(x + hw + gp, y, hw, bh2, "CUSTOM", map_mode >= 0.5, 0x241E3B, 0xC4B5FD) ? (
+    edit_target = 0;
+    ensure_custom();
+  );
+  y += bh2 + gp * 2;
+
+  draw_num_row(y, "AUTO BASE OUT", out_offset_s + 1, 1, 64, 3, 0xA78BFA);
+  y += num_step;
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, w, bh2, patch_order >= 0.5 ? "AUTO ORDER: SERPENTINE" : "AUTO ORDER: ROW-MAJOR",
+           patch_order >= 0.5, 0x241E3B, 0xC4B5FD) ? (
+    edit_target = 0;
+    patch_order = patch_order >= 0.5 ? 0 : 1;
+    slider_automate(slider26);
+  );
+  y += bh2 + gp;
+
+  draw_btn(x, y, w3, bh2, "COPY AUTO", 0, 0, 0) ? (edit_target = 0; copy_auto_to_custom(););
+  draw_btn(x + w3 + gp, y, w3, bh2, "FILL > SEL", 0, 0, 0) ? (edit_target = 0; fill_from_sel(););
+  draw_btn(x + (w3 + gp) * 2, y, w3, bh2, "CLEAR ALL", 0, 0, 0) ? (edit_target = 0; clear_custom(););
+  y += bh2 + gp * 2;
+
+  sprintf(#spk_lbl, "SPEAKER %d  >  OUT", sel_spk + 1);
+  draw_num_row(y, #spk_lbl, disp_ch(sel_spk) + 1, 0, 64, 4, 0xFBBF24);
+  y += num_step;
+
+  // Trim belongs to the physical output (transducer), so speakers sharing an output share it.
+  trim_ch = disp_ch(sel_spk);
+  trim_ch >= 0 ? (
+    sprintf(#trim_lbl, "OUT %d TRIM (dB)", trim_ch + 1);
+    draw_bar(y, #trim_lbl, out_trim_db[trim_ch], -24, 12, 210, 0xFBBF24, 1);
+  ) : (
+    gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11));
+    set_hex(0x475569, 1.0);
+    gfx_x = x; gfx_y = y;
+    gfx_drawstr("OUT TRIM: speaker is not assigned");
+  );
+  y += bar_step;
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, hw, bh2, "TRIM 0 dB", 0, 0, 0) ? (
+    edit_target = 0;
+    set_out_trim(trim_ch, 0);
+    sliderchange(-1);
+  );
+  draw_btn(x + hw + gp, y, hw, bh2, "RESET ALL TRIMS", 0, 0, 0) ? (
+    edit_target = 0;
+    k = 0;
+    loop(64, set_out_trim(k, 0); k += 1;);
+    sliderchange(-1);
+  );
+  y += bh2 + gp * 2;
+
+  y = draw_section(y, "SOURCE INPUTS", 0x38BDF8);
+  s = 0;
+  loop(NUM_SRCS,
+    sprintf(#si_lbl, "S%d  <  INPUT CH", s + 1);
+    v = s == 0 ? src1_in : (s == 1 ? src2_in : (s == 2 ? src3_in : src4_in));
+    draw_num_row(y, #si_lbl, v, 1, 4, 5 + s, src_colors[s]);
+    y += num_step;
+    s += 1;
+  );
+  y += gp;
+
+  y = draw_section(y, "STEREO PREVIEW", 0xF472B6);
+  draw_num_row(y, "", mon_out_s + 1, 1, 63, 9, 0xF472B6);
+  // The ON/OFF toggle fills the row's label area, left of the - [n] + controls.
+  sprintf(#mon_lbl, "%s   L/R = OUT %d/%d", mon_mode >= 0.5 ? "PREVIEW ON" : "PREVIEW OFF", mon_out_s + 1, mon_out_s + 2);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, w - floor(104 * ui_scale + 0.5), floor(22 * ui_scale + 0.5),
+           #mon_lbl, mon_mode >= 0.5, 0x3B1F33, 0xF9A8D4) ? (
+    edit_target = 0;
+    mon_mode = mon_mode >= 0.5 ? 0 : 1;
+    slider_automate(slider35);
+  );
+  y += num_step + gp;
+
+  y = draw_section(y, "SOUNDCARD & LAYOUT FILES", 0x34D399);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, w, bh2, "APPLY TO SOUNDCARD (OUT n = HW OUT n)", br_pending == 1, 0x123528, 0x34D399) ? (
+    edit_target = 0;
+    bridge_request(1);
+  );
+  y += bh2 + gp;
+  draw_btn(x, y, w3, bh2, "SRC TRACKS", br_pending == 4, 0x123528, 0x34D399) ? (edit_target = 0; bridge_request(4););
+  draw_btn(x + w3 + gp, y, w3, bh2, "EXPORT JSON", br_pending == 2, 0x123528, 0x34D399) ? (edit_target = 0; bridge_request(2););
+  draw_btn(x + (w3 + gp) * 2, y, w3, bh2, "IMPORT JSON", br_pending == 3, 0x123528, 0x34D399) ? (edit_target = 0; bridge_request(3););
+  y += bh2 + gp;
+
+  f_i = max(floor(10 * ui_scale + 0.5), 10);
+  gfx_setfont(1, "Arial", f_i);
+  gfx_x = x; gfx_y = y;
+  br_alive ? (
+    set_hex(0x34D399, 1.0);
+    gfx_drawstr("Helper: running");
+  ) : (
+    set_hex(0xF87171, 1.0);
+    gfx_drawstr("Helper: not running (run Mazon_Tactile_Bridge.lua)");
+  );
+  gfx_x = x; gfx_y = y + f_i + 3;
+  set_hex(br_msg_col, 1.0);
+  gfx_drawstr(#br_msg);
+);
+
+// Respect restored slider values (defaults are 8x8 for fresh instances).
+apply_grid_dims(grid_cols_s, grid_rows_s, floor(patch_order + 0.5), out_offset_s, 1);
+rebuild_lut();
+calc_filter_coeffs();
+update_gains();
+
+@slider
+sync_grid_from_sliders();
+(rolloff != last_rolloff) ? lut_dirty = 1;
+(hpf_hz != last_hpf || lpf_hz != last_lpf || srate != last_srate) ? filters_dirty = 1;
+rms_coeff = exp(-1.0 / (max(srate, 44100) * 0.160));
+rms_inv = 1.0 - rms_coeff;
+peak_decay = exp(-1.0 / (max(srate, 44100) * 0.650));
+gains_dirty = 1;
+
+@block
+block_counter += 1;
+
+// Grid changes requested from @gfx are applied here, on the audio thread.
+sync_grid_from_sliders();
+lut_dirty ? rebuild_lut();
+filters_dirty ? calc_filter_coeffs();
+
+a_ts = 0;
+a_moving = 0;
+a_mstep = morph_time > 0.001 ? samplesblock / (max(srate, 44100) * morph_time) : 1;
+loop(NUM_SRCS,
+  a_tb = a_ts * 6;
+  a_md = a_ts < num_active_srcs ? floor(slider(tsl_tab[a_tb]) + 0.5) : 0;
+  // Shape signature: mode, direction, detail, size, aspect (speed changes never jump).
+  a_sig = a_md > 0 ? a_md + 16 * (floor(slider(tsl_tab[a_tb + 5]) + 0.5) + 2 * (floor(slider(tsl_tab[a_tb + 4]) + 0.5)
+          + 16 * (floor(slider(tsl_tab[a_tb + 2]) * 1000 + 0.5) + 1024 * floor(slider(tsl_tab[a_tb + 3]) * 1000 + 0.5)))) : 0;
+  a_sig != mo_sig[a_ts] ? (
+    mo_sig[a_ts] < 0 ? (
+      mo_p[a_ts] = 1;
+    ) : (
+      mo_fx[a_ts] = mo_ux[a_ts];
+      mo_fy[a_ts] = mo_uy[a_ts];
+      mo_p[a_ts] = 0;
+    );
+    mo_sig[a_ts] = a_sig;
+    gains_dirty = 1;
+  );
+  mo_p[a_ts] < 1 ? (
+    mo_p[a_ts] = min(mo_p[a_ts] + a_mstep, 1);
+    a_moving = 1;
+    mo_p[a_ts] >= 1 ? gains_dirty = 1;
+  );
+  (a_ts < num_active_srcs && slider(tsl_tab[a_tb]) > 0 && slider(tsl_tab[a_tb + 1]) > 0) ? (
+    a_ph = src_phase[a_ts] + (slider(tsl_tab[a_tb + 1]) * samplesblock) / max(srate, 44100);
+    src_phase[a_ts] = a_ph - floor(a_ph);
+    a_moving = 1;
+  );
+  a_ts += 1;
+);
+
+// Panning-mode clocks (audio thread).
+a_law = floor(ring_mode + 0.5);
+dl_sm = 1 - exp(-1.0 / (max(srate, 44100) * 0.08));
+a_law == 7 ? (
+  rp_tail = ceil(max(srate, 44100) * 1.6);
+  rp_was = 1;
+) : (
+  rp_was ? (
+    // Leaving RIPPLE: delays glide back to zero before the delay lines are bypassed.
+    a_k = 0;
+    loop(NUM_SRCS * MAX_NODES, dl_tgt[a_k] = 0; a_k += 1;);
+    rp_was = 0;
+  );
+  rp_tail = max(rp_tail - samplesblock, 0);
+);
+(a_law == 8 || a_law == 9) ? (
+  a_rate = a_law == 8 ? 0.5 * 60^mode_pa : 0.02 * 100^mode_pa;
+  a_k = 0;
+  loop(NUM_SRCS,
+    a_k < num_active_srcs ? (
+      a_law == 8 ? (
+        sc_ph[a_k] += a_rate * samplesblock / max(srate, 8000);
+        sc_ph[a_k] >= 1 ? (
+          sc_ph[a_k] -= floor(sc_ph[a_k]);
+          a_j = 0;
+          a_rb = sc_rnd + a_k * MAX_NODES;
+          loop(num_nodes, a_rb[a_j] = 0.001 + rand(1) * 0.999; a_j += 1;);
+          gains_dirty = 1;
+        );
+      ) : (
+        df_ph[a_k] += a_rate * samplesblock / max(srate, 8000);
+        df_ph[a_k] >= 1 ? (
+          df_ph[a_k] -= floor(df_ph[a_k]);
+          a_j = 0;
+          a_la = df_a + a_k * MAX_NODES;
+          a_lb = df_b + a_k * MAX_NODES;
+          loop(num_nodes, a_la[a_j] = a_lb[a_j]; a_lb[a_j] = rand(1)^2; a_j += 1;);
+        );
+        a_moving = 1;
+      );
+    );
+    a_k += 1;
+  );
+);
+
+a_moving && (block_counter & 1) == 0 ? gains_dirty = 1;
+
+gains_dirty ? (
+  (drag_mode == 1 && (block_counter & 1) == 0) || drag_mode != 1 ? update_gains();
+);
+
+// a_* variables are audio-thread only; @gfx runs concurrently and must not share them.
+// Gains glide to their targets per sample (one-pole, ~15 ms): no zipper or click at 20-100 Hz.
+g_sm = 1 - exp(-1.0 / (max(srate, 44100) * 0.015));
+
+@sample
+in0 = hpf_alpha * (hpf_y1_0 + spl0 - hpf_x1_0); hpf_x1_0 = spl0; hpf_y1_0 = in0;
+in1 = hpf_alpha * (hpf_y1_1 + spl1 - hpf_x1_1); hpf_x1_1 = spl1; hpf_y1_1 = in1;
+in2 = hpf_alpha * (hpf_y1_2 + spl2 - hpf_x1_2); hpf_x1_2 = spl2; hpf_y1_2 = in2;
+in3 = hpf_alpha * (hpf_y1_3 + spl3 - hpf_x1_3); hpf_x1_3 = spl3; hpf_y1_3 = in3;
+
+a_ch = 0;
+loop(64,
+  spl(a_ch) = 0;
+  a_ch += 1;
+);
+
+// Source -> input channel routing (Routing view).
+s_in0 = src1_in < 1.5 ? in0 : (src1_in < 2.5 ? in1 : (src1_in < 3.5 ? in2 : in3));
+s_in1 = src2_in < 1.5 ? in0 : (src2_in < 2.5 ? in1 : (src2_in < 3.5 ? in2 : in3));
+s_in2 = src3_in < 1.5 ? in0 : (src3_in < 2.5 ? in1 : (src3_in < 3.5 ? in2 : in3));
+s_in3 = src4_in < 1.5 ? in0 : (src4_in < 2.5 ? in1 : (src4_in < 3.5 ? in2 : in3));
+src_pk[0] = max(abs(s_in0), src_pk[0] * peak_decay);
+src_pk[1] = max(abs(s_in1), src_pk[1] * peak_decay);
+src_pk[2] = max(abs(s_in2), src_pk[2] * peak_decay);
+src_pk[3] = max(abs(s_in3), src_pk[3] * peak_decay);
+
+// Ripple delay lines (always written, read only while RIPPLE or its glide-out is active).
+rp_buf[rp_w] = s_in0;
+rp_buf[RP_LEN + rp_w] = s_in1;
+rp_buf[RP_LEN * 2 + rp_w] = s_in2;
+rp_buf[RP_LEN * 3 + rp_w] = s_in3;
+a_rip = rp_tail > 0;
+
+a_mon = mon_mode >= 0.5;
+a_ml = 0;
+a_mr = 0;
+
+a_active_n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+
+a_i = 0;
+loop(num_nodes,
+  a_out = node_out_ch[a_i];
+  // Nodes without a physical output (e.g. beyond Out 64) are not processed.
+  a_out >= 0 ? (
+  idx0 = a_i;
+  g0 = (src_cur_g[idx0] += (src_tgt_g[idx0] - src_cur_g[idx0]) * g_sm);
+  sum_act = abs(g0) + abs(src_tgt_g[idx0]);
+  raw_out = (a_rip ? rp_read(rp_buf, (dl_cur[idx0] += (dl_tgt[idx0] - dl_cur[idx0]) * dl_sm)) : s_in0) * g0;
+
+  a_active_n >= 2 ? (
+    idx1 = MAX_NODES + a_i;
+    g1 = (src_cur_g[idx1] += (src_tgt_g[idx1] - src_cur_g[idx1]) * g_sm);
+    sum_act += abs(g1) + abs(src_tgt_g[idx1]);
+    raw_out += (a_rip ? rp_read(rp_buf + RP_LEN, (dl_cur[idx1] += (dl_tgt[idx1] - dl_cur[idx1]) * dl_sm)) : s_in1) * g1;
+  );
+  a_active_n >= 3 ? (
+    idx2 = MAX_NODES * 2 + a_i;
+    g2 = (src_cur_g[idx2] += (src_tgt_g[idx2] - src_cur_g[idx2]) * g_sm);
+    sum_act += abs(g2) + abs(src_tgt_g[idx2]);
+    raw_out += (a_rip ? rp_read(rp_buf + RP_LEN * 2, (dl_cur[idx2] += (dl_tgt[idx2] - dl_cur[idx2]) * dl_sm)) : s_in2) * g2;
+  );
+  a_active_n >= 4 ? (
+    idx3 = MAX_NODES * 3 + a_i;
+    g3 = (src_cur_g[idx3] += (src_tgt_g[idx3] - src_cur_g[idx3]) * g_sm);
+    sum_act += abs(g3) + abs(src_tgt_g[idx3]);
+    raw_out += (a_rip ? rp_read(rp_buf + RP_LEN * 3, (dl_cur[idx3] += (dl_tgt[idx3] - dl_cur[idx3]) * dl_sm)) : s_in3) * g3;
+  );
+
+  (sum_act > 0.0000001 || abs(lpf_z1[a_i]) + abs(lpf_z2[a_i]) + abs(lpf2_z1[a_i]) + abs(lpf2_z2[a_i]) > 0.000000001) ? (
+    y1 = lp_b0 * raw_out + lpf_z1[a_i];
+    lpf_z1[a_i] = lp_b1 * raw_out - lp_a1 * y1 + lpf_z2[a_i];
+    lpf_z2[a_i] = lp_b2 * raw_out - lp_a2 * y1;
+
+    y2 = lp_b0 * y1 + lpf2_z1[a_i];
+    lpf2_z1[a_i] = lp_b1 * y1 - lp_a1 * y2 + lpf2_z2[a_i];
+    lpf2_z2[a_i] = lp_b2 * y1 - lp_a2 * y2;
+
+    y2 *= out_trim_g[a_out];
+    spl(a_out) += y2;
+    a_mon ? (
+      a_ml += y2 * mon_gl[a_i];
+      a_mr += y2 * mon_gr[a_i];
+    );
+
+    ch_ms[a_i] = rms_coeff * ch_ms[a_i] + rms_inv * (y2 * y2) + 0.000000000000000000000000000001 - 0.000000000000000000000000000001;
+    abs_a = abs(y2);
+    ch_peak[a_i] = max(abs_a, ch_peak[a_i] * peak_decay);
+  ) : (
+    lpf_z1[a_i] = lpf_z2[a_i] = lpf2_z1[a_i] = lpf2_z2[a_i] = 0;
+    ch_ms[a_i] *= rms_coeff;
+    ch_peak[a_i] *= peak_decay;
+  );
+  );
+
+  a_i += 1;
+);
+
+rp_w += 1;
+rp_w >= RP_LEN ? rp_w = 0;
+
+// Stereo fold-down for headphone/monitor preview (L/R by speaker X position).
+a_mon ? (
+  a_mc = min(max(floor(mon_out_s + 0.5), 0), 62);
+  spl(a_mc) += a_ml * 0.5;
+  spl(a_mc + 1) += a_mr * 0.5;
+);
+
+@serialize
+// Custom speaker map, per-output trims and the speaker layout are saved with the project/preset.
+// 7301 = map only (older saves), 7302 = map + trims, 7303 = map + trims + layout,
+// 7304 = + per-panning-mode params.
+file_avail(0) >= 0 ? (
+  ser_magic = 0;
+  file_var(0, ser_magic);
+  (ser_magic >= 7301 && ser_magic <= 7304) ? (
+    file_mem(0, node_map, MAX_NODES);
+    map_rev += 1;
+  );
+  (ser_magic >= 7302 && ser_magic <= 7304) ? (
+    file_mem(0, out_trim_db, 64);
+    ser_i = 0;
+    loop(64,
+      out_trim_db[ser_i] = min(max(out_trim_db[ser_i], -24), 12);
+      out_trim_g[ser_i] = exp(out_trim_db[ser_i] * INV_LN10_20);
+      ser_i += 1;
+    );
+  );
+  (ser_magic == 7303 || ser_magic == 7304) ? (
+    file_var(0, lay_mode);
+    file_var(0, free_n);
+    file_var(0, lay_preset);
+    file_mem(0, free_x, 64);
+    file_mem(0, free_y, 64);
+    file_mem(0, spk_lock, 64);
+    free_n = min(max(floor(free_n + 0.5), 1), 64);
+    lay_rev += 1;
+  );
+  ser_magic == 7304 ? file_mem(0, mpar, 20);
+) : (
+  ser_md = min(max(floor(ring_mode + 0.5), 0), 9);
+  mpar[ser_md * 2] = mode_pa;
+  mpar[ser_md * 2 + 1] = mode_pb;
+  ser_magic = 7304;
+  file_var(0, ser_magic);
+  file_mem(0, node_map, MAX_NODES);
+  file_mem(0, out_trim_db, 64);
+  file_var(0, lay_mode);
+  file_var(0, free_n);
+  file_var(0, lay_preset);
+  file_mem(0, free_x, 64);
+  file_mem(0, free_y, 64);
+  file_mem(0, spk_lock, 64);
+  file_mem(0, mpar, 20);
+);
+
+@gfx 900 740
+gfx_clear = 0x0B0E13;
+bridge_poll();
+rv_cols = lay_free ? max(ceil(sqrt(num_nodes)), 1) : grid_cols;
+rv_rows = lay_free ? max(ceil(num_nodes / rv_cols), 1) : grid_rows;
+strcmp(#br_msg, #br_shown) != 0 ? (
+  strcpy(#br_shown, #br_msg);
+  strlen(#br_msg) > 0 ? flash(#br_msg, br_msg_col);
+);
+
+key_c = gfx_getchar();
+edit_target > 0 && key_c > 0 ? (
+  key_c >= '0' && key_c <= '9' ? (
+    edit_buf = min(edit_buf * 10 + (key_c - '0'), 999);
+    edit_has_digit = 1;
+    key_c = 0;
+  ) : key_c == 8 ? (
+    edit_buf = floor(edit_buf / 10);
+    edit_buf == 0 ? edit_has_digit = 0;
+    key_c = 0;
+  ) : key_c == 13 ? (
+    was_target = edit_target;
+    edit_has_digit ? commit_number_edit(edit_target, edit_buf);
+    // In the routing view Enter assigns and jumps to the next speaker for fast patching.
+    (was_target == 4 && edit_has_digit) ? (
+      sel_spk = (sel_spk + 1) % max(num_nodes, 1);
+      edit_target = 4;
+    ) : (
+      edit_target = 0;
+    );
+    edit_buf = 0;
+    edit_has_digit = 0;
+    key_c = 0;
+  ) : key_c == 27 ? (
+    edit_target = 0;
+    edit_buf = 0;
+    edit_has_digit = 0;
+    key_c = 0;
+  );
+);
+
+(key_c == 'f1' || (key_c == '?' && edit_target == 0)) ? (
+  help_on = !help_on;
+  help_on ? (help_req = 0;);
+  key_c = 0;
+) : (help_on && key_c == 27) ? (
+  help_on = 0;
+  key_c = 0;
+);
+
+view_mode == 1 && key_c > 0 && lay_free && (key_c == 'left' || key_c == 'rght' || key_c == 'up' || key_c == 'down') ? (
+  nav_dx = key_c == 'left' ? -1 : (key_c == 'rght' ? 1 : 0);
+  nav_dy = key_c == 'up' ? -1 : (key_c == 'down' ? 1 : 0);
+  nav_best = -1;
+  nav_bs = 1000;
+  nav_j = 0;
+  loop(num_nodes,
+    nav_px = (node_x[nav_j] - node_x[sel_spk]) * nav_dx + (node_y[nav_j] - node_y[sel_spk]) * nav_dy;
+    nav_pp = abs((node_x[nav_j] - node_x[sel_spk]) * nav_dy - (node_y[nav_j] - node_y[sel_spk]) * nav_dx);
+    nav_j != sel_spk && nav_px > 0.01 && nav_px + nav_pp * 2 < nav_bs ? (nav_bs = nav_px + nav_pp * 2; nav_best = nav_j;);
+    nav_j += 1;
+  );
+  nav_best >= 0 ? sel_spk = nav_best;
+  edit_buf = 0;
+  edit_has_digit = 0;
+  key_c = 0;
+);
+view_mode == 1 && key_c > 0 ? (
+  key_c == 'left' ? (sel_spk = max(sel_spk - 1, 0); edit_buf = 0; edit_has_digit = 0;)
+  : key_c == 'rght' ? (sel_spk = min(sel_spk + 1, num_nodes - 1); edit_buf = 0; edit_has_digit = 0;)
+  : key_c == 'up' ? (sel_spk >= rv_cols ? sel_spk -= rv_cols; edit_buf = 0; edit_has_digit = 0;)
+  : key_c == 'down' ? (sel_spk + rv_cols < num_nodes ? sel_spk += rv_cols; edit_buf = 0; edit_has_digit = 0;)
+  : key_c == 'del' ? set_spk_out(sel_spk, -1);
+);
+
+ui_scale = min(max(gfx_h / 720.0, 1.0), 1.50);
+pad = floor(14 * ui_scale + 0.5);
+panel_w = floor(295 * ui_scale + 0.5);
+arena_size = max(min(gfx_w - panel_w - pad * 3, gfx_h - pad * 2), 260);
+ax = pad;
+ay = (gfx_h - arena_size) * 0.5;
+cx = ax + arena_size * 0.5;
+cy = ay + arena_size * 0.5;
+half_a = arena_size * 0.5;
+
+px = ax + arena_size + pad;
+py = ay;
+// Panel taller than the arena: slide it up (content height from the last frame).
+pnl_ch > 0 ? (py = max(floor(pad * 0.5), min(ay, gfx_h - pnl_ch - 2)););
+pw = max(gfx_w - px - pad, 180);
+
+active_n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+active_src >= active_n ? (
+  active_src = active_n - 1;
+  slider_automate(slider1);
+);
+load_traj_ui();
+g_tcol = src_colors[active_src];
+g_tcol_dk = dim_hex(g_tcol, 0.22);
+
+// Help layer open: the arena underneath must not react to the mouse.
+hm_on = help_on && mouse_x >= ax && mouse_x <= ax + arena_size && mouse_y >= ay && mouse_y <= ay + arena_size;
+hm_on ? (
+  hm_cap = mouse_cap; hm_x = mouse_x; hm_y = mouse_y;
+  mouse_cap = 0; mouse_x = -10000; mouse_y = -10000;
+  mouse_wheel = 0;
+);
+
+in_arena = view_mode == 0 && (mouse_x >= ax && mouse_x <= ax + arena_size && mouse_y >= ay && mouse_y <= ay + arena_size);
+
+// Speaker under the mouse (PANNER view): tooltip, trim wheel, right-click reset.
+hov_node = -1;
+(in_arena && drag_mode == 0) ? (
+  hv_best = lay_free ? 99 : 1.76 / max(max(grid_cols, grid_rows) - 1, 1) * half_a * 0.5;
+  hv_best = max(min(hv_best, 18 * ui_scale), 4);
+  hv_best *= hv_best;
+  hv_i = 0;
+  loop(num_nodes,
+    hv_dx = mouse_x - (cx + node_x[hv_i] * half_a);
+    hv_dy = mouse_y - (cy + node_y[hv_i] * half_a);
+    hv_d = hv_dx * hv_dx + hv_dy * hv_dy;
+    hv_d < hv_best ? (hv_best = hv_d; hov_node = hv_i;);
+    hv_i += 1;
+  );
+);
+hov_out = hov_node >= 0 ? disp_ch(hov_node) : -1;
+
+(in_arena && mouse_wheel != 0 && (mouse_cap & 24) && hov_out >= 0) ? (
+  set_out_trim(hov_out, floor(out_trim_db[hov_out] * 2 + 0.5) * 0.5 + (mouse_wheel > 0 ? 0.5 : -0.5));
+  sliderchange(-1);
+  mouse_wheel = 0;
+);
+
+((mouse_cap & 2) && !(prev_cap & 2) && hov_node >= 0) ? (
+  spk_move ? (
+    grid_to_free() ? (
+      spk_lock[hov_node] = !spk_lock[hov_node];
+      flash(spk_lock[hov_node] ? "Speaker locked" : "Speaker unlocked", 0xFBBF24);
+      sliderchange(-1);
+    );
+  ) : hov_out >= 0 ? (
+    set_out_trim(hov_out, 0);
+    sliderchange(-1);
+  );
+);
+
+(view_mode == 0 && key_c == 'del' && spk_move && hov_node >= 0 && edit_target == 0) ? (
+  spk_lock[hov_node] && lay_free ? flash("Locked - right-click to unlock first", 0xFBBF24)
+  : grid_to_free() ? (
+    num_nodes <= 1 ? flash("The last speaker can't be deleted", 0xFBBF24) : delete_free_spk(hov_node);
+    hov_node = -1;
+    hov_out = -1;
+  );
+);
+
+// MOVE mode: drag speakers (Ctrl = snap), Alt+click empty space adds one.
+((mouse_cap & 1) && !(prev_cap & 1) && in_arena && drag_mode == 0 && spk_move) ? (
+  hov_node >= 0 ? (
+    edit_target = 0;
+    (lay_free && spk_lock[hov_node]) ? (
+      flash("Locked - right-click to unlock", 0xFBBF24);
+      drag_mode = 4;
+    ) : grid_to_free() ? (
+      drag_spk = hov_node;
+      sel_spk = hov_node;
+      drag_mode = 3;
+    ) : drag_mode = 4;
+  ) : (mouse_cap & 16) ? (
+    edit_target = 0;
+    num_nodes >= 64 ? flash("64 speakers maximum", 0xFBBF24) : (
+      set_free_count((lay_mode >= 0.5 ? free_n : num_nodes) + 1);
+      lay_free_new = free_n - 1;
+      lay_mode >= 0.5 ? (
+        free_x[lay_free_new] = min(max((mouse_x - cx) / half_a, -1), 1);
+        free_y[lay_free_new] = min(max((mouse_y - cy) / half_a, -1), 1);
+        lay_rev += 1;
+      );
+    );
+    drag_mode = 4;
+  );
+);
+
+((mouse_cap & 1) && drag_mode == 3 && drag_spk >= 0 && drag_spk < free_n) ? (
+  dg_x = min(max((mouse_x - cx) / half_a, -1), 1);
+  dg_y = min(max((mouse_y - cy) / half_a, -1), 1);
+  (mouse_cap & 4) ? (
+    dg_x = floor(dg_x * 20 + 0.5) / 20;
+    dg_y = floor(dg_y * 20 + 0.5) / 20;
+  );
+  (dg_x != free_x[drag_spk] || dg_y != free_y[drag_spk]) ? (
+    free_x[drag_spk] = dg_x;
+    free_y[drag_spk] = dg_y;
+    node_x[drag_spk] = dg_x;
+    node_y[drag_spk] = dg_y;
+    lay_preset = 99;
+    lay_rev += 1;
+  );
+);
+
+(in_arena && mouse_wheel != 0) ? (
+  // Multiplicative steps: fine control around a tight focus, fast for wide spreads.
+  set_src_spr_no_auto(active_src, get_src_spr(active_src) * 1.12 ^ (mouse_wheel / 120));
+  commit_src_spr(active_src);
+  mouse_wheel = 0;
+);
+
+((mouse_cap & 1) && !(prev_cap & 1) && in_arena && drag_mode == 0) ? (
+  edit_target = 0;
+  now_t = time_precise();
+  best_s = -1;
+  best_d = 24 * ui_scale;
+  s = 0;
+  loop(active_n,
+    get_eff_xy(s);
+    sx_p = cx + g_ex * half_a;
+    sy_p = cy + g_ey * half_a;
+    d_p = sqrt((mouse_x - sx_p)^2 + (mouse_y - sy_p)^2);
+    d_p < best_d ? (best_d = d_p; best_s = s;);
+    s += 1;
+  );
+  best_s >= 0 ? (
+    active_src = best_s;
+    slider_automate(slider1);
+    gains_dirty = 1;
+  );
+
+  (now_t - last_click_time) < 0.30 ? (
+    set_src_base_xy_no_auto(active_src, 0.0, 0.0);
+    commit_src_base_xy(active_src);
+    last_click_time = -10;
+  ) : (
+    last_click_time = now_t;
+  );
+
+  drag_mode = 1;
+  prev_mx = mouse_x;
+  prev_my = mouse_y;
+);
+
+((mouse_cap & 1) && drag_mode == 1) ? (
+  bx_now = get_src_base_x(active_src);
+  by_now = get_src_base_y(active_src);
+  (mouse_cap & 8) ? (
+    bx_now += (mouse_x - prev_mx) / (half_a * 4.0);
+    by_now += (mouse_y - prev_my) / (half_a * 4.0);
+  ) : (
+    bx_now = (mouse_x - cx) / half_a;
+    by_now = (mouse_y - cy) / half_a;
+  );
+  set_src_base_xy_no_auto(active_src, bx_now, by_now);
+  prev_mx = mouse_x;
+  prev_my = mouse_y;
+);
+
+!(mouse_cap & 1) ? (
+  drag_mode == 1 ? commit_src_base_xy(active_src);
+  drag_mode == 2 && active_slider > 0 ? commit_slider_val(active_slider);
+  drag_mode == 3 ? (sliderchange(-1); drag_spk = -1;);
+  drag_mode = 0;
+  active_slider = 0;
+);
+
+view_mode == 1 ? draw_routing_view() : (
+draw_box(ax, ay, arena_size, arena_size, 0x12161E, 1.0);
+
+// Radiation patterns: grey = where a source sits on one speaker (-1/-3/-6/-10 dB of the peak gain);
+// amber = the hovered/dragged speaker's own pattern (-1/-3/-6/-10/-20 dB).
+// A single-row grid pins sources to the line, so its pattern would only be vertical stripes.
+(show_pat && num_nodes <= 1024 && (lay_free || grid_rows > 1)) ? (
+  pf_fc = drag_mode == 3 ? drag_spk : ((spk_move && num_nodes <= 256) ? hov_node : -1);
+  pf_update(pf_fc);
+  pf_valid ? (
+    sg_i = 0;
+    loop(seg_n,
+      sg_b = sg_i * 5;
+      sg_k = seg_buf[sg_b + 4];
+      sg_l = sg_k % 10;
+      sg_k >= 10 ? set_hex(0xFBBF24, 0.55 - 0.10 * sg_l) : set_hex(0x64748B, 0.22 - 0.04 * sg_l);
+      gfx_line(cx + seg_buf[sg_b] * half_a, cy + seg_buf[sg_b + 1] * half_a,
+               cx + seg_buf[sg_b + 2] * half_a, cy + seg_buf[sg_b + 3] * half_a, 1);
+      sg_i += 1;
+    );
+  );
+);
+
+(!lay_free && grid_cols <= 20 && grid_rows <= 20) ? (
+  set_hex(0x1E2633, 0.65);
+  c_i = 0;
+  loop(grid_cols,
+    gx = floor(cx + node_x[c_i] * half_a + 0.5);
+    gfx_line(gx, ay + 8, gx, ay + arena_size - 8);
+    c_i += 1;
+  );
+  r_i = 0;
+  loop(grid_rows,
+    gy = floor(cy + node_y[r_i * grid_cols] * half_a + 0.5);
+    gfx_line(ax + 8, gy, ax + arena_size - 8, gy);
+    r_i += 1;
+  );
+);
+
+// Every moving source shows its own path; the selected one is drawn brighter.
+p_s = 0;
+loop(active_n,
+  p_tb = p_s * 6;
+  p_tm = floor(slider(tsl_tab[p_tb]) + 0.5);
+  p_tm > 0 ? (
+    p_sz = slider(tsl_tab[p_tb + 2]);
+    p_rat = slider(tsl_tab[p_tb + 3]);
+    p_det = slider(tsl_tab[p_tb + 4]);
+    bx_act = get_src_base_x(p_s);
+    by_act = get_src_base_y(p_s);
+    set_hex(src_colors[p_s], p_s == active_src ? 0.60 : 0.30);
+    segs = (p_s == active_src ? 96 : 64) + 24 * min(max(floor(p_det + 0.5), 1), 8);
+    p_i = 0;
+    traj_eval_gfx(0, p_tm, p_sz, p_rat, p_det);
+    prev_px = cx + min(max(bx_act + g_tx, -1.0), 1.0) * half_a;
+    prev_py = cy + min(max(by_act + g_ty, -1.0), 1.0) * half_a;
+    loop(segs,
+      p_i += 1;
+      traj_eval_gfx(p_i / segs, p_tm, p_sz, p_rat, p_det);
+      cur_px = cx + min(max(bx_act + g_tx, -1.0), 1.0) * half_a;
+      cur_py = cy + min(max(by_act + g_ty, -1.0), 1.0) * half_a;
+      (p_i % 2) == 0 ? gfx_line(prev_px, prev_py, cur_px, cur_py);
+      prev_px = cur_px;
+      prev_py = cur_py;
+    );
+  );
+  p_s += 1;
+);
+
+r_node = lay_free ? max(floor(5.5 * ui_scale + 0.5), 5)
+  : grid_cols > 32 || grid_rows > 32 ? 2 : (grid_cols > 16 || grid_rows > 16 ? 3 : max(floor(4.5 * ui_scale + 0.5), 4));
+show_labels = lay_free || (grid_cols <= 12 && grid_rows <= 12);
+v_mlin = exp(master_db * INV_LN10_20);
+v_inv_m = v_mlin > 0.0000001 ? 1.0 / v_mlin : 0;
+
+v_s = 0;
+loop(NUM_SRCS,
+  v_c = src_colors[v_s];
+  src_cr[v_s] = (v_c >> 16) & 0xFF;
+  src_cg[v_s] = (v_c >> 8) & 0xFF;
+  src_cb[v_s] = v_c & 0xFF;
+  v_s += 1;
+);
+
+// Gain lines: which speakers each source is feeding right now (thicker = louder).
+num_nodes <= 256 ? (
+  v_s = 0;
+  loop(active_n,
+    get_eff_xy(v_s);
+    v_sx = cx + g_ex * half_a;
+    v_sy = cy + g_ey * half_a;
+    v_base = v_s * MAX_NODES;
+    v_i = 0;
+    loop(num_nodes,
+      v_g = src_tgt_g[v_base + v_i] * v_inv_m;
+      v_g > 0.03 ? (
+        set_hex(src_colors[v_s], (v_s == active_src ? 0.14 : 0.07) + 0.45 * v_g);
+        gfx_line(v_sx, v_sy, cx + node_x[v_i] * half_a, cy + node_y[v_i] * half_a, 1);
+      );
+      v_i += 1;
+    );
+    v_s += 1;
+  );
+);
+
+show_labels ? (
+  gfx_setfont(1, "Arial", max(floor(10 * ui_scale + 0.5), 10));
+);
+
+// g_*/v_* loop variables: @gfx must not share loop counters with @sample (separate threads).
+g_i = 0;
+loop(num_nodes,
+  nx = floor(cx + node_x[g_i] * half_a + 0.5);
+  ny = floor(cy + node_y[g_i] * half_a + 0.5);
+  g_out = node_out_ch[g_i];
+
+  // Smooth, continuous meter: fast attack / slow release, no hard on/off threshold.
+  lvl_now = min(max(ch_peak[g_i] * 2.0, sqrt(ch_ms[g_i]) * 2.8), 1.0);
+  disp_lvl[g_i] = lvl_now > disp_lvl[g_i] ? lvl_now : disp_lvl[g_i] * 0.90;
+  lvl = disp_lvl[g_i] < 0.01 ? 0 : disp_lvl[g_i];
+
+  // Colour = mix of the sources feeding this speaker (weighted by gain^2).
+  v_tot = 0; v_r = 0; v_gc = 0; v_b = 0;
+  v_s = 0;
+  loop(active_n,
+    v_g = src_tgt_g[v_s * MAX_NODES + g_i] * v_inv_m;
+    v_w = v_g * v_g;
+    v_tot += v_w;
+    v_r += v_w * src_cr[v_s];
+    v_gc += v_w * src_cg[v_s];
+    v_b += v_w * src_cb[v_s];
+    v_s += 1;
+  );
+  v_tot > 0.000001 ? (v_r /= v_tot; v_gc /= v_tot; v_b /= v_tot;) : (v_r = 0x00; v_gc = 0xE5; v_b = 0xFF;);
+  v_foot = min(v_tot, 1);
+  v_rd = r_node;
+
+  g_out < 0 ? (
+    set_hex(0x28303D, 0.70);
+    gfx_rect(nx - r_node, ny - r_node, r_node * 2 + 1, r_node * 2 + 1);
+    // Panned to a speaker without an output: warn in red.
+    v_foot > 0.01 ? (
+      set_hex(0xEF4444, 0.35 + 0.5 * v_foot);
+      rect_line(nx - r_node - 1, ny - r_node - 1, r_node * 2 + 3, r_node * 2 + 3);
+    );
+  ) : (
+    // Faint source tint = where the source points (even when silent); bright = actual output level.
+    v_k = min(0.30 * sqrt(v_foot) + 0.80 * lvl, 1);
+    v_cr = 0x47 + (v_r - 0x47) * v_k;
+    v_cg = 0x55 + (v_gc - 0x55) * v_k;
+    v_cb = 0x69 + (v_b - 0x69) * v_k;
+    v_wt = 0.30 * lvl;
+    gfx_r = (v_cr + (255 - v_cr) * v_wt) / 255;
+    gfx_g = (v_cg + (255 - v_cg) * v_wt) / 255;
+    gfx_b = (v_cb + (255 - v_cb) * v_wt) / 255;
+    gfx_a = 0.92;
+    v_rd = r_node >= 4 ? r_node + floor(lvl * r_node * 0.7 + 0.5) : r_node;
+    gfx_rect(nx - v_rd, ny - v_rd, v_rd * 2 + 1, v_rd * 2 + 1);
+
+    v_tr = out_trim_db[g_out];
+    abs(v_tr) >= 0.25 ? (
+      set_hex(v_tr > 0 ? 0xFBBF24 : 0x60A5FA, 0.90);
+      rect_line(nx - v_rd - 2, ny - v_rd - 2, v_rd * 2 + 5, v_rd * 2 + 5);
+    );
+    ch_peak[g_i] >= 0.99 ? (
+      set_hex(0xEF4444, 1.0);
+      rect_line(nx - v_rd - 3, ny - v_rd - 3, v_rd * 2 + 7, v_rd * 2 + 7);
+    );
+  );
+
+  show_labels ? (
+    set_hex(0x94A3B8, 0.85);
+    gfx_x = nx - r_node;
+    gfx_y = ny + floor(r_node * 1.7) + 3;
+    g_out >= 0 ? sprintf(#v_lbl, "%d>%d", g_i + 1, g_out + 1) : sprintf(#v_lbl, "%d>-", g_i + 1);
+    gfx_drawstr(#v_lbl);
+    (g_out >= 0 && abs(out_trim_db[g_out]) >= 0.25) ? (
+      v_tr = out_trim_db[g_out];
+      set_hex(v_tr > 0 ? 0xFBBF24 : 0x60A5FA, 0.95);
+      v_tr > 0 ? sprintf(#v_lbl, "+%.1f", v_tr) : sprintf(#v_lbl, "%.1f", v_tr);
+      gfx_x = nx + floor(r_node * 1.7) + 2;
+      gfx_y = ny - floor(r_node * 1.7) - gfx_texth;
+      gfx_drawstr(#v_lbl);
+    );
+  );
+
+  spk_move ? (
+    (lay_free && spk_lock[g_i]) ? (
+      // Padlock: body + shackle.
+      lk_x = nx + v_rd + 3;
+      lk_y = ny - v_rd - 8;
+      set_hex(0xFBBF24, 1.0);
+      gfx_rect(lk_x, lk_y + 3, 7, 5);
+      gfx_arc(lk_x + 3, lk_y + 3, 2.5, -1.5708, 1.5708, 1);
+    ) : (
+      set_hex(0xE2E8F0, drag_spk == g_i ? 0.95 : 0.35);
+      gfx_circle(nx, ny, v_rd + 5, 0, 1);
+    );
+  );
+
+  (spk_move && sel_spk == g_i) ? (
+    set_hex(0xFBBF24, 1.0);
+    rect_line(nx - v_rd - 3, ny - v_rd - 3, v_rd * 2 + 7, v_rd * 2 + 7);
+  );
+
+  hov_node == g_i ? (
+    set_hex(0xFFFFFF, 0.95);
+    rect_line(nx - v_rd - 4, ny - v_rd - 4, v_rd * 2 + 9, v_rd * 2 + 9);
+  );
+
+  g_i += 1;
+);
+
+s = 0;
+loop(active_n,
+  get_eff_xy(s);
+  ex_s = cx + g_ex * half_a;
+  ey_s = cy + g_ey * half_a;
+  v_spr = get_src_spr(s);
+  // Circle = SPREAD setting (ring radius in RING mode). Gain lines show which speakers play.
+  col_hex = src_colors[s];
+  is_act = (s == active_src);
+  r_m = is_act ? floor(6 * ui_scale + 0.5) : floor(4 * ui_scale + 0.5);
+  sp_px = max(v_spr * half_a, r_m + 6);
+  hov_s = in_arena && !spk_move && drag_mode == 0 && ((mouse_x - ex_s)^2 + (mouse_y - ey_s)^2) < (24 * ui_scale)^2;
+
+  v_md = floor(ring_mode + 0.5);
+  v_md == 6 ? (
+    // LINE / BAR: the bar itself.
+    v_hl = mode_pa * half_a;
+    v_ux = cos(mode_pb * PI) * v_hl;
+    v_uy = sin(mode_pb * PI) * v_hl;
+    set_hex(col_hex, is_act ? 0.55 : 0.25);
+    gfx_line(ex_s - v_ux, ey_s - v_uy, ex_s + v_ux, ey_s + v_uy, 1);
+    gfx_line(ex_s - v_ux + 1, ey_s - v_uy, ex_s + v_ux + 1, ey_s + v_uy, 1);
+    gfx_line(ex_s - v_ux, ey_s - v_uy + 1, ex_s + v_ux, ey_s + v_uy + 1, 1);
+    set_hex(col_hex, is_act ? 0.18 : 0.08);
+    gfx_circle(ex_s - v_ux, ey_s - v_uy, max(v_spr * half_a * 0.5, 3), 0, 1);
+    gfx_circle(ex_s + v_ux, ey_s + v_uy, max(v_spr * half_a * 0.5, 3), 0, 1);
+  ) : v_md == 7 ? (
+    // RIPPLE: rings travelling outward at the wave speed.
+    v_per = max((0.02 + mode_pa * 0.98) * 0.5, 0.01);
+    v_k = 0;
+    loop(3,
+      v_ph = time_precise() / v_per + v_k / 3;
+      v_ph -= floor(v_ph);
+      set_hex(col_hex, (1 - v_ph) * (is_act ? 0.40 : 0.15));
+      gfx_circle(ex_s, ey_s, r_m + 4 + v_ph * half_a, 0, 1);
+      v_k += 1;
+    );
+  ) : (v_md == 2 || v_md == 3 || v_md == 4) ? (
+    // VBAP / NEAREST / INVERSE: no spread size; the gain lines show the speakers.
+    0;
+  ) : (
+    set_hex(col_hex, is_act ? 0.06 : 0.03);
+    gfx_circle(ex_s, ey_s, sp_px, 1, 1);
+    set_hex(col_hex, is_act ? 0.45 : 0.18);
+    gfx_circle(ex_s, ey_s, sp_px, 0, 1);
+  );
+
+  // Input level halo (-60..0 dBFS).
+  v_pk = src_pk[s];
+  v_lv = v_pk > 0.000001 ? min(max((20 * log10(v_pk) + 60) / 60, 0), 1) : 0;
+  v_lv > 0 ? (
+    set_hex(col_hex, 0.25 + 0.45 * v_lv);
+    gfx_circle(ex_s, ey_s, r_m + 3 + v_lv * 10 * ui_scale, 0, 1);
+  );
+
+  set_hex(col_hex, is_act ? 1.0 : 0.65);
+  gfx_rect(ex_s - r_m, ey_s - r_m, r_m * 2 + 1, r_m * 2 + 1);
+  is_act ? (
+    // Selected source: white frame + crosshair ticks, easy to spot at a glance.
+    set_hex(0xFFFFFF, 0.95);
+    rect_line(ex_s - r_m - 2, ey_s - r_m - 2, r_m * 2 + 5, r_m * 2 + 5);
+    set_hex(col_hex, 0.9);
+    gfx_line(ex_s - r_m - 9, ey_s, ex_s - r_m - 4, ey_s);
+    gfx_line(ex_s + r_m + 4, ey_s, ex_s + r_m + 9, ey_s);
+    gfx_line(ex_s, ey_s - r_m - 9, ex_s, ey_s - r_m - 4);
+    gfx_line(ex_s, ey_s + r_m + 4, ex_s, ey_s + r_m + 9);
+  );
+  hov_s ? (
+    set_hex(0xFFFFFF, 0.55);
+    gfx_circle(ex_s, ey_s, r_m + 6, 0, 1);
+  );
+
+  // Label card: name + input, trajectory + speed, input meter.
+  v_in = s == 0 ? src1_in : (s == 1 ? src2_in : (s == 2 ? src3_in : src4_in));
+  v_tm = floor(slider(tsl_tab[s * 6]) + 0.5);
+  v_tm > 0 ? (
+    traj_label(v_tm);
+    sprintf(#v_lbl2, "%s %.2fHz", #t_lbl, slider(tsl_tab[s * 6 + 1]));
+  ) : (
+    sprintf(#v_lbl2, "STATIC");
+  );
+  sprintf(#v_lbl, "S%d  IN%d", s + 1, floor(v_in + 0.5));
+  f_l1 = max(floor(12 * ui_scale + 0.5), 11);
+  f_l2 = max(floor(10 * ui_scale + 0.5), 10);
+  gfx_setfont(1, "Arial", f_l1, 'b');
+  gfx_measurestr(#v_lbl, v_w1, v_h1);
+  gfx_setfont(2, "Arial", f_l2);
+  gfx_measurestr(#v_lbl2, v_w2, v_h2);
+  v_cw = max(max(v_w1, v_w2), 36 * ui_scale) + 8;
+  v_chh = v_h1 + v_h2 + 10;
+  v_lx = ex_s + r_m + 8;
+  v_lx + v_cw > ax + arena_size - 2 ? v_lx = ex_s - r_m - 8 - v_cw;
+  v_ly = min(max(ey_s - v_h1 * 0.5 - 2, ay + 2), ay + arena_size - v_chh - 2);
+  draw_box(v_lx, v_ly, v_cw, v_chh, 0x0B0E13, is_act ? 0.82 : 0.62);
+  set_hex(col_hex, is_act ? 0.9 : 0.5);
+  gfx_rect(v_lx, v_ly, 2, v_chh);
+  gfx_setfont(1);
+  set_hex(0xF8FAFC, 0.95);
+  gfx_x = v_lx + 5; gfx_y = v_ly + 2;
+  gfx_drawstr(#v_lbl);
+  gfx_setfont(2);
+  set_hex(0x94A3B8, 0.95);
+  gfx_x = v_lx + 5; gfx_y = v_ly + 2 + v_h1;
+  gfx_drawstr(#v_lbl2);
+  v_mw = v_cw - 10;
+  draw_box(v_lx + 5, v_ly + v_chh - 5, v_mw, 3, 0x1E2633, 1.0);
+  draw_box(v_lx + 5, v_ly + v_chh - 5, floor(v_mw * v_lv + 0.5), 3, v_pk >= 0.99 ? 0xEF4444 : col_hex, 1.0);
+
+  s += 1;
+);
+
+// Speaker tooltip: output, level, trim and what each source sends to it.
+hov_node >= 0 ? (
+  f_tt = max(floor(11 * ui_scale + 0.5), 11);
+  gfx_setfont(1, "Arial", f_tt);
+  tt_lh = gfx_texth + 2;
+  tt_n = 0;
+  v_s = 0;
+  loop(active_n,
+    src_tgt_g[v_s * MAX_NODES + hov_node] * v_inv_m > 0.001 ? tt_n += 1;
+    v_s += 1;
+  );
+  tt_w = floor(190 * ui_scale + 0.5);
+  tt_h = (5 + max(tt_n, 1)) * tt_lh + 10;
+  tt_x = mouse_x + 18;
+  tt_x + tt_w > ax + arena_size - 2 ? tt_x = mouse_x - 18 - tt_w;
+  tt_y = min(mouse_y + 18, ay + arena_size - tt_h - 2);
+  draw_box(tt_x, tt_y, tt_w, tt_h, 0x0B0E13, 0.94);
+  set_hex(0x475569, 1.0);
+  rect_line(tt_x, tt_y, tt_w, tt_h);
+
+  gfx_x = tt_x + 8; gfx_y = tt_y + 5;
+  set_hex(0xF8FAFC, 1.0);
+  hov_out >= 0 ? sprintf(#v_lbl, "SPEAKER %d  >  OUT %d", hov_node + 1, hov_out + 1)
+               : sprintf(#v_lbl, "SPEAKER %d  >  no output", hov_node + 1);
+  gfx_drawstr(#v_lbl);
+
+  v_pk = ch_peak[hov_node];
+  v_pk > 0.00001 ? sprintf(#v_lbl, "Level   %.1f dB", 20 * log10(v_pk)) : strcpy(#v_lbl, "Level   -inf");
+  set_hex(v_pk >= 0.99 ? 0xEF4444 : 0xCBD5E1, 1.0);
+  gfx_x = tt_x + 8; gfx_y += tt_lh;
+  gfx_drawstr(#v_lbl);
+
+  set_hex(0xCBD5E1, 1.0);
+  sprintf(#v_lbl, "Pos   X %.2f   Y %.2f%s", node_x[hov_node], -node_y[hov_node],
+          (lay_free && spk_lock[hov_node]) ? "   LOCKED" : "");
+  gfx_x = tt_x + 8; gfx_y += tt_lh;
+  gfx_drawstr(#v_lbl);
+
+  v_tr = hov_out >= 0 ? out_trim_db[hov_out] : 0;
+  v_tr > 0 ? sprintf(#v_lbl, "Out trim   +%.1f dB", v_tr) : sprintf(#v_lbl, "Out trim   %.1f dB", v_tr);
+  set_hex(abs(v_tr) >= 0.25 ? (v_tr > 0 ? 0xFBBF24 : 0x60A5FA) : 0xCBD5E1, 1.0);
+  gfx_x = tt_x + 8; gfx_y += tt_lh;
+  gfx_drawstr(#v_lbl);
+
+  tt_n == 0 ? (
+    set_hex(0x64748B, 1.0);
+    gfx_x = tt_x + 8; gfx_y += tt_lh;
+    gfx_drawstr("No source here");
+  );
+  v_s = 0;
+  loop(active_n,
+    v_g = src_tgt_g[v_s * MAX_NODES + hov_node] * v_inv_m;
+    v_g > 0.001 ? (
+      gfx_y += tt_lh;
+      set_hex(src_colors[v_s], 1.0);
+      gfx_x = tt_x + 8;
+      sprintf(#v_lbl, "S%d   %.1f dB", v_s + 1, 20 * log10(v_g));
+      gfx_drawstr(#v_lbl);
+      v_bx = tt_x + floor(tt_w * 0.55);
+      v_bw = tt_w - (v_bx - tt_x) - 8;
+      draw_box(v_bx, gfx_y + tt_lh * 0.35, v_bw, 4, 0x1E2633, 1.0);
+      draw_box(v_bx, gfx_y + tt_lh * 0.35, floor(v_bw * v_g + 0.5), 4, src_colors[v_s], 1.0);
+    );
+    v_s += 1;
+  );
+
+  set_hex(0x64748B, 1.0);
+  gfx_x = tt_x + 8; gfx_y += tt_lh;
+  gfx_drawstr(spk_move ? "Drag: move  |  R-click: lock  |  Del: delete"
+             : hov_out >= 0 ? "Shift+wheel: trim  |  R-click: 0 dB" : "Map it in ROUTING");
+);
+
+// Hint bar: what the mouse does right now.
+gfx_setfont(1, "Arial", max(floor(10 * ui_scale + 0.5), 10));
+spk_move ? strcpy(#hint, "MOVE SPEAKERS:  drag = move (Ctrl snaps)   R-click = lock   Del = delete   Alt+click = add")
+         : sprintf(#hint, "S%d:  click/drag = move   double-click = centre   wheel = spread   Shift+wheel on speaker = trim", active_src + 1);
+gfx_measurestr(#hint, tw, th);
+draw_box(ax + 1, ay + arena_size - th - 7, arena_size - 2, th + 6, 0x0B0E13, 0.75);
+set_hex(spk_move ? 0xFBBF24 : 0x94A3B8, 0.95);
+gfx_x = ax + floor((arena_size - tw) * 0.5); gfx_y = ay + arena_size - th - 4;
+gfx_drawstr(#hint);
+); // end PANNER arena
+
+(strlen(#fl_msg) > 0 && time_precise() - fl_t < 3) ? (
+  gfx_setfont(1, "Arial", max(floor(12 * ui_scale + 0.5), 11), 'b');
+  gfx_measurestr(#fl_msg, tw, th);
+  fl_x = ax + floor((arena_size - tw) * 0.5) - 10;
+  fl_y = ay + floor(10 * ui_scale + 0.5);
+  draw_box(fl_x, fl_y, tw + 20, th + 10, 0x0B0E13, 0.92);
+  set_hex(fl_col, 1.0);
+  rect_line(fl_x, fl_y, tw + 20, th + 10);
+  gfx_x = fl_x + 10; gfx_y = fl_y + 5;
+  gfx_drawstr(#fl_msg);
+);
+
+set_hex(0x283242, 1.0);
+gfx_rect(ax, ay, arena_size, 1);
+gfx_rect(ax, ay + arena_size - 1, arena_size, 1);
+gfx_rect(ax, ay, 1, arena_size);
+gfx_rect(ax + arena_size - 1, ay, 1, arena_size);
+
+hm_on ? (mouse_cap = hm_cap; mouse_x = hm_x; mouse_y = hm_y;);
+
+pw > 150 ? (
+  f_title = max(floor(14 * ui_scale + 0.5), 13);
+  f_sub = max(floor(11 * ui_scale + 0.5), 11);
+  f_btn = max(floor(11 * ui_scale + 0.5), 11);
+
+  pnl_h = max(arena_size, view_mode == 0 ? pnl_ch : 0);
+  draw_box(px, py, pw, pnl_h, 0x12161E, 1.0);
+  set_hex(0x283242, 1.0);
+  rect_line(px, py, pw, pnl_h);
+
+  gfx_setfont(1, "Arial", f_title, 'b');
+  set_hex(0xF1F5F9, 1.0);
+  gfx_x = px + floor(12 * ui_scale + 0.5); gfx_y = py + floor(8 * ui_scale + 0.5);
+  gfx_drawstr("MAZON TACTILE PANNER");
+
+  gfx_measurestr("MAZON TACTILE PANNER", tw, th);
+  hb_sz = floor(20 * ui_scale + 0.5);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(px + pw - floor(12 * ui_scale + 0.5) - hb_sz, py + floor(8 * ui_scale + 0.5), hb_sz, hb_sz, "?", help_on, 0x173545, 0x38BDF8) ? (
+    help_on = !help_on;
+    help_on ? (help_req = 0;);
+  );
+  gfx_setfont(1, "Arial", f_sub);
+  set_hex(0x94A3B8, 1.0);
+  gfx_x = px + floor(12 * ui_scale + 0.5); gfx_y = py + floor(8 * ui_scale + 0.5) + th + 2;
+  lay_name(lay_free ? lay_preset : 0);
+  map_mode >= 0.5
+    ? sprintf(#grid_sub, "%s (%d speakers) | Custom map", #lay_lbl, num_nodes)
+    : sprintf(#grid_sub, "%s (%d speakers) | Auto from Out %d", #lay_lbl, num_nodes, out_offset + 1);
+  gfx_drawstr(#grid_sub);
+
+  gfx_measurestr(#grid_sub, tw, th2);
+  bh = floor(20 * ui_scale + 0.5);
+  gap = floor(4 * ui_scale + 0.5);
+  bx = px + floor(12 * ui_scale + 0.5);
+  bw = pw - floor(24 * ui_scale + 0.5);
+  bh_m = floor(20 * ui_scale + 0.5);
+
+  // View tabs
+  tab_y = py + floor(8 * ui_scale + 0.5) + th + th2 + floor(6 * ui_scale + 0.5);
+  tab_w = floor((bw - gap) * 0.5);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(bx, tab_y, tab_w, bh, "PANNER", view_mode == 0, 0x173545, 0x38BDF8) ? (view_mode = 0; edit_target = 0;);
+  draw_btn(bx + tab_w + gap, tab_y, tab_w, bh, "ROUTING", view_mode == 1, 0x241E3B, 0xC4B5FD) ? (view_mode = 1; edit_target = 0;);
+
+  // ---- Source chips: click to select, x to delete, empty slot to add ----
+  src_row_y = tab_y + bh + floor(6 * ui_scale + 0.5);
+  chip_h = floor(34 * ui_scale + 0.5);
+  chip_w = floor((bw - gap * 3) / 4);
+  x_sz = floor(13 * ui_scale + 0.5);
+  f_small = max(floor(9 * ui_scale + 0.5), 9);
+  click_now = (mouse_cap & 1) && !(prev_cap & 1) && drag_mode == 0;
+  del_req = -1;
+  s = 0;
+  loop(NUM_SRCS,
+    chip_x = bx + s * (chip_w + gap);
+    hov_c = mouse_x >= chip_x && mouse_x <= chip_x + chip_w && mouse_y >= src_row_y && mouse_y <= src_row_y + chip_h;
+    col_s = src_colors[s];
+    s < active_n ? (
+      is_sel = (s == active_src);
+      draw_box(chip_x, src_row_y, chip_w, chip_h, is_sel ? dim_hex(col_s, 0.24) : (hov_c ? 0x1F2937 : 0x151B26), 1.0);
+      set_hex(col_s, 1.0);
+      gfx_rect(chip_x, src_row_y, floor(3 * ui_scale + 0.5), chip_h);
+      is_sel ? (
+        gfx_rect(chip_x, src_row_y, chip_w, 1);
+        gfx_rect(chip_x, src_row_y + chip_h - 1, chip_w, 1);
+        gfx_rect(chip_x + chip_w - 1, src_row_y, 1, chip_h);
+      );
+
+      gfx_setfont(1, "Arial", f_btn, 'b');
+      set_hex(col_s, 1.0);
+      gfx_x = chip_x + floor(7 * ui_scale + 0.5);
+      gfx_y = src_row_y + floor(3 * ui_scale + 0.5);
+      sprintf(#s_tab, "S%d", s + 1);
+      gfx_drawstr(#s_tab);
+      gfx_setfont(1, "Arial", f_small);
+      set_hex(0x94A3B8, 1.0);
+      sprintf(#s_tab, " IN %d", floor(slider(31 + s) + 0.5));
+      gfx_drawstr(#s_tab);
+
+      traj_label(floor(slider(tsl_tab[s * 6]) + 0.5));
+      slider(tsl_tab[s * 6]) < 0.5 ? strcpy(#t_lbl, "STATIC");
+      set_hex(is_sel ? 0xE2E8F0 : 0x64748B, 1.0);
+      gfx_x = chip_x + floor(7 * ui_scale + 0.5);
+      gfx_y = src_row_y + chip_h - f_small - floor(4 * ui_scale + 0.5);
+      gfx_drawstr(#t_lbl);
+
+      // Delete (x) on hover/selected; not shown when only one source is left.
+      (active_n > 1 && (is_sel || hov_c)) ? (
+        xb_x = chip_x + chip_w - x_sz - 2;
+        xb_y = src_row_y + 2;
+        hov_x = mouse_x >= xb_x && mouse_x <= xb_x + x_sz && mouse_y >= xb_y && mouse_y <= xb_y + x_sz;
+        draw_box(xb_x, xb_y, x_sz, x_sz, hov_x ? 0x7F1D1D : 0x0B0E13, 0.9);
+        set_hex(hov_x ? 0xFCA5A5 : 0x94A3B8, 1.0);
+        gfx_line(xb_x + 3, xb_y + 3, xb_x + x_sz - 4, xb_y + x_sz - 4);
+        gfx_line(xb_x + x_sz - 4, xb_y + 3, xb_x + 3, xb_y + x_sz - 4);
+        (click_now && hov_x) ? (del_req = s; hov_c = 0;);
+      );
+
+      (click_now && hov_c) ? (
+        edit_target = 0;
+        active_src = s;
+        slider_automate(slider1);
+        gains_dirty = 1;
+      );
+    ) : s == active_n ? (
+      draw_box(chip_x, src_row_y, chip_w, chip_h, hov_c ? 0x173545 : 0x10151D, 1.0);
+      set_hex(col_s, hov_c ? 0.9 : 0.45);
+      gfx_rect(chip_x, src_row_y, chip_w, 1);
+      gfx_rect(chip_x, src_row_y + chip_h - 1, chip_w, 1);
+      gfx_rect(chip_x, src_row_y, 1, chip_h);
+      gfx_rect(chip_x + chip_w - 1, src_row_y, 1, chip_h);
+      gfx_setfont(1, "Arial", f_btn, 'b');
+      sprintf(#s_tab, "+ ADD S%d", s + 1);
+      gfx_measurestr(#s_tab, tw, th);
+      gfx_x = chip_x + floor((chip_w - tw) * 0.5 + 0.5);
+      gfx_y = src_row_y + floor((chip_h - th) * 0.5 + 0.5);
+      gfx_drawstr(#s_tab);
+      (click_now && hov_c) ? (
+        edit_target = 0;
+        num_active_srcs = active_n + 1;
+        active_src = s;
+        slider_automate(slider21);
+        slider_automate(slider1);
+        gains_dirty = 1;
+      );
+    ) : (
+      draw_box(chip_x, src_row_y, chip_w, chip_h, 0x0E1218, 1.0);
+    );
+    s += 1;
+  );
+  del_req >= 0 ? (
+    edit_target = 0;
+    delete_src(del_req);
+    active_n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+    load_traj_ui();
+  );
+
+  num_y = src_row_y + chip_h + floor(7 * ui_scale + 0.5);
+  bx = px + floor(12 * ui_scale + 0.5);
+  num_step = floor(26 * ui_scale + 0.5);
+  // Row 1: layout menu (standard, user presets, save) + MOVE + PATTERN toggles.
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  lb_tw = floor((bw - gap * 2) * 0.25);
+  lb_w = bw - lb_tw * 2 - gap * 2;
+  lay_name(lay_free ? lay_preset : 0);
+  sprintf(#lay_btn, "LAYOUT: %s  v", #lay_lbl);
+  draw_btn(bx, num_y, lb_w, bh, #lay_btn, 0, 0x173545, 0x38BDF8) ? (
+    edit_target = 0;
+    open_layout_menu(bx, num_y + bh);
+  );
+  draw_btn(bx + lb_w + gap, num_y, lb_tw, bh, "MOVE", spk_move, 0x4A3410, 0xFBBF24) ? (
+    edit_target = 0;
+    spk_move = !spk_move;
+    view_mode = 0;
+  );
+  draw_btn(bx + lb_w + lb_tw + gap * 2, num_y, lb_tw, bh, "PATTERN", show_pat, 0x3A3A1A, 0xFDE68A) ? (
+    edit_target = 0;
+    show_pat = !show_pat;
+  );
+
+  // Row 2: grid size, or the speaker count of a free layout.
+  lay_free ? (
+    draw_num_row(num_y + num_step, "SPEAKERS (1..64)", num_nodes, 1, 64, 10, 0xFBBF24);
+  ) : (
+    nr_w = floor((bw - gap * 2) * 0.5);
+    nr_x = bx;
+    draw_num_row(num_y + num_step, "COLS", grid_cols_s, 2, 64, 1, 0x38BDF8);
+    nr_x = bx + nr_w + gap * 2;
+    draw_num_row(num_y + num_step, "ROWS", grid_rows_s, 1, 64, 2, 0x38BDF8);
+    nr_w = 0;
+  );
+
+  bar_step = floor(31 * ui_scale + 0.5);
+  view_mode == 1 ? (
+    draw_panel_routing(num_y + num_step * 2 + floor(6 * ui_scale + 0.5));
+  ) : (
+  bar_start = num_y + num_step * 2 + floor(6 * ui_scale + 0.5);
+
+  cur_sp_val = get_src_spr(active_src);
+  cur_sp_val = draw_bar(bar_start, "SPREAD", cur_sp_val, 0.01, 1.5, 201, src_colors[active_src], 2);
+
+  // ---- TRAJECTORY section: visual shape picker + per-shape parameters ----
+  sec_y = bar_start + bar_step + floor(2 * ui_scale + 0.5);
+  sprintf(#traj_sec, "TRAJECTORY  -  S%d", active_src + 1);
+  tile_y = draw_section(sec_y, #traj_sec, g_tcol);
+  tile_gap = floor(4 * ui_scale + 0.5);
+  tile_w = floor((bw - tile_gap * 5) / 6);
+  tile_h = floor(46 * ui_scale + 0.5);
+  m_i = 0;
+  loop(12,
+    draw_traj_tile(bx + (m_i % 6) * (tile_w + tile_gap), tile_y + floor(m_i / 6) * (tile_h + tile_gap), tile_w, tile_h, m_i);
+    m_i += 1;
+  );
+
+  dir_y = tile_y + tile_h * 2 + tile_gap + floor(5 * ui_scale + 0.5);
+  dir_w = floor((bw - tile_gap) * 0.5);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(bx, dir_y, dir_w, bh_m, "FORWARD  >", !g_tdir, g_tcol_dk, g_tcol) ? (
+    edit_target = 0; set_traj(5, 0); automate_traj(5);
+  );
+  draw_btn(bx + dir_w + tile_gap, dir_y, dir_w, bh_m, "<  REVERSE", g_tdir, g_tcol_dk, g_tcol) ? (
+    edit_target = 0; set_traj(5, 1); automate_traj(5);
+  );
+
+  tb_start = dir_y + bh_m + floor(8 * ui_scale + 0.5);
+  draw_bar(tb_start,              "SPEED (Hz)", g_tsp, 0.0, 4.0, 202, g_tcol, 2);
+  draw_bar(tb_start + bar_step,   "SIZE", g_tsz, 0.02, 0.95, 207, g_tcol, 2);
+  draw_bar(tb_start + bar_step*2, "ASPECT (X:Y)", g_trat, 0.25, 2.50, 208, g_tcol, 2);
+  det_y = tb_start + bar_step * 3;
+  has_det = 1;
+  g_tm == 2 ? strcpy(#det_lbl, "SPIRAL TURNS")
+  : g_tm == 3 ? strcpy(#det_lbl, "SCAN LINES")
+  : g_tm == 4 ? strcpy(#det_lbl, "LISSAJOUS N  (N : N+1)")
+  : g_tm == 8 ? strcpy(#det_lbl, "ROSE K  (petals)")
+  : g_tm == 10 ? strcpy(#det_lbl, "STAR POINTS  (N + 3)")
+  : g_tm == 11 ? strcpy(#det_lbl, "WANDER COMPLEXITY")
+  : has_det = 0;
+  has_det ? (
+    draw_bar(det_y, #det_lbl, g_tdet, 1, 8, 209, g_tcol, 0);
+  ) : (
+    gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11));
+    set_hex(0x475569, 1.0);
+    gfx_x = bx; gfx_y = det_y;
+    gfx_drawstr(g_tm == 0 ? "DETAIL: pick a trajectory above" : "DETAIL: not used by this shape");
+  );
+
+  draw_bar(det_y + bar_step, "MORPH TIME (s)  shape changes glide", morph_time, 0.0, 10.0, 211, g_tcol, 2);
+
+  // ---- FILTER / OUTPUT ----
+  fb_start = det_y + bar_step * 2 + floor(6 * ui_scale + 0.5);
+  half_bw = floor((bw - tile_gap * 2) * 0.5);
+  hpf_hz     = draw_bar_xw(bx, half_bw, fb_start, "HPF (Hz)", hpf_hz, 0.1, 25.0, 203, 0x00E5FF, 1);
+  lpf_hz     = draw_bar_xw(bx + bw - half_bw, half_bw, fb_start, "LPF (Hz)", lpf_hz, 20.0, 100.0, 204, 0x00E5FF, 1);
+  master_db  = draw_bar(fb_start + bar_step, "MASTER GAIN (dB)", master_db, -24.0, 12.0, 206, 0x00E5FF, 1);
+
+  // ---- PANNING MODE: visual tile picker + the mode's own parameters ----
+  pan_cur = min(max(floor(ring_mode + 0.5), 0), 9);
+  law_name(pan_cur);
+  pan_warn = law_heavy_now(pan_cur, active_n);
+  sprintf(#pan_sec, pan_warn ? "PANNING  -  %s   ! CPU HEAVY" : "PANNING  -  %s", #law_lbl);
+  pt_y = draw_section(fb_start + bar_step * 2 - floor(2 * ui_scale + 0.5), #pan_sec, pan_warn ? 0xF59E0B : 0x38BDF8);
+  pt_w = floor((bw - tile_gap * 4) / 5);
+  pt_h = floor(32 * ui_scale + 0.5);
+  pan_hov = -1;
+  m_i = 0;
+  loop(10,
+    draw_pan_tile(bx + (m_i % 5) * (pt_w + tile_gap), pt_y + floor(m_i / 5) * (pt_h + tile_gap), pt_w, pt_h, m_i);
+    m_i += 1;
+  );
+  cur_md = min(max(floor(ring_mode + 0.5), 0), 9);
+  mp_y = pt_y + pt_h * 2 + tile_gap * 2;
+  pan_hov >= 0 ? (
+    // Hovering a tile: describe it in place of the parameter row.
+    law_desc(pan_hov);
+    gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11));
+    set_hex(law_heavy(pan_hov) ? 0xF59E0B : 0x94A3B8, 1.0);
+    gfx_x = bx; gfx_y = mp_y;
+    gfx_drawstr(#law_ds);
+    pnl_end = mp_y + (law_param_labels(cur_md) ? bar_step - floor(4 * ui_scale + 0.5) : floor(14 * ui_scale + 0.5));
+  ) : law_param_labels(cur_md) ? (
+    draw_bar_xw(bx, half_bw, mp_y, #pa_lbl, mode_pa, 0, 1, 212, 0x38BDF8, -1);
+    draw_bar_xw(bx + bw - half_bw, half_bw, mp_y, #pb_lbl, mode_pb, 0, 1, 213, 0x38BDF8, -1);
+    pnl_end = mp_y + bar_step - floor(4 * ui_scale + 0.5);
+  ) : (
+    gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11));
+    set_hex(0x64748B, 1.0);
+    gfx_x = bx; gfx_y = mp_y;
+    gfx_drawstr(#pa_lbl);
+    pnl_end = mp_y + floor(14 * ui_scale + 0.5);
+  );
+  pnl_ch = pnl_end - py + pad * 0.6;
+  ); // end PANNER panel
+);
+
+help_on ? draw_help();
+
+prev_cap = mouse_cap;

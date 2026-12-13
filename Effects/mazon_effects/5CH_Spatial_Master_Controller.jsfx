@@ -1,0 +1,31 @@
+desc:5CH Spatial Master Controller
+// Global controller for the 5CH Horizontal Spatial Source JSFX.
+// Insert ONE instance in the project. It can live on a dedicated
+// muted/utility track or on the master. Audio passes through unchanged.
+//
+// Shared memory namespace must match the source plugin.
+options:gmem=IEM_5CH_SPATIAL_CONTROL_V1
+
+slider1:1<0,1,1{OFF,ON}>Global Random Movement
+slider2:100<0,200,1>Global Movement Intensity (%)
+slider3:100<1,400,1>Global Movement Speed (%)
+slider4:0<0,1,1{RUN,FREEZE}>Freeze All Sources
+
+in_pin:Stereo Input
+out_pin:Stereo Output
+
+@init
+
+@slider
+// Values are published in @block.
+
+@block
+gmem[0] = slider1; // random movement enable
+gmem[1] = slider2 / 100; // intensity multiplier
+gmem[2] = slider3 / 100; // speed multiplier
+gmem[3] = slider4; // freeze all
+
+@sample
+// Transparent audio pass-through.
+spl0 = spl0;
+spl1 = spl1;

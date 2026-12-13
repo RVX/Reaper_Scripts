@@ -1,0 +1,219 @@
+desc:SoundPlethora Generator (Mazon)
+
+slider1:1000<0.1,20000,0.1>Frequency Hz
+slider2:0<0,7,1{Sine,Pink Noise,Log Sweep,White Noise,Impulse,Square,Burst,Oct-Band}>Signal Type
+slider3:-36<-60,0,0.1>Volume dBFS
+slider4:0.1<0.1,20000,0.1>Sweep Low Hz
+slider5:20000<0.1,20000,0.1>Sweep High Hz
+slider6:5<1,120,0.1>Period sec
+slider7:0<0,1,1{Off,On}>Generator
+slider8:-12<-60,0,0.1>Generator level ceiling dBFS
+slider9:0<0,20000,0.1>-Live sweep frequency Hz
+slider10:0<0,1,0.0001>-Live sweep progress
+slider11:0<0,1,1{Single,Compose}>Engine mode
+slider12:0<0,1,1{Sweep,Hold}>Sweep hold
+slider13:1000<0.1,20000,0.1>-Held frequency Hz
+slider14:100<0.1,20000,0.1>Osc 1 Frequency Hz
+slider15:-61<-61,0,0.1>Osc 1 Relative level dB
+slider16:0<0,360,0.1>Osc 1 Phase degrees
+slider17:0<0,1200,0.1>Osc 1 FM cents
+slider18:0<0,100,0.1>Osc 1 AM percent
+slider19:30<1,3600,0.1>Osc 1 Modulation sec
+slider20:100<0.1,20000,0.1>Osc 2 Frequency Hz
+slider21:-61<-61,0,0.1>Osc 2 Relative level dB
+slider22:0<0,360,0.1>Osc 2 Phase degrees
+slider23:0<0,1200,0.1>Osc 2 FM cents
+slider24:0<0,100,0.1>Osc 2 AM percent
+slider25:30<1,3600,0.1>Osc 2 Modulation sec
+slider26:100<0.1,20000,0.1>Osc 3 Frequency Hz
+slider27:-61<-61,0,0.1>Osc 3 Relative level dB
+slider28:0<0,360,0.1>Osc 3 Phase degrees
+slider29:0<0,1200,0.1>Osc 3 FM cents
+slider30:0<0,100,0.1>Osc 3 AM percent
+slider31:30<1,3600,0.1>Osc 3 Modulation sec
+slider32:100<0.1,20000,0.1>Osc 4 Frequency Hz
+slider33:-61<-61,0,0.1>Osc 4 Relative level dB
+slider34:0<0,360,0.1>Osc 4 Phase degrees
+slider35:0<0,1200,0.1>Osc 4 FM cents
+slider36:0<0,100,0.1>Osc 4 AM percent
+slider37:30<1,3600,0.1>Osc 4 Modulation sec
+slider38:100<0.1,20000,0.1>Osc 5 Frequency Hz
+slider39:-61<-61,0,0.1>Osc 5 Relative level dB
+slider40:0<0,360,0.1>Osc 5 Phase degrees
+slider41:0<0,1200,0.1>Osc 5 FM cents
+slider42:0<0,100,0.1>Osc 5 AM percent
+slider43:30<1,3600,0.1>Osc 5 Modulation sec
+slider44:100<0.1,20000,0.1>Osc 6 Frequency Hz
+slider45:-61<-61,0,0.1>Osc 6 Relative level dB
+slider46:0<0,360,0.1>Osc 6 Phase degrees
+slider47:0<0,1200,0.1>Osc 6 FM cents
+slider48:0<0,100,0.1>Osc 6 AM percent
+slider49:30<1,3600,0.1>Osc 6 Modulation sec
+slider50:100<0.1,20000,0.1>Osc 7 Frequency Hz
+slider51:-61<-61,0,0.1>Osc 7 Relative level dB
+slider52:0<0,360,0.1>Osc 7 Phase degrees
+slider53:0<0,1200,0.1>Osc 7 FM cents
+slider54:0<0,100,0.1>Osc 7 AM percent
+slider55:30<1,3600,0.1>Osc 7 Modulation sec
+slider56:100<0.1,20000,0.1>Osc 8 Frequency Hz
+slider57:-61<-61,0,0.1>Osc 8 Relative level dB
+slider58:0<0,360,0.1>Osc 8 Phase degrees
+slider59:0<0,1200,0.1>Osc 8 FM cents
+slider60:0<0,100,0.1>Osc 8 AM percent
+slider61:30<1,3600,0.1>Osc 8 Modulation sec
+slider62:0<0,1000000,1>-Hold acknowledgement
+
+@init
+phase=0; sweep_t=0; imp_t=100000; burst_t=0;
+b0=b1=b2=b3=b4=b5=b6=0;
+oct_x1=oct_x2=oct_y1=oct_y2=0;
+mix=0; last_type=-1; last_enabled=0;
+last_hold=0; mode_mix=0;
+osc_freq=0; osc_db=16; osc_offset=32; osc_fm=48; osc_am=64;
+osc_period=80; osc_phase=96; osc_lfo=112; osc_gain=128; osc_offset_smooth=144;
+
+@slider
+_f=slider1; _t=slider2; _v=10^(min(slider3,slider8)/20);
+_sl=slider4; _sh=slider5; _sd=slider6; _enabled=slider7;
+_mode=slider11; _hold=slider12;
+(_t!=last_type || (_enabled && !last_enabled)) ? (
+  sweep_t=0; imp_t=100000; burst_t=0;
+);
+(_hold && !last_hold) ? (
+  slider13=_sl*exp(min(1,sweep_t/_sd)*log(_sh/_sl));
+  slider62=(slider62+1)%1000000;
+  sliderchange(slider13);
+  sliderchange(slider62);
+);
+(!_hold && last_hold) ? (
+  sweep_t=max(0,min(1,log(max(_sl,min(_sh,slider13))/_sl)/log(_sh/_sl)))*_sd;
+);
+last_hold=_hold;
+osc_freq[0]=slider14;
+osc_db[0]=slider15;
+osc_offset[0]=slider16;
+osc_fm[0]=slider17;
+osc_am[0]=slider18;
+osc_period[0]=slider19;
+osc_freq[1]=slider20;
+osc_db[1]=slider21;
+osc_offset[1]=slider22;
+osc_fm[1]=slider23;
+osc_am[1]=slider24;
+osc_period[1]=slider25;
+osc_freq[2]=slider26;
+osc_db[2]=slider27;
+osc_offset[2]=slider28;
+osc_fm[2]=slider29;
+osc_am[2]=slider30;
+osc_period[2]=slider31;
+osc_freq[3]=slider32;
+osc_db[3]=slider33;
+osc_offset[3]=slider34;
+osc_fm[3]=slider35;
+osc_am[3]=slider36;
+osc_period[3]=slider37;
+osc_freq[4]=slider38;
+osc_db[4]=slider39;
+osc_offset[4]=slider40;
+osc_fm[4]=slider41;
+osc_am[4]=slider42;
+osc_period[4]=slider43;
+osc_freq[5]=slider44;
+osc_db[5]=slider45;
+osc_offset[5]=slider46;
+osc_fm[5]=slider47;
+osc_am[5]=slider48;
+osc_period[5]=slider49;
+osc_freq[6]=slider50;
+osc_db[6]=slider51;
+osc_offset[6]=slider52;
+osc_fm[6]=slider53;
+osc_am[6]=slider54;
+osc_period[6]=slider55;
+osc_freq[7]=slider56;
+osc_db[7]=slider57;
+osc_offset[7]=slider58;
+osc_fm[7]=slider59;
+osc_am[7]=slider60;
+osc_period[7]=slider61;
+last_type=_t; last_enabled=_enabled;
+oct_w0=2*$pi*min(_f,srate*0.49)/srate;
+oct_alpha=sin(oct_w0)*0.5/1.414;
+oct_b0n=oct_alpha/(1+oct_alpha);
+oct_b2n=-oct_alpha/(1+oct_alpha);
+oct_a1n=(-2*cos(oct_w0))/(1+oct_alpha);
+oct_a2n=(1-oct_alpha)/(1+oct_alpha);
+
+@block
+slider9=(_enabled && _t==2 && !_mode) ? (_hold ? slider13 : _sl*exp(sweep_t/_sd*log(_sh/_sl))) : 0;
+slider10=(_enabled && _t==2 && !_mode) ? (_hold ?
+  max(0,min(1,log(max(_sl,min(_sh,slider13))/_sl)/log(_sh/_sl))) : min(1,sweep_t/_sd)) : 0;
+sliderchange(768);
+
+@sample
+_enabled ? mix=min(1,mix+1/(srate*0.01)) : mix=max(0,mix-1/(srate*0.01));
+mix>0 ? (
+  _t==0?(
+    phase+=_f*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+    s=sin(phase)*_v;
+  ):_t==1?(
+    white=rand(2)-1;
+    b0=0.99886*b0+white*0.0555179; b1=0.99332*b1+white*0.0750759;
+    b2=0.96900*b2+white*0.1538520; b3=0.86650*b3+white*0.3104856;
+    b4=0.55000*b4+white*0.5329522; b5=-0.7616*b5-white*0.0168980;
+    s=(b0+b1+b2+b3+b4+b5+b6+white*0.5362)*0.11*_v;
+    b6=white*0.115926;
+  ):_t==2?(
+    !_hold ? (sweep_t+=1/srate; sweep_t>=_sd?sweep_t=0;);
+    cf=_hold ? slider13 : _sl*exp(sweep_t/_sd*log(_sh/_sl));
+    phase+=cf*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+    s=sin(phase)*_v;
+  ):_t==3?(
+    s=(rand(2)-1)*_v;
+  ):_t==4?(
+    _enabled && mix>=1 ? (
+      imp_t+=1/srate;
+      imp_t>=_sd?(imp_t=0; s=_v;):(s=0;);
+    ):(s=0;);
+  ):_t==5?(
+    phase+=_f*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+    s=(sin(phase)>=0?1:-1)*_v;
+  ):_t==6?(
+    burst_t+=1/srate; burst_t>=_sd?burst_t=0;
+    burst_t<_sd*0.3?(
+      phase+=_f*$pi*2/srate; phase>$pi*2?phase-=$pi*2;
+      s=sin(phase)*_v;
+    ):(s=0;);
+  ):(
+    white=rand(2)-1;
+    b0=0.99886*b0+white*0.0555179; b1=0.99332*b1+white*0.0750759;
+    b2=0.96900*b2+white*0.1538520; b3=0.86650*b3+white*0.3104856;
+    b4=0.55000*b4+white*0.5329522; b5=-0.7616*b5-white*0.0168980;
+    pink=(b0+b1+b2+b3+b4+b5+b6+white*0.5362)*0.11;
+    b6=white*0.115926;
+    oct_y0=oct_b0n*pink+oct_b2n*oct_x2-oct_a1n*oct_y1-oct_a2n*oct_y2;
+    oct_x2=oct_x1; oct_x1=pink; oct_y2=oct_y1; oct_y1=oct_y0;
+    s=oct_y0*8*_v;
+  );
+  total=0; weight=0; oi=0;
+  loop(8,
+    target_gain=osc_db[oi]<=-61 ? 0 : 10^(osc_db[oi]/20);
+    osc_gain[oi]+=(target_gain-osc_gain[oi])*min(1,1/(srate*0.01));
+    osc_offset_smooth[oi]+=(osc_offset[oi]-osc_offset_smooth[oi])*min(1,1/(srate*0.01));
+    osc_lfo[oi]+=2*$pi/(srate*osc_period[oi]);
+    osc_lfo[oi]>=2*$pi ? osc_lfo[oi]-=2*$pi;
+    of=max(0.1,min(min(20000,srate*0.49),osc_freq[oi]*2^(sin(osc_lfo[oi])*osc_fm[oi]/1200)));
+    osc_phase[oi]+=of*2*$pi/srate;
+    osc_phase[oi]>=2*$pi ? osc_phase[oi]-=2*$pi;
+    am=1-osc_am[oi]*0.005+osc_am[oi]*0.005*sin(osc_lfo[oi]);
+    total+=sin(osc_phase[oi]+osc_offset_smooth[oi]*$pi/180)*osc_gain[oi]*am;
+    weight+=osc_gain[oi];
+    oi+=1;
+  );
+  mode_mix+=(_mode-mode_mix)*min(1,1/(srate*0.01));
+  s=s*(1-mode_mix)+total/max(1,weight)*_v*mode_mix;
+  s=max(-_v,min(_v,s));
+  spl0=spl0*(1-mix)+s*mix;
+  spl1=spl1*(1-mix)+s*mix;
+);
