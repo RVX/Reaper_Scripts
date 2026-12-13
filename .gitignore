@@ -7,5 +7,6 @@
 !/Scripts/
 /Scripts/*
 !/Scripts/Black_smoker_scripts/
+!/Scripts/Mazon_Tactile/
 .vscode/
 .DS_Store

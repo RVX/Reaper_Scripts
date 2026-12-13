@@ -5,7 +5,7 @@ It takes up to **4 sound sources** and spreads them over up to **64 speakers** (
 moving trajectories, 10 panning laws, per-speaker trims and soundcard routing.
 
 - File: `Effects/mazon_effects/Mazon_Tactile_2D_Panner.jsfx`
-- Helpers (optional, Lua): `Scripts/Black_smoker_scripts/Mazon_Tactile_Bridge.lua`, `Mazon_Tactile_Routing_Setup.lua`
+- Helpers (optional, Lua): `Scripts/Mazon_Tactile/Mazon_Tactile_Bridge.lua`, `Mazon_Tactile_Routing_Setup.lua`
 - Band: **0.1 – 100 Hz** (sub-HPF + tactile LPF built in)
 
 ---
