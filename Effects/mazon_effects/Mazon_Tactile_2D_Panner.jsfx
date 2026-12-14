@@ -15,8 +15,8 @@ slider11:p4_x=0.25<-1,1,0.001>-Src 4 X
 slider12:p4_y=-0.35<-1,1,0.001>-Src 4 Y
 slider13:p4_spr=0.35<0.01,1.5,0.005>-Src 4 Spread
 slider14:ring_mode=0<0,9,1{Solid DBAP,Ring Wave,VBAP (Pairwise),Nearest (Snap),Inverse Distance,Gaussian Focus,Line / Bar,Ripple,Scatter,Diffuse}>-Panning Mode
-slider15:traj_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 1 Trajectory Mode
-slider16:traj_speed=0.25<0,4,0.01>-Src 1 Trajectory Speed (Hz)
+slider15:traj_mode=0<0,16,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander,Swarm,Lorenz,Rossler,Pendulum,Epicycloid}>-Src 1 Trajectory Mode
+slider16:traj_speed=0.25<0,4,0.000001>-Src 1 Trajectory Speed (Hz)
 slider17:hpf_hz=0.1<0.1,25.0,0.1>-Sub HPF (0.1..25 Hz)
 slider18:lpf_hz=100.0<20.0,100.0,0.5>-Tactile LPF (20..100 Hz)
 slider19:rolloff=2.0<0.5,5.0,0.05>-Rolloff Focus
@@ -38,20 +38,20 @@ slider34:src4_in=4<1,4,1>-Src 4 Input Channel
 slider35:mon_mode=0<0,1,1{Off,Stereo Preview}>-Stereo Preview
 slider36:mon_out_s=0<0,62,1>-Stereo Preview Out L (0 = Out 1)
 slider37:req_token=0<0,16777216,1>-Helper Request Token (internal)
-slider38:t2_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 2 Trajectory Mode
-slider39:t2_speed=0.25<0,4,0.01>-Src 2 Trajectory Speed (Hz)
+slider38:t2_mode=0<0,16,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander,Swarm,Lorenz,Rossler,Pendulum,Epicycloid}>-Src 2 Trajectory Mode
+slider39:t2_speed=0.25<0,4,0.000001>-Src 2 Trajectory Speed (Hz)
 slider40:t2_size=0.30<0.02,0.95,0.01>-Src 2 Trajectory Size
 slider41:t2_ratio=1.00<0.25,2.50,0.01>-Src 2 Trajectory Aspect / Ratio
 slider42:t2_detail=2<1,8,1>-Src 2 Trajectory Detail
 slider43:t2_dir=0<0,1,1{Forward,Reverse}>-Src 2 Trajectory Direction
-slider44:t3_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 3 Trajectory Mode
-slider45:t3_speed=0.25<0,4,0.01>-Src 3 Trajectory Speed (Hz)
+slider44:t3_mode=0<0,16,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander,Swarm,Lorenz,Rossler,Pendulum,Epicycloid}>-Src 3 Trajectory Mode
+slider45:t3_speed=0.25<0,4,0.000001>-Src 3 Trajectory Speed (Hz)
 slider46:t3_size=0.30<0.02,0.95,0.01>-Src 3 Trajectory Size
 slider47:t3_ratio=1.00<0.25,2.50,0.01>-Src 3 Trajectory Aspect / Ratio
 slider48:t3_detail=2<1,8,1>-Src 3 Trajectory Detail
 slider49:t3_dir=0<0,1,1{Forward,Reverse}>-Src 3 Trajectory Direction
-slider50:t4_mode=0<0,11,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander}>-Src 4 Trajectory Mode
-slider51:t4_speed=0.25<0,4,0.01>-Src 4 Trajectory Speed (Hz)
+slider50:t4_mode=0<0,16,1{Off,Orbit,Spiral,Raster Scan,Lissajous,H-Line,V-Line,Figure 8,Rose,Square,Star,Wander,Swarm,Lorenz,Rossler,Pendulum,Epicycloid}>-Src 4 Trajectory Mode
+slider51:t4_speed=0.25<0,4,0.000001>-Src 4 Trajectory Speed (Hz)
 slider52:t4_size=0.30<0.02,0.95,0.01>-Src 4 Trajectory Size
 slider53:t4_ratio=1.00<0.25,2.50,0.01>-Src 4 Trajectory Aspect / Ratio
 slider54:t4_detail=2<1,8,1>-Src 4 Trajectory Detail
@@ -59,6 +59,11 @@ slider55:t4_dir=0<0,1,1{Forward,Reverse}>-Src 4 Trajectory Direction
 slider56:morph_time=1.5<0,10,0.05>-Trajectory Morph Time (s)
 slider57:mode_pa=0.5<0,1,0.001>-Panning Mode Param A
 slider58:mode_pb=0.5<0,1,0.001>-Panning Mode Param B
+slider59:motion1=0<0,3,1{Frame,Free,Frame Paused,Free Paused}>-Src 1 Boundary / Pause
+slider60:motion2=0<0,3,1{Frame,Free,Frame Paused,Free Paused}>-Src 2 Boundary / Pause
+slider61:motion3=0<0,3,1{Frame,Free,Frame Paused,Free Paused}>-Src 3 Boundary / Pause
+slider62:motion4=0<0,3,1{Frame,Free,Frame Paused,Free Paused}>-Src 4 Boundary / Pause
+slider63:osc_session=0<0,16777216,1>-OSC Session Owner (internal)
 
 // Shared memory with the Mazon_Tactile_Bridge.lua helper (soundcard sends, JSON layouts).
 options:gmem=MazonTactile
@@ -260,7 +265,7 @@ tsl_tab[0] = 15; tsl_tab[1] = 16; tsl_tab[2] = 24; tsl_tab[3] = 25; tsl_tab[4] =
 tsl_i = 6;
 loop(18, tsl_tab[tsl_i] = 32 + tsl_i; tsl_i += 1;);
 src_phase = 107040;  // 107040..107043 trajectory phase per source (written by audio thread)
-// Trajectory morph (audio thread writes, gfx reads mo_ux/mo_uy): when the shape changes, the
+// Trajectory morph (audio thread): when the shape changes, the
 // offset glides from where the source is to the new path instead of jumping.
 mo_fx = 107050;      // 107050..107053 morph start offset x
 mo_fy = 107054;      // 107054..107057 morph start offset y
@@ -268,8 +273,38 @@ mo_ux = 107058;      // 107058..107061 trajectory offset in use x
 mo_uy = 107062;      // 107062..107065 trajectory offset in use y
 mo_p = 107066;       // 107066..107069 morph progress 0..1
 mo_sig = 107070;     // 107070..107073 shape signature (-1 = not seen yet)
+tr_rot = 107074;     // per-source rotation (degrees), serialized
+at_x = 107078; at_y = 107082; at_z = 107086;
+at_mode = 107090;    // audio-thread attractor state
+at_hist_x = 1610000; at_hist_y = 1611024; // four 256-point trails
+at_head = 107094; at_count = 107098; at_tick = 107102;
+at_icon_x = 1612048; at_icon_y = 1613072; // two read-only 512-point attractor icons
+motion_delete = 0;
+SC_SIZE = 80;
+G_POINTS = 3001;
+sc_buf = 1730000; sc_from = 1730640; sc_used = 1730764;
+follow_lead = 1730720; follow_x = 1730724; follow_y = 1730728; follow_lag = 1730732;
+eff_x = 1730736; eff_y = 1730740; pos_done = 1730744;
+gest_n = 1730748; gest_rate = 1730752; gest_play = 1730756; gest_pos = 1730760;
+gest_x = 1700000; gest_y = 1712004;
+memset(sc_used, 0, 8);
+sc_time = 3; sc_a = 0; sc_b = 1; sc_sel = 0; sc_mix = 0;
+sc_running = 0; sc_manual = 0; sc_stop = 0; comp_cmd = 0; comp_error_seq = 0;
+gest_rec = -1; pos_elapsed = 0;
+osc_rx_port = 9000; osc_tx_port = 9001; osc_interval = 100; osc_lan = 0;
+osc_rx_want = 0; osc_tx_want = 0; osc_token = 0;
+osc_session = 0;
+strcpy(#osc_host, "127.0.0.1"); strcpy(#osc_prefix, "/MazonTactile");
 tsl_i = 0;
-loop(4, mo_p[tsl_i] = 1; mo_ux[tsl_i] = 0; mo_uy[tsl_i] = 0; mo_sig[tsl_i] = -1; tsl_i += 1;);
+loop(4,
+  mo_p[tsl_i] = 1; mo_ux[tsl_i] = 0; mo_uy[tsl_i] = 0; mo_sig[tsl_i] = -1;
+  tr_rot[tsl_i] = 0;
+  follow_lead[tsl_i] = -1; follow_x[tsl_i] = 0; follow_y[tsl_i] = 0; follow_lag[tsl_i] = 0.5;
+  gest_n[tsl_i] = 0; gest_rate[tsl_i] = 1; gest_play[tsl_i] = 0; gest_pos[tsl_i] = 0;
+  at_x[tsl_i] = 1 + tsl_i * 0.1; at_y[tsl_i] = 1; at_z[tsl_i] = 1;
+  at_mode[tsl_i] = 0; at_head[tsl_i] = 0; at_count[tsl_i] = 0; at_tick[tsl_i] = 0;
+  tsl_i += 1;
+);
 
 // Audio-thread only. Grid mode: speaker number = grid position (i + 1, row-major).
 // Free mode: speakers come from free_x/free_y, auto map = base out + speaker index.
@@ -487,6 +522,7 @@ function calc_filter_coeffs() local(sr_use, fc_hp, w_hp, fc_lp, w_lp, cos_w, sin
   filters_dirty = 0;
 );
 
+// UI-thread helpers; audio reads sliders directly to avoid shared function-local state.
 function get_src_base_x(s) (
   s == 0 ? slider2 : (s == 1 ? slider5 : (s == 2 ? slider8 : slider11));
 );
@@ -534,10 +570,64 @@ function commit_src_spr(s) (
 // @gfx runs on its own thread concurrently with @block/@sample, and EEL2
 // function params/locals are shared static storage. So the trajectory math
 // exists twice: traj_eval_audio (audio thread only) and traj_eval_gfx (UI only).
-// Keep both bodies identical. Shapes are seamless loops over ph = 0..1:
+// Keep both loop-shape bodies identical. Shapes are seamless loops over ph = 0..1:
 //   1 Orbit, 2 Spiral (det turns), 3 Raster scan (det lines), 4 Lissajous (det:det+1),
 //   5 H-Line, 6 V-Line, 7 Figure 8, 8 Rose (k = det), 9 Square, 10 Star (det+3 points),
-//   11 Wander (det = complexity).
+//   11 Wander, 12 Swarm, 15 Pendulum, 16 Epicycloid.
+// Audio-thread only: bounded-step RK4 for genuine, non-looping attractors.
+function attractor_rhs(x, y, z, md, det) (
+  md == 13 ? (
+    at_dx = 10 * (y - x);
+    at_dy = x * (24 + 1.5 * det - z) - y;
+    at_dz = x * y - (8 / 3) * z;
+  ) : (
+    at_dx = -y - z;
+    at_dy = x + 0.2 * y;
+    at_dz = 0.2 + z * (x - (4.5 + 0.25 * det));
+  );
+);
+
+function attractor_step(x, y, z, md, det, dt)
+  local(k1x, k1y, k1z, k2x, k2y, k2z, k3x, k3y, k3z) (
+  attractor_rhs(x, y, z, md, det);
+  k1x = at_dx; k1y = at_dy; k1z = at_dz;
+  attractor_rhs(x + dt * k1x * 0.5, y + dt * k1y * 0.5, z + dt * k1z * 0.5, md, det);
+  k2x = at_dx; k2y = at_dy; k2z = at_dz;
+  attractor_rhs(x + dt * k2x * 0.5, y + dt * k2y * 0.5, z + dt * k2z * 0.5, md, det);
+  k3x = at_dx; k3y = at_dy; k3z = at_dz;
+  attractor_rhs(x + dt * k3x, y + dt * k3y, z + dt * k3z, md, det);
+  at_nx = x + dt * (k1x + 2 * k2x + 2 * k3x + at_dx) / 6;
+  at_ny = y + dt * (k1y + 2 * k2y + 2 * k3y + at_dy) / 6;
+  at_nz = z + dt * (k1z + 2 * k2z + 2 * k3z + at_dz) / 6;
+);
+
+function attractor_project(x, y, z, md) local(v) (
+  v = md == 13 ? z - 25 : y;
+  at_px = x / sqrt(x * x + (md == 13 ? 225 : 64));
+  at_py = v / sqrt(v * v + (md == 13 ? 225 : 64));
+);
+
+// Characteristic icons only; live attractor paths use their recorded history.
+ic_md = 13;
+loop(2,
+  ic_x = 1; ic_y = 1; ic_z = 1; ic_j = 0;
+  loop(2048,
+    attractor_step(ic_x, ic_y, ic_z, ic_md, 4, 0.01);
+    ic_x = at_nx; ic_y = at_ny; ic_z = at_nz;
+  );
+  loop(512,
+    loop(8,
+      attractor_step(ic_x, ic_y, ic_z, ic_md, 4, 0.01);
+      ic_x = at_nx; ic_y = at_ny; ic_z = at_nz;
+    );
+    attractor_project(ic_x, ic_y, ic_z, ic_md);
+    at_icon_x[(ic_md - 13) * 512 + ic_j] = at_px;
+    at_icon_y[(ic_md - 13) * 512 + ic_j] = at_py;
+    ic_j += 1;
+  );
+  ic_md += 1;
+);
+
 function traj_eval_audio(ph, t_mode, t_sz, t_rat, t_det)
   local(ang, tri, rad, rat, det, q, seg, f, ux, uy, n, a0, a1, r0, r1) (
   rat = min(max(t_rat, 0.25), 2.5);
@@ -599,6 +689,16 @@ function traj_eval_audio(ph, t_mode, t_sz, t_rat, t_det)
     // Wander: organic drift; integer harmonics keep the loop seamless
     ux = 0.55 * sin(ang + 0.3) + 0.30 * sin(3 * ang + 1.7) + 0.15 * sin((det + 3) * ang + 0.4);
     uy = 0.55 * sin(2 * ang + 2.1) + 0.30 * cos(5 * ang + 0.6) + 0.15 * cos((det + 4) * ang + 1.3);
+  ) : t_mode == 12 ? (
+    ux = 0.55 * sin(ang + 0.4 * sin(3 * ang)) + 0.25 * cos((det + 2) * ang + 0.7) + 0.20 * sin(7 * ang);
+    uy = 0.55 * cos(ang + 0.4 * cos(2 * ang)) + 0.25 * sin((det + 3) * ang + 1.2) + 0.20 * cos(9 * ang);
+  ) : t_mode == 15 ? (
+    rad = sqr(sin(PI * ph)) * exp(-det * ph * 0.3);
+    ux = rad * sin(ang * 3);
+    uy = rad * 0.5 * sin(ang * 6 + 0.4);
+  ) : t_mode == 16 ? (
+    ux = ((det + 1) * cos(ang) - cos((det + 1) * ang)) / (det + 2);
+    uy = ((det + 1) * sin(ang) - sin((det + 1) * ang)) / (det + 2);
   );
   a_tx = ux * t_sz * rat;
   a_ty = uy * t_sz / rat;
@@ -665,6 +765,23 @@ function traj_eval_gfx(ph, t_mode, t_sz, t_rat, t_det)
     // Wander: organic drift; integer harmonics keep the loop seamless
     ux = 0.55 * sin(ang + 0.3) + 0.30 * sin(3 * ang + 1.7) + 0.15 * sin((det + 3) * ang + 0.4);
     uy = 0.55 * sin(2 * ang + 2.1) + 0.30 * cos(5 * ang + 0.6) + 0.15 * cos((det + 4) * ang + 1.3);
+  ) : t_mode == 12 ? (
+    ux = 0.55 * sin(ang + 0.4 * sin(3 * ang)) + 0.25 * cos((det + 2) * ang + 0.7) + 0.20 * sin(7 * ang);
+    uy = 0.55 * cos(ang + 0.4 * cos(2 * ang)) + 0.25 * sin((det + 3) * ang + 1.2) + 0.20 * cos(9 * ang);
+  ) : t_mode == 15 ? (
+    rad = sqr(sin(PI * ph)) * exp(-det * ph * 0.3);
+    ux = rad * sin(ang * 3);
+    uy = rad * 0.5 * sin(ang * 6 + 0.4);
+  ) : t_mode == 16 ? (
+    ux = ((det + 1) * cos(ang) - cos((det + 1) * ang)) / (det + 2);
+    uy = ((det + 1) * sin(ang) - sin((det + 1) * ang)) / (det + 2);
+  ) : (t_mode == 13 || t_mode == 14) ? (
+    q = min(max(ph, 0), 1) * 511;
+    seg = min(floor(q), 510);
+    f = q - seg;
+    n = (t_mode - 13) * 512 + seg;
+    ux = at_icon_x[n] + (at_icon_x[n + 1] - at_icon_x[n]) * f;
+    uy = at_icon_y[n] + (at_icon_y[n + 1] - at_icon_y[n]) * f;
   );
   g_tx = ux * t_sz * rat;
   g_ty = uy * t_sz / rat;
@@ -894,11 +1011,266 @@ function build_tris() local(n, i, j, k, m, ax, ay, bx, by, cx, cy, d, ux, uy, r2
 
 // UI-thread only: effective source position -> g_ex / g_ey.
 function get_eff_xy(s) (
-  // Same offset the audio is panning with (includes the morph between shapes).
-  g_ex = get_src_base_x(s) + mo_ux[s];
-  g_ey = get_src_base_y(s) + mo_uy[s];
-  g_ex = min(max(g_ex, -1.0), 1.0);
-  g_ey = min(max(g_ey, -1.0), 1.0);
+  // Final audio-thread positions include gestures, follower lag, morph and boundaries.
+  g_ex = eff_x[s];
+  g_ey = eff_y[s];
+);
+
+function path_xy_gfx(s, ox, oy) local(rot, xlim, ylim) (
+  rot = tr_rot[s] * PI / 180;
+  path_x = get_src_base_x(s) + ox * cos(rot) - oy * sin(rot);
+  path_y = get_src_base_y(s) + ox * sin(rot) + oy * cos(rot);
+  !(floor(slider(59 + s) + 0.5) & 1) ? (
+    xlim = lay_free ? 1 : 0.88;
+    ylim = lay_free ? 1 : (grid_rows > 1 ? 0.88 : 0);
+    path_x = min(max(path_x, -xlim), xlim);
+    path_y = min(max(path_y, -ylim), ylim);
+  );
+);
+
+function gesture_xy_gfx(s, seconds) local(n, dur, q, i, f, base, seam, w, xl, yl) (
+  n = gest_n[s]; dur = max((n - 1) / 50, 0.02);
+  q = min(max(seconds * 50, 0), max(n - 1, 0));
+  i = min(floor(q), max(n - 2, 0)); f = q - i; base = s * G_POINTS + i;
+  path_x = gest_x[base] + (gest_x[base + 1] - gest_x[base]) * f;
+  path_y = gest_y[base] + (gest_y[base + 1] - gest_y[base]) * f;
+  seam = min(0.25, dur * 0.1);
+  seconds > dur - seam ? (
+    w = min((seconds - dur + seam) / seam, 1); w = w * w * (3 - 2 * w);
+    path_x += (gest_x[s * G_POINTS] - path_x) * w;
+    path_y += (gest_y[s * G_POINTS] - path_y) * w;
+  );
+  !(floor(slider(59 + s) + 0.5) & 1) ? (
+    xl = lay_free ? 1 : 0.88; yl = lay_free ? 1 : (grid_rows > 1 ? 0.88 : 0);
+    path_x = min(max(path_x, -xl), xl); path_y = min(max(path_y, -yl), yl);
+  );
+);
+
+// Composition helpers below are audio-thread only.
+function comp_fail(code) (
+  comp_error = code;
+  comp_error_seq += 1;
+);
+
+function scene_capture(buf) local(s, p, d) (
+  s = 0;
+  loop(NUM_SRCS,
+    d = buf + s * 18;
+    d[0] = slider(2 + s * 3); d[1] = slider(3 + s * 3); d[2] = min(max(slider(4 + s * 3), 0.01), 1.5);
+    p = 0;
+    loop(6, d[3 + p] = slider(tsl_tab[s * 6 + p]); p += 1;);
+    d[9] = slider(59 + s); d[10] = tr_rot[s]; d[11] = follow_lead[s];
+    d[12] = follow_x[s]; d[13] = follow_y[s]; d[14] = follow_lag[s];
+    d[15] = gest_play[s]; d[16] = gest_rate[s];
+    s += 1;
+  );
+  buf[72] = ring_mode; buf[73] = mode_pa; buf[74] = mode_pb;
+  buf[75] = master_db; buf[76] = morph_time;
+);
+
+function scene_valid(buf) local(s, k, j, leader, ok, n) (
+  ok = 1;
+  n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+  s = 0;
+  loop(n,
+    k = s; j = 0;
+    loop(NUM_SRCS,
+      k >= 0 ? (
+        leader = floor(buf[k * 18 + 11] + 0.5);
+        (leader < -1 || leader >= n || leader == s) ? (ok = 0; k = -1;)
+          : (k = leader;);
+      );
+      j += 1;
+    );
+    s += 1;
+  );
+  ok;
+);
+
+function scene_apply(from, dest, t) local(s, p, a, b, v, discrete, d) (
+  s = 0;
+  loop(NUM_SRCS,
+    a = from + s * 18; b = dest + s * 18;
+    p = 0;
+    loop(9,
+      discrete = p == 3 || p == 7 || p == 8;
+      v = discrete ? (t < 0.5 ? a[p] : b[p]) : a[p] + (b[p] - a[p]) * t;
+      p < 3 ? (slider(2 + s * 3 + p) = v;) : (slider(tsl_tab[s * 6 + p - 3]) = v;);
+      p += 1;
+    );
+    slider(59 + s) = t < 0.5 ? a[9] : b[9];
+    d = b[10] - a[10];
+    d > 180 ? d -= 360;
+    d < -180 ? d += 360;
+    tr_rot[s] = a[10] + d * t;
+    tr_rot[s] < 0 ? tr_rot[s] += 360;
+    tr_rot[s] > 360 ? tr_rot[s] -= 360;
+    follow_lead[s] = t < 0.5 ? a[11] : b[11];
+    follow_x[s] = a[12] + (b[12] - a[12]) * t;
+    follow_y[s] = a[13] + (b[13] - a[13]) * t;
+    follow_lag[s] = a[14] + (b[14] - a[14]) * t;
+    gest_play[s] = (t < 0.5 ? a[15] : b[15]) && gest_n[s] >= 2;
+    gest_rate[s] = a[16] + (b[16] - a[16]) * t;
+    s += 1;
+  );
+  ring_mode = t < 0.5 ? from[72] : dest[72];
+  mode_pa = from[73] + (dest[73] - from[73]) * t;
+  mode_pb = from[74] + (dest[74] - from[74]) * t;
+  master_db = from[75] + (dest[75] - from[75]) * t;
+  morph_time = from[76] + (dest[76] - from[76]) * t;
+  mpar[ring_mode * 2] = mode_pa; mpar[ring_mode * 2 + 1] = mode_pb;
+  gains_dirty = 1;
+);
+
+function scene_begin(slot, duration) (
+  (slot < 0 || slot > 7 || !sc_used[slot]) ? comp_fail(1)
+  : gest_rec >= 0 ? comp_fail(8)
+  : !scene_valid(sc_buf + slot * SC_SIZE) ? comp_fail(2)
+  : (
+    scene_capture(sc_from);
+    sc_target = slot;
+    sc_duration = min(max(duration, 0), 60);
+    sc_progress = 0; sc_running = 1; sc_manual = 0;
+    comp_error = 0;
+  );
+);
+
+function gesture_point(s, seconds) local(n, dur, q, i, f, base, seam, w) (
+  n = gest_n[s];
+  dur = max((n - 1) / 50, 0.02);
+  q = min(max(seconds * 50, 0), max(n - 1, 0));
+  i = min(floor(q), max(n - 2, 0)); f = q - i;
+  base = s * G_POINTS + i;
+  gesture_px = gest_x[base] + (gest_x[base + 1] - gest_x[base]) * f;
+  gesture_py = gest_y[base] + (gest_y[base + 1] - gest_y[base]) * f;
+  seam = min(0.25, dur * 0.1);
+  seconds > dur - seam ? (
+    w = min((seconds - dur + seam) / seam, 1);
+    w = w * w * (3 - 2 * w);
+    gesture_px += (gest_x[s * G_POINTS] - gesture_px) * w;
+    gesture_py += (gest_y[s * G_POINTS] - gesture_py) * w;
+  );
+);
+
+function gesture_stop(s, keep_anchor) (
+  gest_play[s] ? (
+    !keep_anchor ? (
+      gesture_point(s, gest_pos[s]);
+      slider(2 + s * 3) = gesture_px; slider(3 + s * 3) = gesture_py;
+    );
+    gest_play[s] = 0; mo_ux[s] = 0; mo_uy[s] = 0; mo_p[s] = 1; mo_sig[s] = -1;
+  );
+);
+
+function composition_tick(dt) local(s, n, k, t, valid) (
+  sc_stop ? (sc_running = 0; sc_manual = 0; sc_stop = 0;);
+  s = 0;
+  n = min(max(floor(num_active_srcs + 0.5), 1), NUM_SRCS);
+  loop(n,
+    k = s; valid = 1;
+    loop(NUM_SRCS,
+      k >= 0 ? (
+        t = follow_lead[k];
+        (t < -1 || t >= n || t == s) ? (valid = 0; k = -1;) : (k = t;);
+      );
+    );
+    !valid ? (follow_lead[s] = -1; comp_fail(2); gains_dirty = 1;);
+    s += 1;
+  );
+  gest_rec >= n ? (gest_rec = -1; comp_fail(4););
+  // OSC scene recalls use a single acknowledged mailbox; never overwrite a pending recall.
+  (osc_session > 0 && gmem[5400] == osc_session && gmem[5604] == osc_session && gmem[5600] != gmem[5605]) ? (
+    gmem[5606] = 1;
+    (gmem[5601] != 1 || gmem[5602] < 1 || gmem[5602] > 8) ? (
+      comp_fail(1); gmem[5606] = -2;
+    ) : (
+      scene_begin(floor(gmem[5602]) - 1, gmem[5603] < 0 ? sc_time : gmem[5603]);
+      (!sc_running || comp_error != 0) ? gmem[5606] = -2;
+    );
+    gmem[5605] = gmem[5600];
+  );
+  comp_cmd != 0 ? (
+    s = min(max(floor(comp_arg), 0), 3);
+    comp_error = 0;
+    comp_cmd == 1 ? (
+      k = min(max(floor(comp_arg), 0), 7);
+      sc_running = 0; sc_manual = 0;
+      scene_capture(sc_buf + k * SC_SIZE);
+      sc_used[k] = 1; sliderchange(-1);
+    ) : comp_cmd == 2 ? scene_begin(comp_arg, sc_time)
+    : comp_cmd == 3 ? (
+      (gest_rec >= 0 || !sc_used[sc_a] || !sc_used[sc_b]) ? comp_fail(1)
+      : (!scene_valid(sc_buf + sc_a * SC_SIZE) || !scene_valid(sc_buf + sc_b * SC_SIZE)) ? comp_fail(2)
+      : (sc_manual = !sc_manual; sc_running = 0; sc_last_mix = -1;);
+    ) : comp_cmd == 4 ? (
+      sc_manual = 0; sc_running = 0; sliderchange(-1);
+    ) : comp_cmd == 10 ? (
+      follow_lead[s] >= 0 ? comp_fail(3)
+      : (gest_rec >= 0 && gest_rec != s) ? comp_fail(4)
+      : (
+        sc_running = 0; sc_manual = 0;
+        gest_rec = s; gest_elapsed = 0; gest_next = 0;
+        gest_n[s] = 0; gest_play[s] = 0; gest_pos[s] = 0;
+        slider(tsl_tab[s * 6]) = 0;
+        slider(59 + s) = floor(slider(59 + s) + 0.5) & 1;
+        slider(2 + s * 3) = min(max(eff_x[s], -1), 1);
+        slider(3 + s * 3) = min(max(eff_y[s], -1), 1);
+        mo_ux[s] = 0; mo_uy[s] = 0; mo_p[s] = 1; mo_sig[s] = -1;
+        gains_dirty = 1; sliderchange(-1);
+      );
+    ) : (comp_cmd == 11 || comp_cmd == 13) ? (
+      gest_rec == s ? (
+        gest_rec = -1;
+        gest_n[s] < 2 ? (gest_n[s] = 0; comp_fail(5););
+      );
+      gesture_stop(s, comp_cmd == 13);
+      sc_running = 0; sc_manual = 0; gains_dirty = 1; sliderchange(-1);
+    ) : comp_cmd == 12 ? (
+      follow_lead[s] >= 0 ? comp_fail(3)
+      : gest_n[s] < 2 ? comp_fail(5)
+      : (
+        gest_rec == s ? gest_rec = -1;
+        gest_play[s] ? gesture_stop(s, 0) : (gest_play[s] = 1; gest_pos[s] = 0;);
+        slider(tsl_tab[s * 6]) = 0;
+        gains_dirty = 1; sliderchange(-1);
+      );
+    );
+    comp_cmd = 0;
+  );
+  sc_running ? (
+    sc_progress = sc_duration > 0 ? min(sc_progress + dt / sc_duration, 1) : 1;
+    t = sc_progress * sc_progress * (3 - 2 * sc_progress);
+    scene_apply(sc_from, sc_buf + sc_target * SC_SIZE, t);
+    sc_progress >= 1 ? (sc_running = 0; sliderchange(-1););
+  ) : sc_manual && sc_mix != sc_last_mix ? (
+    scene_apply(sc_buf + sc_a * SC_SIZE, sc_buf + sc_b * SC_SIZE, sc_mix);
+    sc_last_mix = sc_mix;
+    sliderchange(-1);
+  );
+  gest_rec >= 0 ? (
+    s = gest_rec;
+    gest_elapsed = min(gest_elapsed + dt, 60);
+    while (
+      (gest_next <= gest_elapsed && gest_n[s] < G_POINTS) ? (
+        k = s * G_POINTS + gest_n[s];
+        gest_x[k] = slider(2 + s * 3); gest_y[k] = slider(3 + s * 3);
+        gest_n[s] += 1; gest_next = gest_n[s] / 50;
+      );
+      gest_next <= gest_elapsed && gest_n[s] < G_POINTS;
+    );
+    gest_elapsed >= 60 ? (gest_rec = -1; sliderchange(-1););
+  );
+  s = 0;
+  loop(NUM_SRCS,
+    (s < num_active_srcs && gest_play[s] && follow_lead[s] < 0
+      && !(floor(slider(59 + s) + 0.5) & 2)) ? (
+      n = max((gest_n[s] - 1) / 50, 0.02);
+      gest_pos[s] += dt * gest_rate[s];
+      gest_pos[s] -= floor(gest_pos[s] / n) * n;
+      gains_dirty = 1;
+    );
+    s += 1;
+  );
 );
 
 // Audio thread: linear-interpolated read of a ripple delay line, di samples back.
@@ -914,7 +1286,7 @@ function rp_read(base, di) local(p, ri, rf, ri2) (
 
 // Audio-thread only (called from @init/@block). Must not call UI helpers.
 function update_gains() local(s, i, bx, by, ph_d, ex, ey, spr, inv_spr, dx, dy, dist, metric, w, sum_sq, norm, master_lin, ring_band, inv_band, idx, active_n, tb, sp_x, sp_y, r_min, x_lim, y_lim, near_i, near_d, mo_e,
-  md, wb, k, rb, bi, bs, e, amt, la, lb, dl, t) (
+  md, wb, k, rb, bi, bs, e, amt, la, lb, dl, t, tm, rot, tx, pass, leader, alpha) (
   md = min(max(floor(ring_mode + 0.5), 0), 9);
   md == 2 && lay_free && tri_dirty ? build_tris();
   master_lin = exp(master_db * INV_LN10_20);
@@ -938,9 +1310,23 @@ function update_gains() local(s, i, bx, by, ph_d, ex, ey, spr, inv_spr, dx, dy, 
     tb = s * 6;
     a_tx = 0;
     a_ty = 0;
-    (s < active_n && slider(tsl_tab[tb]) > 0) ? (
-      ph_d = slider(tsl_tab[tb + 5]) >= 0.5 ? 1.0 - src_phase[s] : src_phase[s];
-      traj_eval_audio(ph_d, slider(tsl_tab[tb]), slider(tsl_tab[tb + 2]), slider(tsl_tab[tb + 3]), slider(tsl_tab[tb + 4]));
+    (s < active_n && follow_lead[s] < 0 && gest_play[s]) ? (
+      gesture_point(s, gest_pos[s]);
+      a_tx = gesture_px - bx; a_ty = gesture_py - by;
+    ) : (s < active_n && follow_lead[s] < 0 && slider(tsl_tab[tb]) > 0) ? (
+      tm = floor(slider(tsl_tab[tb]) + 0.5);
+      (tm == 13 || tm == 14) ? (
+        attractor_project(at_x[s], at_y[s], at_z[s], tm);
+        a_tx = at_px * slider(tsl_tab[tb + 2]) * slider(tsl_tab[tb + 3]);
+        a_ty = at_py * slider(tsl_tab[tb + 2]) / slider(tsl_tab[tb + 3]);
+      ) : (
+        ph_d = slider(tsl_tab[tb + 5]) >= 0.5 ? 1.0 - src_phase[s] : src_phase[s];
+        traj_eval_audio(ph_d, tm, slider(tsl_tab[tb + 2]), slider(tsl_tab[tb + 3]), slider(tsl_tab[tb + 4]));
+      );
+      rot = tr_rot[s] * PI / 180;
+      tx = a_tx;
+      a_tx = tx * cos(rot) - a_ty * sin(rot);
+      a_ty = tx * sin(rot) + a_ty * cos(rot);
     );
     // Morph: smoothstep crossfade from the old offset to the (still moving) new path.
     mo_p[s] < 1 ? (
@@ -952,10 +1338,36 @@ function update_gains() local(s, i, bx, by, ph_d, ex, ey, spr, inv_spr, dx, dy, 
     mo_uy[s] = a_ty;
     bx += a_tx;
     by += a_ty;
-    // Panning happens inside the speaker area; outside it the source sticks to the edge.
-    ex = min(max(bx, -x_lim), x_lim);
-    ey = min(max(by, -y_lim), y_lim);
-    spr = min(max(spr, 0.01), 1.5);
+    // FREE changes actual DSP coordinates, not only the path drawing.
+    ex = (floor(slider(59 + s) + 0.5) & 1) ? bx : min(max(bx, -x_lim), x_lim);
+    ey = (floor(slider(59 + s) + 0.5) & 1) ? by : min(max(by, -y_lim), y_lim);
+    pos_done[s] = follow_lead[s] < 0 || s >= active_n;
+    pos_done[s] ? (eff_x[s] = ex; eff_y[s] = ey;);
+    s += 1;
+  );
+  // Resolve arbitrary acyclic chains, including leaders with a higher source index.
+  pass = 0;
+  loop(NUM_SRCS,
+    s = 0;
+    loop(active_n,
+      leader = follow_lead[s];
+      (!pos_done[s] && leader >= 0 && leader < active_n && pos_done[leader]) ? (
+        alpha = follow_lag[s] > 0.0001 ? 1 - exp(-pos_elapsed / (max(srate, 1) * follow_lag[s])) : 1;
+        ex = eff_x[s] + (eff_x[leader] + follow_x[s] - eff_x[s]) * alpha;
+        ey = eff_y[s] + (eff_y[leader] + follow_y[s] - eff_y[s]) * alpha;
+        !(floor(slider(59 + s) + 0.5) & 1) ? (
+          ex = min(max(ex, -x_lim), x_lim); ey = min(max(ey, -y_lim), y_lim);
+        );
+        eff_x[s] = ex; eff_y[s] = ey; pos_done[s] = 1;
+      );
+      s += 1;
+    );
+    pass += 1;
+  );
+  s = 0;
+  loop(NUM_SRCS,
+    ex = eff_x[s]; ey = eff_y[s];
+    spr = min(max(slider(4 + s * 3), 0.01), 1.5);
     wb = src_tgt_g + s * MAX_NODES;
     sum_sq = 0;
     s < active_n ? (
@@ -1038,6 +1450,7 @@ function update_gains() local(s, i, bx, by, ph_d, ex, ey, spr, inv_spr, dx, dy, 
   );
 
   gains_dirty = 0;
+  pos_elapsed = 0;
 );
 
 // ---- Per-source trajectory access for the selected source (UI thread only) ----
@@ -1050,9 +1463,12 @@ function load_traj_ui() local(tb) (
   g_tdet = slider(tsl_tab[tb + 4]);
   g_tdir = slider(tsl_tab[tb + 5]) >= 0.5;
   g_tph  = g_tdir ? 1.0 - src_phase[active_src] : src_phase[active_src];
+  g_tflags = floor(slider(59 + active_src) + 0.5);
+  g_trot = tr_rot[active_src];
 );
 
 function set_traj(prm, v) (
+  sc_stop = 1;
   slider(tsl_tab[active_src * 6 + prm]) = v;
   gains_dirty = 1;
   load_traj_ui();
@@ -1060,6 +1476,13 @@ function set_traj(prm, v) (
 
 function automate_traj(prm) (
   slider_automate(2 ^ (tsl_tab[active_src * 6 + prm] - 1));
+);
+
+function toggle_motion(bit) (
+  slider(59 + active_src) = floor(slider(59 + active_src) + 0.5) ~ bit;
+  slider_automate(2 ^ (58 + active_src));
+  gains_dirty = 1;
+  load_traj_ui();
 );
 
 // ---- Per-output trim (UI thread writes, audio thread reads out_trim_g) ----
@@ -1166,6 +1589,13 @@ function law_param_labels(md) (
 );
 
 function apply_slider_val(s_id, v) (
+  (s_id != 215 && s_id != 216) ? sc_stop = 1;
+  s_id == 215 ? sc_time = v;
+  s_id == 216 ? sc_mix = v;
+  s_id == 217 ? follow_lag[active_src] = v;
+  s_id == 218 ? (follow_x[active_src] = v; gains_dirty = 1;);
+  s_id == 219 ? (follow_y[active_src] = v; gains_dirty = 1;);
+  s_id == 220 ? gest_rate[active_src] = v;
   s_id == 212 ? (mode_pa = v; gains_dirty = 1;);
   s_id == 213 ? (mode_pb = v; gains_dirty = 1;);
   s_id == 210 ? set_out_trim(trim_ch, floor(v * 2 + 0.5) * 0.5);
@@ -1179,9 +1609,11 @@ function apply_slider_val(s_id, v) (
   s_id == 208 ? set_traj(3, v);
   s_id == 209 ? set_traj(4, v);
   s_id == 211 ? morph_time = v;
+  s_id == 214 ? (tr_rot[active_src] = v; gains_dirty = 1;);
 );
 
 function commit_slider_val(s_id) (
+  (s_id >= 215 && s_id <= 220) ? sliderchange(-1);
   s_id == 212 ? slider_automate(slider57);
   s_id == 213 ? slider_automate(slider58);
   s_id == 210 ? sliderchange(-1);
@@ -1195,6 +1627,7 @@ function commit_slider_val(s_id) (
   s_id == 208 ? automate_traj(3);
   s_id == 209 ? automate_traj(4);
   s_id == 211 ? slider_automate(slider56);
+  s_id == 214 ? sliderchange(-1);
 );
 
 // ---- Speaker map helpers (UI thread only) ----
@@ -1394,6 +1827,9 @@ function bridge_poll() local(hb, code, n, j, v) (
       : br_pending == 5 ? sprintf(#br_msg, "Saved as user preset %d.", br_slot + 1)
       : br_pending == 6 ? sprintf(#br_msg, "User preset %d loaded.", br_slot + 1)
       : br_pending == 7 ? strcpy(#br_msg, "Guide opened.")
+      : br_pending == 8 ? strcpy(#br_msg, "OSC configuration applied.")
+      : br_pending == 9 ? strcpy(#br_msg, "OSC stopped.")
+      : br_pending == 10 ? strcpy(#br_msg, "OSC parameter flush requested.")
       : br_pending == 4 && gmem[7] == 0 ? sprintf(#br_msg, "Source tracks up to date (%d re-ordered).", gmem[8])
       : sprintf(#br_msg, "%d source track(s) created.", gmem[7]);
     ) : code == 0 ? (
@@ -1750,8 +2186,8 @@ function law_g(ex, ey, spr, md, pa, pb, wb)
 );
 
 function pf_point(x, y, focus) local(i, ex, ey, w, ssq, wmax, wf, nrm) (
-  ex = min(max(x, -pf_xl), pf_xl);
-  ey = min(max(y, -pf_yl), pf_yl);
+  ex = pf_free ? x : min(max(x, -pf_xl), pf_xl);
+  ey = pf_free ? y : min(max(y, -pf_yl), pf_yl);
   ssq = law_g(ex, ey, pf_spr, pf_md, pf_pa, pf_pb, pf_w);
   wmax = 0;
   wf = 0;
@@ -1770,10 +2206,10 @@ function pf_point(x, y, focus) local(i, ex, ey, w, ssq, wmax, wf, nrm) (
 function pf_add_seg(x1, y1, x2, y2, kind) local(b) (
   seg_n < SEG_MAX ? (
     b = seg_n * 5;
-    seg_buf[b] = -1 + 2 * x1 / PF_N;
-    seg_buf[b + 1] = -1 + 2 * y1 / PF_N;
-    seg_buf[b + 2] = -1 + 2 * x2 / PF_N;
-    seg_buf[b + 3] = -1 + 2 * y2 / PF_N;
+    seg_buf[b] = (-1 + 2 * x1 / PF_N) * pf_extent;
+    seg_buf[b + 1] = (-1 + 2 * y1 / PF_N) * pf_extent;
+    seg_buf[b + 2] = (-1 + 2 * x2 / PF_N) * pf_extent;
+    seg_buf[b + 3] = (-1 + 2 * y2 / PF_N) * pf_extent;
     seg_buf[b + 4] = kind;
     seg_n += 1;
   );
@@ -1825,7 +2261,8 @@ function pf_update(focus) local(spr, rows_pf, c, st) (
   spr = min(max(get_src_spr(active_src), 0.01), 1.5);
   (spr != pf_spr || rolloff != pf_roll || ring_mode != pf_md || geo_rev != pf_geo
     || focus != pf_focus || ring_band_g != pf_band || num_nodes != pf_nn
-    || mode_pa != pf_pa || mode_pb != pf_pb || tri_rev != pf_tri) ? (
+    || mode_pa != pf_pa || mode_pb != pf_pb || tri_rev != pf_tri
+    || pf_extent != view_extent || pf_free != (floor(slider(59 + active_src) + 0.5) & 1)) ? (
     pf_spr = spr;
     pf_inv_spr = 1 / spr;
     pf_roll = rolloff;
@@ -1833,6 +2270,8 @@ function pf_update(focus) local(spr, rows_pf, c, st) (
     pf_pa = mode_pa;
     pf_pb = mode_pb;
     pf_tri = tri_rev;
+    pf_extent = view_extent;
+    pf_free = floor(slider(59 + active_src) + 0.5) & 1;
     pf_geo = geo_rev;
     pf_focus = focus;
     pf_band = ring_band_g;
@@ -1849,7 +2288,7 @@ function pf_update(focus) local(spr, rows_pf, c, st) (
       pf_row <= PF_N ? (
         c = 0;
         loop(st,
-          pf_point(-1 + 2 * c / PF_N, -1 + 2 * pf_row / PF_N, pf_focus);
+          pf_point((-1 + 2 * c / PF_N) * pf_extent, (-1 + 2 * pf_row / PF_N) * pf_extent, pf_focus);
           pf_gmax[pf_row * st + c] = pf_gm;
           pf_gsel[pf_row * st + c] = pf_gs;
           c += 1;
@@ -1939,24 +2378,41 @@ function commit_number_edit(target, val) local(clamped) (
     slider_automate(slider36);
   ) : target == 10 ? (
     set_free_count(val);
+  ) : target == 11 ? (
+    osc_rx_port = min(max(floor(val), 1), 65535);
+  ) : target == 12 ? (
+    osc_tx_port = min(max(floor(val), 1), 65535);
+  ) : target == 13 ? (
+    osc_interval = min(max(floor(val), 10), 2000);
+  ) : target == 14 ? (
+    sc_a = min(max(floor(val) - 1, 0), 7); sc_manual = 0;
+  ) : target == 15 ? (
+    sc_b = min(max(floor(val) - 1, 0), 7); sc_manual = 0;
   );
 );
 
 // dec < 0: the label already contains the value (no number printed).
 function draw_bar_xw(sx, sw, sy, label, val, vmin, vmax, s_id, col_h, dec)
-  local(sh, nv, hov, f_sm, tw, th, bar_y, new_v, fill_w) (
+  local(sh, nv, hov, f_sm, tw, th, bar_y, new_v, fill_w, enabled, speed) (
+  enabled = s_id > 0;
+  speed = abs(s_id) == 202;
+  nv = speed ? log(max(val, 0.0001) / 0.0001) / log(40000) : (val - vmin) / (vmax - vmin);
+  nv = min(max(nv, 0), 1);
   sh = floor(13 * ui_scale + 0.5);
   f_sm = max(floor(11 * ui_scale + 0.5), 11);
 
   gfx_setfont(1, "Arial", f_sm);
-  set_hex(0xCBD5E1, 1.0);
+  set_hex(enabled ? 0xCBD5E1 : 0x475569, 1.0);
   gfx_x = sx; gfx_y = sy;
   gfx_drawstr(label);
 
-  dec >= 0 ? (
-    sprintf(#val_txt, dec == 0 ? "%.0f" : (dec == 1 ? "%.1f" : "%.2f"), val);
+  (dec >= 0 || speed) ? (
+    speed ? (
+      edit_target == 20 ? sprintf(#val_txt, "%s_", #speed_edit)
+        : sprintf(#val_txt, "%.6f", val);
+    ) : sprintf(#val_txt, dec == 0 ? "%.0f" : (dec == 1 ? "%.1f" : "%.2f"), val);
     gfx_measurestr(#val_txt, tw, th);
-    set_hex(col_h, 1.0);
+    set_hex(enabled ? col_h : 0x334155, 1.0);
     gfx_x = sx + sw - tw; gfx_y = sy;
     gfx_drawstr(#val_txt);
   ) : (
@@ -1966,24 +2422,42 @@ function draw_bar_xw(sx, sw, sy, label, val, vmin, vmax, s_id, col_h, dec)
   bar_y = sy + th + floor(2 * ui_scale + 0.5);
   hov = (mouse_x >= sx && mouse_x <= sx + sw && mouse_y >= sy && mouse_y <= bar_y + sh);
 
-  ((mouse_cap & 1) && !(prev_cap & 1) && hov && drag_mode == 0) ? (
+  (enabled && speed && (mouse_cap & 2) && !(prev_cap & 2) && hov && drag_mode == 0) ? (
+    edit_target = 20;
+    strcpy(#speed_edit, "");
+    speed_has_dot = 0;
+  );
+  (enabled && speed && hov && mouse_wheel != 0 && drag_mode == 0) ? (
+    val = min(max(max(val, 0.0001) * 2 ^ (mouse_wheel / 120 / ((mouse_cap & 8) ? 120 : 12)), 0.0001), 4);
+    apply_slider_val(s_id, val);
+    commit_slider_val(s_id);
+    mouse_wheel = 0;
+    nv = log(val / 0.0001) / log(40000);
+  );
+  (enabled && (mouse_cap & 1) && !(prev_cap & 1) && hov && drag_mode == 0) ? (
     edit_target = 0;
     drag_mode = 2;
     active_slider = s_id;
+    bar_drag_x = mouse_x;
   );
 
-  ((mouse_cap & 1) && drag_mode == 2 && active_slider == s_id) ? (
-    new_v = min(max(vmin + ((mouse_x - sx) / sw) * (vmax - vmin), vmin), vmax);
-    dec == 0 ? new_v = floor(new_v + 0.5);
+  (enabled && (mouse_cap & 1) && drag_mode == 2 && active_slider == s_id) ? (
+    speed ? (
+      nv = (mouse_cap & 8) ? nv + (mouse_x - bar_drag_x) / (sw * 10) : (mouse_x - sx) / sw;
+      nv = min(max(nv, 0), 1);
+      new_v = 0.0001 * 40000 ^ nv;
+    ) : new_v = min(max(vmin + ((mouse_x - sx) / sw) * (vmax - vmin), vmin), vmax);
+    (dec == 0 || s_id == 209) ? new_v = floor(new_v + 0.5);
     val = new_v;
     apply_slider_val(s_id, new_v);
+    bar_drag_x = mouse_x;
   );
 
   draw_box(sx, bar_y, sw, sh, 0x090C10, 1.0);
-  nv = min(max((val - vmin) / (vmax - vmin), 0), 1);
+  !speed ? (nv = min(max((val - vmin) / (vmax - vmin), 0), 1););
   nv > 0.005 ? (
     fill_w = max(floor(sw * nv + 0.5), floor(6 * ui_scale + 0.5));
-    draw_box(sx, bar_y, fill_w, sh, col_h, 0.90);
+    draw_box(sx, bar_y, fill_w, sh, enabled ? col_h : 0x283242, 0.90);
   );
 
   val;
@@ -2070,7 +2544,12 @@ function traj_label(md) (
   : md == 8 ? strcpy(#t_lbl, "ROSE")
   : md == 9 ? strcpy(#t_lbl, "SQUARE")
   : md == 10 ? strcpy(#t_lbl, "STAR")
-  : strcpy(#t_lbl, "WANDER");
+  : md == 11 ? strcpy(#t_lbl, "WANDER")
+  : md == 12 ? strcpy(#t_lbl, "SWARM")
+  : md == 13 ? strcpy(#t_lbl, "LORENZ")
+  : md == 14 ? strcpy(#t_lbl, "ROSSLER")
+  : md == 15 ? strcpy(#t_lbl, "PEND")
+  : strcpy(#t_lbl, "EPI");
 );
 
 // Visual trajectory picker tile: live mini-preview of the shape (uses current
@@ -2113,7 +2592,7 @@ function draw_traj_tile(x, y, w, h, md)
       p0y = p1y;
       j += 1;
     );
-    sel ? (
+    sel && md != 13 && md != 14 ? (
       dph = g_tph;
       traj_eval_gfx(dph, md, 1.0, rat, g_tdet);
       set_hex(0xFFFFFF, 1.0);
@@ -2262,7 +2741,8 @@ function delete_src(k) local(n, j, q, freed_in) (
       q = 0;
       loop(6, set_sl(tsl_tab[j * 6 + q], slider(tsl_tab[(j + 1) * 6 + q])); q += 1;);
       set_sl(31 + j, slider(32 + j));
-      src_phase[j] = src_phase[j + 1];
+      set_sl(59 + j, slider(60 + j));
+      tr_rot[j] = tr_rot[j + 1];
       j += 1;
     );
     set_sl(2 + j * 3, 0); set_sl(3 + j * 3, 0); set_sl(4 + j * 3, 0.35);
@@ -2270,7 +2750,9 @@ function delete_src(k) local(n, j, q, freed_in) (
     set_sl(tsl_tab[j * 6 + 2], 0.30); set_sl(tsl_tab[j * 6 + 3], 1.0);
     set_sl(tsl_tab[j * 6 + 4], 2);  set_sl(tsl_tab[j * 6 + 5], 0);
     set_sl(31 + j, freed_in);
-    src_phase[j] = 0;
+    set_sl(59 + j, 0);
+    tr_rot[j] = 0;
+    motion_delete = k + 1;
     set_sl(21, n - 1);
     set_sl(1, min(k, n - 2));
     sliderchange(-1);
@@ -2290,6 +2772,17 @@ function draw_btn(x, y, w, h, lbl, on, bg_on, fg_on) local(tw, th, hov) (
   (mouse_cap & 1) && !(prev_cap & 1) && drag_mode == 0 && hov;
 );
 
+function draw_motion_btn(x, y, w, h, lbl, on, enabled) local(tw, th) (
+  enabled ? draw_btn(x, y, w, h, lbl, on, g_tcol_dk, g_tcol) : (
+    draw_box(x, y, w, h, 0x10151D, 1);
+    set_hex(0x475569, 1);
+    gfx_measurestr(lbl, tw, th);
+    gfx_x = x + (w - tw) * 0.5; gfx_y = y + (h - th) * 0.5;
+    gfx_drawstr(lbl);
+    0;
+  );
+);
+
 function draw_section(y, txt, col) local(x, w, tw, th) (
   x = px + floor(12 * ui_scale + 0.5);
   w = pw - floor(24 * ui_scale + 0.5);
@@ -2301,6 +2794,212 @@ function draw_section(y, txt, col) local(x, w, tw, th) (
   set_hex(col, 0.25);
   gfx_rect(x + tw + 8, y + floor(th * 0.5), max(w - tw - 8, 0), 1);
   y + th + floor(5 * ui_scale + 0.5);
+);
+
+function draw_note(y, txt, col) local(i, start, space, split, c, tw, th, h) (
+  gfx_setfont(1, "Arial", max(floor(10 * ui_scale + 0.5), 10));
+  gfx_measurestr("Ag", tw, th);
+  h = th + 3;
+  set_hex(col, 1);
+  i = 0; start = 0; space = -1;
+  loop(strlen(txt),
+    c = str_getchar(txt, i);
+    strcpy_substr(#note_line, txt, start, i - start + 1);
+    gfx_measurestr(#note_line, tw, th);
+    (tw > bw && i > start) ? (
+      split = space >= start ? space : i;
+      strcpy_substr(#note_line, txt, start, split - start);
+      gfx_x = bx; gfx_y = y; gfx_drawstr(#note_line);
+      y += h;
+      start = space >= start ? space + 1 : i;
+      space = -1;
+    );
+    c == 32 ? space = i;
+    i += 1;
+  );
+  strcpy_from(#note_line, txt, start);
+  gfx_x = bx; gfx_y = y; gfx_drawstr(#note_line);
+  y + h + gap;
+);
+
+function compose_request(op, arg) (
+  comp_cmd != 0 ? flash("Composition command pending - audio processing must be active", 0xFBBF24) : (
+    comp_arg = arg; comp_cmd = op;
+  );
+);
+
+function choose_leader(leader) local(k, j, ok) (
+  k = leader; ok = 1; j = 0;
+  loop(NUM_SRCS,
+    k >= 0 ? (
+      (k == active_src || k >= num_active_srcs) ? (ok = 0; k = -1;) : k = follow_lead[k];
+    );
+    j += 1;
+  );
+  !ok ? flash("A source cannot follow itself or form a cycle", 0xF87171)
+  : gest_rec == active_src ? flash("Stop gesture recording before choosing a leader", 0xFBBF24)
+  : (
+    follow_lead[active_src] = leader;
+    sc_stop = 1; gains_dirty = 1; sliderchange(-1);
+  );
+);
+
+function draw_compose(y) local(x, w, h, gapc, cw, i, half, text_y) (
+  x = bx; w = bw; h = bh_m; gapc = floor(4 * ui_scale + 0.5);
+  sc_running ? sprintf(#scene_status, "SCENE %d  -  %.0f%%", sc_target + 1, sc_progress * 100)
+    : strcpy(#scene_status, "SCENES  -  SAVE replaces selected slot");
+  y = draw_section(y, comp_cmd ? "WAITING FOR AUDIO PROCESSING..." : #scene_status, 0x38BDF8);
+  cw = floor((w - gapc * 3) / 4);
+  i = 0;
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  loop(8,
+    sprintf(#scene_lbl, "%d%s", i + 1, sc_used[i] ? " *" : "");
+    draw_btn(x + (i % 4) * (cw + gapc), y + floor(i / 4) * (h + gapc), cw, h,
+      #scene_lbl, sc_sel == i, sc_used[i] ? 0x173545 : 0x242B36, 0x38BDF8) ? (sc_sel = i; edit_target = 0;);
+    i += 1;
+  );
+  y += (h + gapc) * 2;
+  cw = floor((w - gapc * 2) / 3);
+  draw_btn(x, y, cw, h, "SAVE", 0, 0, 0) ? compose_request(1, sc_sel);
+  draw_btn(x + cw + gapc, y, cw, h, "RECALL", sc_running, 0x173545, 0x38BDF8) ? compose_request(2, sc_sel);
+  draw_btn(x + (cw + gapc) * 2, y, cw, h, "HOLD", 0, 0, 0) ? compose_request(4, 0);
+  y += h + gapc;
+  draw_bar(y, "SCENE FADE (s)", sc_time, 0, 60, 215, 0x38BDF8, 1);
+  y += bar_step;
+  half = floor((w - gapc) * 0.5);
+  nr_w = half; nr_x = x;
+  draw_num_row(y, "A", sc_a + 1, 1, 8, 14, 0x38BDF8);
+  nr_x = x + w - half;
+  draw_num_row(y, "B", sc_b + 1, 1, 8, 15, 0x38BDF8);
+  nr_w = 0;
+  y += num_step;
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, w, h, sc_manual ? "A/B ARMED  -  click to HOLD" : "ARM A/B CROSSFADE", sc_manual, 0x173545, 0x38BDF8) ? compose_request(3, 0);
+  y += h + gapc;
+  draw_bar(y, "A  <  CROSSFADE  >  B", sc_mix, 0, 1, sc_manual ? 216 : -216, 0x38BDF8, 2);
+  y += bar_step;
+  sprintf(#comp_title, "GESTURE  -  S%d  /  %.2f s", active_src + 1, max(gest_n[active_src] - 1, 0) / 50);
+  y = draw_section(y, #comp_title, g_tcol);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, cw, h, gest_rec == active_src ? "REC..." : "REC NEW", gest_rec == active_src, 0x571E2B, 0xFB7185) ? compose_request(10, active_src);
+  draw_btn(x + cw + gapc, y, cw, h, "STOP", 0, 0, 0) ? compose_request(11, active_src);
+  draw_btn(x + (cw + gapc) * 2, y, cw, h, "LOOP", gest_play[active_src], g_tcol_dk, g_tcol) ? compose_request(12, active_src);
+  y += h + gapc;
+  draw_bar(y, "GESTURE RATE (x)", gest_rate[active_src], 0.1, 4, gest_n[active_src] >= 2 ? 220 : -220, g_tcol, 2);
+  y += bar_step;
+  y = draw_note(y, gest_rec >= 0 ? "Drag the recording source in the arena (60 s max)" : "REC NEW replaces this source's gesture; LOOP replays it.",
+    gest_rec >= 0 ? 0xFB7185 : 0x94A3B8);
+  y = draw_section(y, "FOLLOW  -  selected source follows:", g_tcol);
+  cw = floor((w - gapc * 4) / 5);
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y, cw, h, "OFF", follow_lead[active_src] < 0, g_tcol_dk, g_tcol) ? choose_leader(-1);
+  i = 0;
+  loop(NUM_SRCS,
+    sprintf(#follow_lbl, "S%d", i + 1);
+    draw_motion_btn(x + (i + 1) * (cw + gapc), y, cw, h, #follow_lbl, follow_lead[active_src] == i,
+      i < active_n && i != active_src) ? choose_leader(i);
+    i += 1;
+  );
+  y += h + gapc;
+  draw_bar(y, "FOLLOW TIME (s)", follow_lag[active_src], 0, 10, follow_lead[active_src] >= 0 ? 217 : -217, g_tcol, 2);
+  y += bar_step;
+  draw_bar_xw(x, half, y, "OFFSET X", follow_x[active_src], -2, 2, follow_lead[active_src] >= 0 ? 218 : -218, g_tcol, 2);
+  draw_bar_xw(x + w - half, half, y, "OFFSET Y", follow_y[active_src], -2, 2, follow_lead[active_src] >= 0 ? 219 : -219, g_tcol, 2);
+  pnl_ch = y + bar_step - py + pad * 0.6;
+);
+
+function osc_apply() local(i) (
+  (br_pending || gmem[1] != 0) ? flash("Helper is busy; wait before applying OSC settings", 0xFBBF24) : (
+    gmem[5200] = osc_rx_want; gmem[5201] = osc_rx_port;
+    gmem[5202] = osc_tx_want; gmem[5203] = osc_tx_port;
+    gmem[5204] = osc_interval; gmem[5205] = osc_lan;
+    i = 0;
+    loop(64,
+      gmem[5220 + i] = i < strlen(#osc_host) ? str_getchar(#osc_host, i) : 0;
+      gmem[5300 + i] = i < strlen(#osc_prefix) ? str_getchar(#osc_prefix, i) : 0;
+      i += 1;
+    );
+    bridge_request(8);
+    br_pending == 8 ? (
+      osc_token = req_token; osc_session = req_token; sliderchange(slider63);
+    );
+  );
+);
+
+function draw_osc_field(y, label, value, target) (
+  edit_target == target ? sprintf(#osc_field, "%s: %s_", label, #osc_edit)
+    : sprintf(#osc_field, "%s: %s", label, value);
+  draw_btn(bx, y, bw, bh_m, #osc_field, edit_target == target, 0x173545, 0x38BDF8) ? (
+    edit_target = target; strcpy(#osc_edit, "");
+  );
+);
+
+function draw_osc_panel(y) local(i, live, rx, tx, w2, col, now, changed) (
+  now = time_precise();
+  live = osc_token > 0 && gmem[5400] == osc_token && br_alive;
+  live && gmem[5401] != osc_hb ? (osc_hb = gmem[5401]; osc_hbt = now;);
+  live = live && now - osc_hbt < 1.5;
+  rx = live && gmem[5404]; tx = live && gmem[5405];
+  live && gmem[5402] != osc_rx_count ? (osc_rx_count = gmem[5402]; osc_rxt = now;);
+  live && gmem[5403] != osc_tx_count ? (osc_tx_count = gmem[5403]; osc_txt = now;);
+  y = draw_section(y, "OSC  -  UDP receiver / sender", 0x38BDF8);
+  draw_num_row(y, "LISTEN PORT", osc_rx_port, 1, 65535, 11, 0x38BDF8);
+  y += num_step;
+  draw_osc_field(y, "IP", #osc_host, 30);
+  y += bh_m + gap;
+  draw_num_row(y, "SEND PORT", osc_tx_port, 1, 65535, 12, 0x38BDF8);
+  y += num_step;
+  draw_osc_field(y, "OSC ADDR", #osc_prefix, 31);
+  y += bh_m + gap;
+  draw_num_row(y, "INTERVAL ms", osc_interval, 10, 2000, 13, 0x38BDF8);
+  y += num_step;
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(bx, y, bw, bh_m, osc_lan ? "LAN ENABLED  -  no authentication" : "LOCALHOST ONLY  (click to enable LAN)", osc_lan, 0x4A3410, 0xFBBF24) ? (
+    osc_lan = !osc_lan; sliderchange(-1);
+  );
+  y += bh_m + gap;
+  w2 = floor((bw - gap) / 2);
+  draw_btn(bx, y, w2, bh_m, osc_rx_want ? "CLOSE RX" : "OPEN RX", rx, 0x123528, 0x34D399) ? (
+    osc_rx_want = !osc_rx_want; osc_apply();
+  );
+  draw_btn(bx + bw - w2, y, w2, bh_m, osc_tx_want ? "DISCONNECT TX" : "CONNECT TX", tx, 0x123528, 0x34D399) ? (
+    osc_tx_want = !osc_tx_want; osc_apply();
+  );
+  y += bh_m + gap;
+  draw_btn(bx, y, w2, bh_m, "APPLY SETTINGS", 0, 0, 0) ? osc_apply();
+  draw_btn(bx + bw - w2, y, w2, bh_m, "FLUSH PARAMS", 0, 0, 0) ? bridge_request(10);
+  y += bh_m + gap;
+  draw_btn(bx, y, bw, bh_m, "STOP OSC", 0, 0, 0) ? (
+    bridge_request(9);
+    br_pending == 9 ? (osc_rx_want = 0; osc_tx_want = 0; osc_session = 0; sliderchange(slider63););
+  );
+  y += bh_m + gap * 2;
+  i = 0;
+  loop(2,
+    col = live && gmem[5406] ? 0xF87171 : (i == 0 ? rx : tx) ?
+      (now - (i == 0 ? osc_rxt : osc_txt) < 0.2 ? 0x34D399 : 0x166534) : 0x475569;
+    set_hex(col, 1); gfx_circle(bx + i * w2 + 5, y + 6, 4, 1);
+    set_hex(0xCBD5E1, 1);
+    gfx_x = bx + i * w2 + 16; gfx_y = y;
+    sprintf(#osc_light, "%s %.0f", i == 0 ? "RX" : "TX", i == 0 ? osc_rx_count : osc_tx_count);
+    gfx_drawstr(#osc_light);
+    i += 1;
+  );
+  y += floor(20 * ui_scale + 0.5);
+  strcpy(#osc_status, "");
+  live ? (
+    i = 0;
+    while (
+      changed = gmem[5420 + i];
+      changed > 0 ? strcat(#osc_status, sprintf(#osc_char, "%c", changed));
+      i += 1;
+      changed > 0 && i < 127;
+    );
+  ) : strcpy(#osc_status, osc_token > 0 ? "OSC offline: check helper status / Apply Settings" : "OSC stopped. Start Bridge, then OPEN / CONNECT.");
+  y = draw_note(y, #osc_status, live && gmem[5406] ? 0xF87171 : 0x94A3B8);
+  y = draw_note(y, "TX light means UDP sent, not remote acknowledgement.", 0x94A3B8);
+  y = draw_note(y, #br_msg, br_msg_col);
+  pnl_ch = y - py + pad * 0.6;
 );
 
 // ---- Help layer ("?" button / F1): drawn over the arena, content follows the tab ----
@@ -2338,7 +3037,7 @@ function draw_help() local(hx, hy, hw, hh, bw2, bh2, md, tm) (
   gfx_setfont(1, "Arial", max(floor(15 * ui_scale + 0.5), 14), 'b');
   set_hex(0xF1F5F9, 1.0);
   gfx_x = hl_x; gfx_y = hl_y;
-  gfx_drawstr(view_mode == 1 ? "HELP  -  ROUTING" : "HELP  -  PANNER");
+  gfx_drawstr(view_mode == 2 ? "HELP  -  COMPOSE" : view_mode == 1 ? "HELP  -  ROUTING" : "HELP  -  PANNER");
 
   gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11), 'b');
   bh2 = floor(20 * ui_scale + 0.5);
@@ -2350,7 +3049,46 @@ function draw_help() local(hx, hy, hw, hh, bw2, bh2, md, tm) (
   draw_btn(hx + hw - floor(56 * ui_scale + 0.5) - 8, hy + 8, floor(56 * ui_scale + 0.5), bh2, "CLOSE", 0, 0, 0) ? (help_on = 0;);
   hl_y += floor(22 * ui_scale + 0.5);
 
-  view_mode == 1 ? (
+  view_mode == 2 ? (
+    hl_head("SCENES  -  SOURCE / MOTION SNAPSHOTS");
+    hl_row("1..8 / SAVE", "select a slot; SAVE replaces its contents");
+    hl_row("FADE / RECALL", "move to that scene over 0..60 seconds");
+    hl_row("HOLD", "stop scene fading, not source motion");
+    hl_row("A / B / ARM", "choose two saved scenes, then use the fader");
+    hl_row("Scene contents", "positions, spread, motion, followers, panning, master");
+    hl_row("Excluded", "source count, inputs, speakers, map, trims, filters");
+    hl_row("Mode changes", "switch at halfway, with normal gain smoothing");
+    hl_head("GESTURES  -  SELECT A SOURCE ABOVE");
+    hl_row("REC NEW", "replace its gesture; drag it in the arena");
+    hl_row("STOP", "finish recording / hold gesture playback position");
+    hl_row("LOOP / RATE", "replay at 0.1x..4x; up to 60 s recorded");
+    hl_row("Saved data", "one gesture/source; scene stores play/rate, not points");
+    hl_head("LEADER / FOLLOWER");
+    hl_row("OFF / S1..S4", "choose leader; self-links and cycles rejected");
+    hl_row("OFFSET X / Y", "relative to leader's final position");
+    hl_row("FOLLOW TIME", "lag time constant, not a fixed history delay");
+    hl_row("Motion priority", "following overrides gesture / own trajectory");
+    hl_row("Audio required", "commands and recordings need audio processing");
+  ) : view_mode == 1 && routing_osc ? (
+    hl_head("OSC  -  PYTHON + LUA BRIDGE");
+    hl_row("Start Bridge", "restart the updated Mazon_Tactile_Bridge.lua");
+    hl_row("Python 3", "standard library only; available on PATH");
+    hl_row("LISTEN PORT", "receiver port; OPEN RX starts listening");
+    hl_row("IP / SEND PORT", "destination; CONNECT TX enables sending");
+    hl_row("OSC ADDR", "address prefix; default /MazonTactile");
+    hl_row("INTERVAL", "sender update interval in milliseconds");
+    hl_row("APPLY SETTINGS", "apply changed fields to the running session");
+    hl_row("FLUSH PARAMS", "send all supported current parameter values");
+    hl_row("RX / TX lights", "grey off, green open, bright flash = activity");
+    hl_row("TX is UDP", "no remote delivery acknowledgement");
+    hl_row("STOP OSC", "close both sockets; reload also stops the session");
+    hl_head("SAFETY / ADDRESS EXAMPLES");
+    hl_row("LOCALHOST", "default 127.0.0.1; LAN requires explicit opt-in");
+    hl_row("LAN", "trusted networks only: no authentication");
+    hl_row("/source/1/x", "prefix + path; X/Y -1..1, positive Y down");
+    hl_row("/scene/1/recall", "optional fade in seconds; saved scenes 1..8");
+    hl_row("One instance", "one OSC owner across all open projects");
+  ) : view_mode == 1 ? (
     hl_head("SPEAKER  >  OUTPUT MAP");
     hl_row("AUTO", "speakers follow BASE OUT + AUTO ORDER");
     hl_row("CUSTOM", "pick a speaker, then click an output");
@@ -2387,13 +3125,17 @@ function draw_help() local(hx, hy, hw, hh, bw2, bh2, md, tm) (
     hl_row("S1..S4 chips", "select,  x = delete,  + ADD = new source");
     hl_row("LAYOUT v", "grid, standard rigs, user presets");
     hl_row("PATTERN", "show the radiation shape of the mode");
-    hl_row("TRAJECTORY tiles", "path of the selected source");
+    hl_row("TRAJECTORY tiles", "loops + swarm + evolving attractors");
+    hl_row("SPEED", "log scale; Shift = fine; R-click = type Hz");
+    hl_row("PAUSE / RESUME", "freeze motion without losing its speed");
+    hl_row("FRAME / FREE", "clamp to speakers / leave bounds, auto-fit");
+    hl_row("Dim controls", "not used by this trajectory");
     hl_row("MORPH TIME", "shape changes glide instead of jumping");
     hl_row("PANNING tiles", "panning law  (hover a tile for info)");
     hl_head("RIGHT NOW");
     tm = floor(g_tm + 0.5);
     traj_label(tm);
-    tm > 0 ? sprintf(#hl_s, "%s at %.2f Hz, size %.2f", #t_lbl, g_tsp, g_tsz) : strcpy(#hl_s, "no trajectory (static)");
+    tm > 0 ? sprintf(#hl_s, "%s at %.6f %s, size %.2f", #t_lbl, g_tsp, (tm == 13 || tm == 14) ? "scale" : "Hz", g_tsz) : strcpy(#hl_s, "no trajectory (static)");
     sprintf(#hl_k, "S%d path", active_src + 1);
     hl_row(#hl_k, #hl_s);
     md = min(max(floor(ring_mode + 0.5), 0), 9);
@@ -2633,6 +3375,11 @@ function draw_panel_routing(y0) local(y, x, w, bh2, gp, hw, w3, s, v, f_i, k) (
   hw = floor((w - gp) * 0.5);
   w3 = floor((w - gp * 2) / 3);
 
+  gfx_setfont(1, "Arial", f_btn, 'b');
+  draw_btn(x, y0, hw, bh2, "PATCH", !routing_osc, 0x241E3B, 0xC4B5FD) ? (routing_osc = 0; edit_target = 0;);
+  draw_btn(x + hw + gp, y0, hw, bh2, "OSC", routing_osc, 0x123528, 0x34D399) ? (routing_osc = 1; edit_target = 0;);
+  y0 += bh2 + gp * 2;
+  routing_osc ? draw_osc_panel(y0) : (
   y = draw_section(y0, "SPEAKER MAP", 0xA78BFA);
   gfx_setfont(1, "Arial", f_btn, 'b');
   draw_btn(x, y, hw, bh2, "AUTO", map_mode < 0.5, 0x241E3B, 0xC4B5FD) ? (
@@ -2741,6 +3488,7 @@ function draw_panel_routing(y0) local(y, x, w, bh2, gp, hw, w3, s, v, f_i, k) (
   gfx_x = x; gfx_y = y + f_i + 3;
   set_hex(br_msg_col, 1.0);
   gfx_drawstr(#br_msg);
+  ); // PATCH page
 );
 
 // Respect restored slider values (defaults are 8x8 for fresh instances).
@@ -2760,21 +3508,62 @@ gains_dirty = 1;
 
 @block
 block_counter += 1;
+pos_elapsed += samplesblock;
+motion_delete > 0 ? (
+  sc_running = 0; sc_manual = 0;
+  gest_rec == motion_delete - 1 ? gest_rec = -1 : gest_rec >= motion_delete ? gest_rec -= 1;
+  a_k = motion_delete - 1;
+  loop(NUM_SRCS - 1 - a_k,
+    src_phase[a_k] = src_phase[a_k + 1];
+    at_x[a_k] = at_x[a_k + 1]; at_y[a_k] = at_y[a_k + 1]; at_z[a_k] = at_z[a_k + 1];
+    at_mode[a_k] = at_mode[a_k + 1];
+    at_head[a_k] = at_head[a_k + 1]; at_count[a_k] = at_count[a_k + 1]; at_tick[a_k] = at_tick[a_k + 1];
+    memcpy(at_hist_x + a_k * 256, at_hist_x + (a_k + 1) * 256, 256);
+    memcpy(at_hist_y + a_k * 256, at_hist_y + (a_k + 1) * 256, 256);
+    mo_fx[a_k] = mo_fx[a_k + 1]; mo_fy[a_k] = mo_fy[a_k + 1];
+    mo_ux[a_k] = mo_ux[a_k + 1]; mo_uy[a_k] = mo_uy[a_k + 1];
+    mo_p[a_k] = mo_p[a_k + 1]; mo_sig[a_k] = mo_sig[a_k + 1];
+    eff_x[a_k] = eff_x[a_k + 1]; eff_y[a_k] = eff_y[a_k + 1];
+    follow_lead[a_k] = follow_lead[a_k + 1];
+    follow_x[a_k] = follow_x[a_k + 1]; follow_y[a_k] = follow_y[a_k + 1]; follow_lag[a_k] = follow_lag[a_k + 1];
+    gest_n[a_k] = gest_n[a_k + 1]; gest_play[a_k] = gest_play[a_k + 1];
+    gest_rate[a_k] = gest_rate[a_k + 1]; gest_pos[a_k] = gest_pos[a_k + 1];
+    memcpy(gest_x + a_k * G_POINTS, gest_x + (a_k + 1) * G_POINTS, G_POINTS);
+    memcpy(gest_y + a_k * G_POINTS, gest_y + (a_k + 1) * G_POINTS, G_POINTS);
+    a_k += 1;
+  );
+  src_phase[a_k] = 0;
+  at_mode[a_k] = 0; at_count[a_k] = 0; at_head[a_k] = 0; at_tick[a_k] = 0;
+  mo_fx[a_k] = 0; mo_fy[a_k] = 0; mo_ux[a_k] = 0; mo_uy[a_k] = 0; mo_p[a_k] = 1; mo_sig[a_k] = -1;
+  follow_lead[a_k] = -1; follow_x[a_k] = 0; follow_y[a_k] = 0; follow_lag[a_k] = 0.5;
+  gest_n[a_k] = 0; gest_play[a_k] = 0; gest_rate[a_k] = 1; gest_pos[a_k] = 0;
+  a_k = 0;
+  loop(NUM_SRCS,
+    follow_lead[a_k] == motion_delete - 1 ? follow_lead[a_k] = -1
+      : follow_lead[a_k] >= motion_delete ? follow_lead[a_k] -= 1;
+    a_k += 1;
+  );
+  motion_delete = 0;
+);
 
 // Grid changes requested from @gfx are applied here, on the audio thread.
 sync_grid_from_sliders();
 lut_dirty ? rebuild_lut();
 filters_dirty ? calc_filter_coeffs();
+composition_tick(samplesblock / max(srate, 1));
 
 a_ts = 0;
 a_moving = 0;
-a_mstep = morph_time > 0.001 ? samplesblock / (max(srate, 44100) * morph_time) : 1;
+a_mstep = morph_time > 0.001 ? samplesblock / (max(srate, 1) * morph_time) : 1;
 loop(NUM_SRCS,
   a_tb = a_ts * 6;
   a_md = a_ts < num_active_srcs ? floor(slider(tsl_tab[a_tb]) + 0.5) : 0;
+  gest_play[a_ts] ? a_md = 17;
+  follow_lead[a_ts] >= 0 ? a_md = 0;
   // Shape signature: mode, direction, detail, size, aspect (speed changes never jump).
-  a_sig = a_md > 0 ? a_md + 16 * (floor(slider(tsl_tab[a_tb + 5]) + 0.5) + 2 * (floor(slider(tsl_tab[a_tb + 4]) + 0.5)
-          + 16 * (floor(slider(tsl_tab[a_tb + 2]) * 1000 + 0.5) + 1024 * floor(slider(tsl_tab[a_tb + 3]) * 1000 + 0.5)))) : 0;
+  a_sig = a_md > 0 ? a_md + 32 * (floor(slider(tsl_tab[a_tb + 5]) + 0.5) + 2 * (floor(slider(tsl_tab[a_tb + 4]) + 0.5)
+          + 16 * (floor(slider(tsl_tab[a_tb + 2]) * 1000 + 0.5) + 1024 * floor(slider(tsl_tab[a_tb + 3]) * 1000 + 0.5))))
+          + 1099511627776 * floor(tr_rot[a_ts] + 0.5) : 0;
   a_sig != mo_sig[a_ts] ? (
     mo_sig[a_ts] < 0 ? (
       mo_p[a_ts] = 1;
@@ -2786,18 +3575,46 @@ loop(NUM_SRCS,
     mo_sig[a_ts] = a_sig;
     gains_dirty = 1;
   );
-  mo_p[a_ts] < 1 ? (
+  mo_p[a_ts] < 1 && !(floor(slider(59 + a_ts) + 0.5) & 2) ? (
     mo_p[a_ts] = min(mo_p[a_ts] + a_mstep, 1);
     a_moving = 1;
     mo_p[a_ts] >= 1 ? gains_dirty = 1;
   );
-  (a_ts < num_active_srcs && slider(tsl_tab[a_tb]) > 0 && slider(tsl_tab[a_tb + 1]) > 0) ? (
-    a_ph = src_phase[a_ts] + (slider(tsl_tab[a_tb + 1]) * samplesblock) / max(srate, 44100);
+  a_md != at_mode[a_ts] ? (
+    at_x[a_ts] = 1 + a_ts * 0.1; at_y[a_ts] = 1; at_z[a_ts] = 1;
+    at_mode[a_ts] = a_md;
+    at_count[a_ts] = 0; at_head[a_ts] = 0; at_tick[a_ts] = 0;
+  );
+  (a_ts < num_active_srcs && a_md > 0 && a_md != 17 && slider(tsl_tab[a_tb + 1]) > 0
+    && !(floor(slider(59 + a_ts) + 0.5) & 2)) ? (
+    a_ph = src_phase[a_ts] + (slider(tsl_tab[a_tb + 1]) * samplesblock) / max(srate, 1);
     src_phase[a_ts] = a_ph - floor(a_ph);
+    (a_md == 13 || a_md == 14) ? (
+      // Positive time only: dissipative attractors cannot safely integrate backwards.
+      a_dt = slider(tsl_tab[a_tb + 1]) * samplesblock / max(srate, 1) * (a_md == 13 ? 20 : 30);
+      a_steps = max(ceil(a_dt / 0.01), 1);
+      a_dt /= a_steps;
+      loop(a_steps,
+        attractor_step(at_x[a_ts], at_y[a_ts], at_z[a_ts], a_md, slider(tsl_tab[a_tb + 4]), a_dt);
+        at_x[a_ts] = at_nx; at_y[a_ts] = at_ny; at_z[a_ts] = at_nz;
+      );
+      // Keep about five seconds of actual motion, independent of audio block size.
+      at_tick[a_ts] += samplesblock;
+      at_tick[a_ts] >= max(srate, 1) * 0.02 ? (
+        attractor_project(at_x[a_ts], at_y[a_ts], at_z[a_ts], a_md);
+        a_hi = a_ts * 256 + at_head[a_ts];
+        at_hist_x[a_hi] = at_px; at_hist_y[a_hi] = at_py;
+        at_head[a_ts] = (at_head[a_ts] + 1) % 256;
+        at_count[a_ts] = min(at_count[a_ts] + 1, 256);
+        at_tick[a_ts] = 0;
+      );
+    );
     a_moving = 1;
   );
   a_ts += 1;
 );
+// Follower lag still needs updates when its leader is stationary.
+follow_lead[0] >= 0 || follow_lead[1] >= 0 || follow_lead[2] >= 0 || follow_lead[3] >= 0 ? a_moving = 1;
 
 // Panning-mode clocks (audio thread).
 a_law = floor(ring_mode + 0.5);
@@ -2960,15 +3777,15 @@ a_mon ? (
 @serialize
 // Custom speaker map, per-output trims and the speaker layout are saved with the project/preset.
 // 7301 = map only (older saves), 7302 = map + trims, 7303 = map + trims + layout,
-// 7304 = + per-panning-mode params.
+// 7304 = panning params, 7305 = trajectory rotation, 7306 = composition + OSC settings.
 file_avail(0) >= 0 ? (
   ser_magic = 0;
   file_var(0, ser_magic);
-  (ser_magic >= 7301 && ser_magic <= 7304) ? (
+  (ser_magic >= 7301 && ser_magic <= 7306) ? (
     file_mem(0, node_map, MAX_NODES);
     map_rev += 1;
   );
-  (ser_magic >= 7302 && ser_magic <= 7304) ? (
+  (ser_magic >= 7302 && ser_magic <= 7306) ? (
     file_mem(0, out_trim_db, 64);
     ser_i = 0;
     loop(64,
@@ -2977,7 +3794,7 @@ file_avail(0) >= 0 ? (
       ser_i += 1;
     );
   );
-  (ser_magic == 7303 || ser_magic == 7304) ? (
+  (ser_magic >= 7303 && ser_magic <= 7306) ? (
     file_var(0, lay_mode);
     file_var(0, free_n);
     file_var(0, lay_preset);
@@ -2987,12 +3804,50 @@ file_avail(0) >= 0 ? (
     free_n = min(max(floor(free_n + 0.5), 1), 64);
     lay_rev += 1;
   );
-  ser_magic == 7304 ? file_mem(0, mpar, 20);
+  (ser_magic >= 7304 && ser_magic <= 7306) ? file_mem(0, mpar, 20);
+  (ser_magic >= 7305 && ser_magic <= 7306) ? (
+    file_mem(0, tr_rot, 4);
+    ser_i = 0;
+    loop(4, tr_rot[ser_i] = min(max(tr_rot[ser_i], 0), 360); ser_i += 1;);
+  ) : memset(tr_rot, 0, 4);
+  ser_magic == 7306 ? (
+    file_mem(0, sc_used, 8); file_mem(0, sc_buf, SC_SIZE * 8);
+    file_mem(0, follow_lead, 4); file_mem(0, follow_x, 4); file_mem(0, follow_y, 4); file_mem(0, follow_lag, 4);
+    file_mem(0, gest_n, 4); file_mem(0, gest_rate, 4); file_mem(0, gest_play, 4);
+    file_mem(0, gest_x, G_POINTS * 4); file_mem(0, gest_y, G_POINTS * 4);
+    file_var(0, sc_time); file_var(0, sc_a); file_var(0, sc_b); file_var(0, sc_mix);
+    file_var(0, osc_rx_port); file_var(0, osc_tx_port); file_var(0, osc_interval); file_var(0, osc_lan);
+    file_string(0, #osc_host); file_string(0, #osc_prefix);
+    sc_time = min(max(sc_time, 0), 60);
+    sc_a = min(max(floor(sc_a), 0), 7); sc_b = min(max(floor(sc_b), 0), 7);
+    sc_mix = min(max(sc_mix, 0), 1);
+    osc_rx_port = min(max(floor(osc_rx_port), 1), 65535);
+    osc_tx_port = min(max(floor(osc_tx_port), 1), 65535);
+    osc_interval = min(max(floor(osc_interval), 10), 2000);
+    osc_lan = osc_lan >= 0.5;
+    ser_i = 0;
+    loop(4,
+      gest_n[ser_i] = min(max(floor(gest_n[ser_i]), 0), G_POINTS);
+      gest_rate[ser_i] = min(max(gest_rate[ser_i], 0.1), 4);
+      gest_play[ser_i] = gest_play[ser_i] && gest_n[ser_i] >= 2;
+      gest_pos[ser_i] = 0;
+      follow_lead[ser_i] = min(max(floor(follow_lead[ser_i] + 0.5), -1), 3);
+      follow_lag[ser_i] = min(max(follow_lag[ser_i], 0), 10);
+      follow_x[ser_i] = min(max(follow_x[ser_i], -2), 2);
+      follow_y[ser_i] = min(max(follow_y[ser_i], -2), 2);
+      ser_i += 1;
+    );
+  ) : (
+    memset(sc_used, 0, 8); memset(gest_n, 0, 4); memset(gest_play, 0, 4);
+    memset(follow_lead, -1, 4);
+  );
+  sc_running = 0; sc_manual = 0; gest_rec = -1;
+  osc_rx_want = 0; osc_tx_want = 0; osc_token = 0; osc_session = 0;
 ) : (
   ser_md = min(max(floor(ring_mode + 0.5), 0), 9);
   mpar[ser_md * 2] = mode_pa;
   mpar[ser_md * 2 + 1] = mode_pb;
-  ser_magic = 7304;
+  ser_magic = 7306;
   file_var(0, ser_magic);
   file_mem(0, node_map, MAX_NODES);
   file_mem(0, out_trim_db, 64);
@@ -3003,11 +3858,30 @@ file_avail(0) >= 0 ? (
   file_mem(0, free_y, 64);
   file_mem(0, spk_lock, 64);
   file_mem(0, mpar, 20);
+  file_mem(0, tr_rot, 4);
+  file_mem(0, sc_used, 8); file_mem(0, sc_buf, SC_SIZE * 8);
+  file_mem(0, follow_lead, 4); file_mem(0, follow_x, 4); file_mem(0, follow_y, 4); file_mem(0, follow_lag, 4);
+  file_mem(0, gest_n, 4); file_mem(0, gest_rate, 4); file_mem(0, gest_play, 4);
+  file_mem(0, gest_x, G_POINTS * 4); file_mem(0, gest_y, G_POINTS * 4);
+  file_var(0, sc_time); file_var(0, sc_a); file_var(0, sc_b); file_var(0, sc_mix);
+  file_var(0, osc_rx_port); file_var(0, osc_tx_port); file_var(0, osc_interval); file_var(0, osc_lan);
+  file_string(0, #osc_host); file_string(0, #osc_prefix);
 );
 
 @gfx 900 740
 gfx_clear = 0x0B0E13;
 bridge_poll();
+comp_error_seq != comp_error_shown ? (
+  comp_error_shown = comp_error_seq;
+  strcpy(#comp_msg, comp_error == 1 ? "Save the selected scene / both A and B slots first"
+    : comp_error == 2 ? "Invalid follower chain: inactive leader or cycle"
+    : comp_error == 3 ? "Detach the follower before recording or playing a gesture"
+    : comp_error == 4 ? "Stop the other source's recording first"
+    : comp_error == 5 ? "Record at least two gesture points before looping"
+    : comp_error == 8 ? "Stop gesture recording before recalling a scene"
+    : "Composition data is invalid");
+  flash(#comp_msg, 0xF87171);
+);
 rv_cols = lay_free ? max(ceil(sqrt(num_nodes)), 1) : grid_cols;
 rv_rows = lay_free ? max(ceil(num_nodes / rv_cols), 1) : grid_rows;
 strcmp(#br_msg, #br_shown) != 0 ? (
@@ -3016,9 +3890,49 @@ strcmp(#br_msg, #br_shown) != 0 ? (
 );
 
 key_c = gfx_getchar();
-edit_target > 0 && key_c > 0 ? (
+((edit_target == 30 || edit_target == 31) && key_c > 0) ? (
+  (key_c >= 32 && key_c <= 126) ? (
+    strlen(#osc_edit) < 63 ? strcat(#osc_edit, sprintf(#osc_char, "%c", key_c));
+    key_c = 0;
+  ) : key_c == 8 ? (
+    str_setlen(#osc_edit, max(strlen(#osc_edit) - 1, 0)); key_c = 0;
+  ) : key_c == 27 ? (edit_target = 0; key_c = 0;)
+  : key_c == 13 ? (
+    strlen(#osc_edit) > 0 ? (
+      edit_target == 30 ? strcpy(#osc_host, #osc_edit) : strcpy(#osc_prefix, #osc_edit);
+      edit_target = 0; sliderchange(-1);
+    ) : flash("Enter an IP address or OSC address prefix", 0xFBBF24);
+    key_c = 0;
+  );
+);
+edit_target == 20 && key_c > 0 ? (
+  ((key_c >= '0' && key_c <= '9') || (key_c == '.' && !speed_has_dot)) ? (
+    strlen(#speed_edit) < 12 ? (
+      strcat(#speed_edit, sprintf(#speed_char, "%c", key_c));
+      key_c == '.' ? speed_has_dot = 1;
+    );
+    key_c = 0;
+  ) : key_c == 8 ? (
+    strlen(#speed_edit) > 0 ? (
+      str_getchar(#speed_edit, strlen(#speed_edit) - 1) == '.' ? speed_has_dot = 0;
+      str_setlen(#speed_edit, strlen(#speed_edit) - 1);
+    );
+    key_c = 0;
+  ) : key_c == 13 ? (
+    match("%f", #speed_edit, speed_entered) && speed_entered >= 0 && speed_entered <= 4 ? (
+      set_traj(1, speed_entered);
+      automate_traj(1);
+      edit_target = 0;
+    ) : flash("Enter a speed from 0 to 4 (for example 0.0005)", 0xFBBF24);
+    key_c = 0;
+  ) : key_c == 27 ? (
+    edit_target = 0;
+    key_c = 0;
+  );
+);
+edit_target > 0 && edit_target != 20 && edit_target != 30 && edit_target != 31 && key_c > 0 ? (
   key_c >= '0' && key_c <= '9' ? (
-    edit_buf = min(edit_buf * 10 + (key_c - '0'), 999);
+    edit_buf = min(edit_buf * 10 + (key_c - '0'), edit_target >= 11 && edit_target <= 13 ? 65535 : 999);
     edit_has_digit = 1;
     key_c = 0;
   ) : key_c == 8 ? (
@@ -3105,6 +4019,35 @@ load_traj_ui();
 g_tcol = src_colors[active_src];
 g_tcol_dk = dim_hex(g_tcol, 0.22);
 
+// Zoom only the drawing transform. Speaker coordinates and DSP distances never change.
+view_extent = 1;
+vf_s = 0;
+loop(active_n,
+  (floor(slider(59 + vf_s) + 0.5) & 1) ? (
+    vf_root = vf_s; vf_ox = 0; vf_oy = 0;
+    loop(NUM_SRCS,
+      (follow_lead[vf_root] >= 0 && follow_lead[vf_root] < active_n) ? (
+        vf_ox += abs(follow_x[vf_root]); vf_oy += abs(follow_y[vf_root]);
+        vf_root = follow_lead[vf_root];
+      );
+    );
+    vf_tb = vf_root * 6;
+    vf_size = slider(tsl_tab[vf_tb]) > 0 ? slider(tsl_tab[vf_tb + 2]) : 0;
+    vf_ratio = slider(tsl_tab[vf_tb + 3]);
+    vf_rot = tr_rot[vf_root] * PI / 180;
+    vf_x = vf_size * (vf_ratio * abs(cos(vf_rot)) + abs(sin(vf_rot)) / vf_ratio);
+    vf_y = vf_size * (vf_ratio * abs(sin(vf_rot)) + abs(cos(vf_rot)) / vf_ratio);
+    (gest_play[vf_root] || !(floor(slider(59 + vf_root) + 0.5) & 1)) ? (
+      vf_x = max(vf_x, 1); vf_y = max(vf_y, 1);
+    );
+    view_extent = max(view_extent, max(abs(get_src_base_x(vf_root)) + vf_x + vf_ox, abs(get_src_base_y(vf_root)) + vf_y + vf_oy));
+    view_extent = max(view_extent, max(abs(eff_x[vf_s]), abs(eff_y[vf_s])));
+  );
+  vf_s += 1;
+);
+view_extent = ceil(view_extent * 4) / 4;
+half_a /= view_extent;
+
 // Help layer open: the arena underneath must not react to the mouse.
 hm_on = help_on && mouse_x >= ax && mouse_x <= ax + arena_size && mouse_y >= ay && mouse_y <= ay + arena_size;
 hm_on ? (
@@ -3113,7 +4056,7 @@ hm_on ? (
   mouse_wheel = 0;
 );
 
-in_arena = view_mode == 0 && (mouse_x >= ax && mouse_x <= ax + arena_size && mouse_y >= ay && mouse_y <= ay + arena_size);
+in_arena = view_mode != 1 && (mouse_x >= ax && mouse_x <= ax + arena_size && mouse_y >= ay && mouse_y <= ay + arena_size);
 
 // Speaker under the mouse (PANNER view): tooltip, trim wheel, right-click reset.
 hov_node = -1;
@@ -3231,15 +4174,24 @@ hov_out = hov_node >= 0 ? disp_ch(hov_node) : -1;
     gains_dirty = 1;
   );
 
-  (now_t - last_click_time) < 0.30 ? (
-    set_src_base_xy_no_auto(active_src, 0.0, 0.0);
-    commit_src_base_xy(active_src);
-    last_click_time = -10;
+  sc_stop = 1;
+  follow_lead[active_src] >= 0 ? (
+    drag_mode = 4;
+    flash("Follower: use OFFSET controls in COMPOSE", 0xFBBF24);
   ) : (
-    last_click_time = now_t;
+    gest_play[active_src] ? (
+      set_src_base_xy_no_auto(active_src, eff_x[active_src], eff_y[active_src]);
+      compose_request(13, active_src);
+    );
+    (now_t - last_click_time) < 0.30 ? (
+      set_src_base_xy_no_auto(active_src, 0.0, 0.0);
+      commit_src_base_xy(active_src);
+      last_click_time = -10;
+    ) : (
+      last_click_time = now_t;
+    );
+    drag_mode = 1;
   );
-
-  drag_mode = 1;
   prev_mx = mouse_x;
   prev_my = mouse_y;
 );
@@ -3269,11 +4221,20 @@ hov_out = hov_node >= 0 ? disp_ch(hov_node) : -1;
 
 view_mode == 1 ? draw_routing_view() : (
 draw_box(ax, ay, arena_size, arena_size, 0x12161E, 1.0);
+view_extent > 1 ? (
+  set_hex(0x475569, 0.8);
+  rect_line(cx - half_a, cy - half_a, half_a * 2, half_a * 2);
+  gfx_setfont(1, "Arial", max(floor(10 * ui_scale + 0.5), 10));
+  set_hex(0x94A3B8, 1);
+  gfx_x = ax + 8; gfx_y = ay + 6;
+  sprintf(#zoom_lbl, "FREE / AUTO FIT  %.2fx  |  inner frame = original arena", view_extent);
+  gfx_drawstr(#zoom_lbl);
+);
 
 // Radiation patterns: grey = where a source sits on one speaker (-1/-3/-6/-10 dB of the peak gain);
 // amber = the hovered/dragged speaker's own pattern (-1/-3/-6/-10/-20 dB).
-// A single-row grid pins sources to the line, so its pattern would only be vertical stripes.
-(show_pat && num_nodes <= 1024 && (lay_free || grid_rows > 1)) ? (
+// A FRAME source on a single-row grid is projected onto that row.
+(show_pat && num_nodes <= 1024 && (lay_free || grid_rows > 1 || (g_tflags & 1))) ? (
   pf_fc = drag_mode == 3 ? drag_spk : ((spk_move && num_nodes <= 256) ? hov_node : -1);
   pf_update(pf_fc);
   pf_valid ? (
@@ -3311,6 +4272,8 @@ p_s = 0;
 loop(active_n,
   p_tb = p_s * 6;
   p_tm = floor(slider(tsl_tab[p_tb]) + 0.5);
+  (gest_play[p_s] || gest_rec == p_s) ? p_tm = 17;
+  follow_lead[p_s] >= 0 ? p_tm = 0;
   p_tm > 0 ? (
     p_sz = slider(tsl_tab[p_tb + 2]);
     p_rat = slider(tsl_tab[p_tb + 3]);
@@ -3318,16 +4281,29 @@ loop(active_n,
     bx_act = get_src_base_x(p_s);
     by_act = get_src_base_y(p_s);
     set_hex(src_colors[p_s], p_s == active_src ? 0.60 : 0.30);
-    segs = (p_s == active_src ? 96 : 64) + 24 * min(max(floor(p_det + 0.5), 1), 8);
+    p_attractor = p_tm == 13 || p_tm == 14;
+    p_gesture = p_tm == 17;
+    segs = p_gesture ? min(max(gest_n[p_s] - 1, 0), 600) : p_attractor ? max(at_count[p_s] - 1, 0)
+      : (p_s == active_src ? 96 : 64) + 24 * min(max(floor(p_det + 0.5), 1), 8);
     p_i = 0;
-    traj_eval_gfx(0, p_tm, p_sz, p_rat, p_det);
-    prev_px = cx + min(max(bx_act + g_tx, -1.0), 1.0) * half_a;
-    prev_py = cy + min(max(by_act + g_ty, -1.0), 1.0) * half_a;
+    p_attractor ? (
+      p_hi = p_s * 256 + ((at_head[p_s] - at_count[p_s] + 256) % 256);
+      g_tx = at_hist_x[p_hi] * p_sz * p_rat;
+      g_ty = at_hist_y[p_hi] * p_sz / p_rat;
+    ) : traj_eval_gfx(0, p_tm, p_sz, p_rat, p_det);
+    p_gesture ? gesture_xy_gfx(p_s, 0) : path_xy_gfx(p_s, g_tx, g_ty);
+    prev_px = cx + path_x * half_a;
+    prev_py = cy + path_y * half_a;
     loop(segs,
       p_i += 1;
-      traj_eval_gfx(p_i / segs, p_tm, p_sz, p_rat, p_det);
-      cur_px = cx + min(max(bx_act + g_tx, -1.0), 1.0) * half_a;
-      cur_py = cy + min(max(by_act + g_ty, -1.0), 1.0) * half_a;
+      p_attractor ? (
+        p_hi = p_s * 256 + ((at_head[p_s] - at_count[p_s] + p_i + 256) % 256);
+        g_tx = at_hist_x[p_hi] * p_sz * p_rat;
+        g_ty = at_hist_y[p_hi] * p_sz / p_rat;
+      ) : traj_eval_gfx(p_i / segs, p_tm, p_sz, p_rat, p_det);
+      p_gesture ? gesture_xy_gfx(p_s, (gest_n[p_s] - 1) / 50 * p_i / segs) : path_xy_gfx(p_s, g_tx, g_ty);
+      cur_px = cx + path_x * half_a;
+      cur_py = cy + path_y * half_a;
       (p_i % 2) == 0 ? gfx_line(prev_px, prev_py, cur_px, cur_py);
       prev_px = cur_px;
       prev_py = cur_py;
@@ -3555,9 +4531,12 @@ loop(active_n,
   // Label card: name + input, trajectory + speed, input meter.
   v_in = s == 0 ? src1_in : (s == 1 ? src2_in : (s == 2 ? src3_in : src4_in));
   v_tm = floor(slider(tsl_tab[s * 6]) + 0.5);
-  v_tm > 0 ? (
+  follow_lead[s] >= 0 ? sprintf(#v_lbl2, "FOLLOW S%d", follow_lead[s] + 1)
+  : gest_rec == s ? strcpy(#v_lbl2, "RECORDING GESTURE")
+  : gest_play[s] ? sprintf(#v_lbl2, "GESTURE %.2fx", gest_rate[s])
+  : v_tm > 0 ? (
     traj_label(v_tm);
-    sprintf(#v_lbl2, "%s %.2fHz", #t_lbl, slider(tsl_tab[s * 6 + 1]));
+    sprintf(#v_lbl2, "%s %.6f%s", #t_lbl, slider(tsl_tab[s * 6 + 1]), (v_tm == 13 || v_tm == 14) ? "x" : "Hz");
   ) : (
     sprintf(#v_lbl2, "STATIC");
   );
@@ -3699,7 +4678,7 @@ pw > 150 ? (
   f_sub = max(floor(11 * ui_scale + 0.5), 11);
   f_btn = max(floor(11 * ui_scale + 0.5), 11);
 
-  pnl_h = max(arena_size, view_mode == 0 ? pnl_ch : 0);
+  pnl_h = max(arena_size, pnl_ch);
   draw_box(px, py, pw, pnl_h, 0x12161E, 1.0);
   set_hex(0x283242, 1.0);
   rect_line(px, py, pw, pnl_h);
@@ -3734,10 +4713,11 @@ pw > 150 ? (
 
   // View tabs
   tab_y = py + floor(8 * ui_scale + 0.5) + th + th2 + floor(6 * ui_scale + 0.5);
-  tab_w = floor((bw - gap) * 0.5);
+  tab_w = floor((bw - gap * 2) / 3);
   gfx_setfont(1, "Arial", f_btn, 'b');
   draw_btn(bx, tab_y, tab_w, bh, "PANNER", view_mode == 0, 0x173545, 0x38BDF8) ? (view_mode = 0; edit_target = 0;);
   draw_btn(bx + tab_w + gap, tab_y, tab_w, bh, "ROUTING", view_mode == 1, 0x241E3B, 0xC4B5FD) ? (view_mode = 1; edit_target = 0;);
+  draw_btn(bx + (tab_w + gap) * 2, tab_y, tab_w, bh, "COMPOSE", view_mode == 2, 0x173545, 0x38BDF8) ? (view_mode = 2; spk_move = 0; edit_target = 0;);
 
   // ---- Source chips: click to select, x to delete, empty slot to add ----
   src_row_y = tab_y + bh + floor(6 * ui_scale + 0.5);
@@ -3776,6 +4756,9 @@ pw > 150 ? (
 
       traj_label(floor(slider(tsl_tab[s * 6]) + 0.5));
       slider(tsl_tab[s * 6]) < 0.5 ? strcpy(#t_lbl, "STATIC");
+      follow_lead[s] >= 0 ? sprintf(#t_lbl, "FOLLOW S%d", follow_lead[s] + 1)
+        : gest_rec == s ? strcpy(#t_lbl, "REC...")
+        : gest_play[s] ? strcpy(#t_lbl, "GESTURE");
       set_hex(is_sel ? 0xE2E8F0 : 0x64748B, 1.0);
       gfx_x = chip_x + floor(7 * ui_scale + 0.5);
       gfx_y = src_row_y + chip_h - f_small - floor(4 * ui_scale + 0.5);
@@ -3870,6 +4853,8 @@ pw > 150 ? (
   bar_step = floor(31 * ui_scale + 0.5);
   view_mode == 1 ? (
     draw_panel_routing(num_y + num_step * 2 + floor(6 * ui_scale + 0.5));
+  ) : view_mode == 2 ? (
+    draw_compose(num_y + num_step * 2 + floor(6 * ui_scale + 0.5));
   ) : (
   bar_start = num_y + num_step * 2 + floor(6 * ui_scale + 0.5);
 
@@ -3882,44 +4867,57 @@ pw > 150 ? (
   tile_y = draw_section(sec_y, #traj_sec, g_tcol);
   tile_gap = floor(4 * ui_scale + 0.5);
   tile_w = floor((bw - tile_gap * 5) / 6);
-  tile_h = floor(46 * ui_scale + 0.5);
+  tile_h = floor(38 * ui_scale + 0.5);
   m_i = 0;
-  loop(12,
+  loop(17,
     draw_traj_tile(bx + (m_i % 6) * (tile_w + tile_gap), tile_y + floor(m_i / 6) * (tile_h + tile_gap), tile_w, tile_h, m_i);
     m_i += 1;
   );
 
-  dir_y = tile_y + tile_h * 2 + tile_gap + floor(5 * ui_scale + 0.5);
-  dir_w = floor((bw - tile_gap) * 0.5);
-  gfx_setfont(1, "Arial", f_btn, 'b');
-  draw_btn(bx, dir_y, dir_w, bh_m, "FORWARD  >", !g_tdir, g_tcol_dk, g_tcol) ? (
+  dir_y = tile_y + tile_h * 3 + tile_gap * 2 + floor(5 * ui_scale + 0.5);
+  dir_w = floor((bw - tile_gap * 3) * 0.25);
+  motion_enabled = g_tm > 0 && follow_lead[active_src] < 0 && !gest_play[active_src];
+  pause_enabled = follow_lead[active_src] < 0 && (g_tm > 0 || gest_play[active_src]);
+  direction_enabled = motion_enabled && g_tm != 13 && g_tm != 14;
+  gfx_setfont(1, "Arial", max(floor(9 * ui_scale + 0.5), 9), 'b');
+  draw_motion_btn(bx, dir_y, dir_w, bh_m, "FWD >", !g_tdir, direction_enabled) ? (
     edit_target = 0; set_traj(5, 0); automate_traj(5);
   );
-  draw_btn(bx + dir_w + tile_gap, dir_y, dir_w, bh_m, "<  REVERSE", g_tdir, g_tcol_dk, g_tcol) ? (
+  draw_motion_btn(bx + dir_w + tile_gap, dir_y, dir_w, bh_m, "< REV", g_tdir, direction_enabled) ? (
     edit_target = 0; set_traj(5, 1); automate_traj(5);
+  );
+  draw_motion_btn(bx + (dir_w + tile_gap) * 2, dir_y, dir_w, bh_m, (g_tflags & 2) ? "RESUME" : "PAUSE", g_tflags & 2, pause_enabled) ? (
+    edit_target = 0; toggle_motion(2);
+  );
+  draw_motion_btn(bx + (dir_w + tile_gap) * 3, dir_y, dir_w, bh_m, (g_tflags & 1) ? "FREE" : "FRAME", g_tflags & 1, 1) ? (
+    edit_target = 0; toggle_motion(1);
   );
 
   tb_start = dir_y + bh_m + floor(8 * ui_scale + 0.5);
-  draw_bar(tb_start,              "SPEED (Hz)", g_tsp, 0.0, 4.0, 202, g_tcol, 2);
-  draw_bar(tb_start + bar_step,   "SIZE", g_tsz, 0.02, 0.95, 207, g_tcol, 2);
-  draw_bar(tb_start + bar_step*2, "ASPECT (X:Y)", g_trat, 0.25, 2.50, 208, g_tcol, 2);
-  det_y = tb_start + bar_step * 3;
+  (g_tm == 13 || g_tm == 14) ? strcpy(#speed_lbl, "TIME SCALE (non-looping)")
+    : g_tsp > 0 ? sprintf(#speed_lbl, "SPEED Hz  /  %.1f s/cycle", 1 / g_tsp)
+    : strcpy(#speed_lbl, "SPEED Hz  /  stopped");
+  draw_bar(tb_start, #speed_lbl, g_tsp, 0.0, 4.0, motion_enabled ? 202 : -202, g_tcol, 6);
+  half_bw = floor((bw - tile_gap * 2) * 0.5);
+  draw_bar_xw(bx, half_bw, tb_start + bar_step, "SIZE", g_tsz, 0.02, 0.95, motion_enabled ? 207 : -207, g_tcol, 2);
+  draw_bar_xw(bx + bw - half_bw, half_bw, tb_start + bar_step, "ASPECT", g_trat, 0.25, 2.50, motion_enabled ? 208 : -208, g_tcol, 2);
+  det_y = tb_start + bar_step * 2;
   has_det = 1;
   g_tm == 2 ? strcpy(#det_lbl, "SPIRAL TURNS")
   : g_tm == 3 ? strcpy(#det_lbl, "SCAN LINES")
-  : g_tm == 4 ? strcpy(#det_lbl, "LISSAJOUS N  (N : N+1)")
+  : g_tm == 4 ? strcpy(#det_lbl, "LISSA N")
   : g_tm == 8 ? strcpy(#det_lbl, "ROSE K  (petals)")
-  : g_tm == 10 ? strcpy(#det_lbl, "STAR POINTS  (N + 3)")
-  : g_tm == 11 ? strcpy(#det_lbl, "WANDER COMPLEXITY")
+  : g_tm == 10 ? strcpy(#det_lbl, "POINTS N+3")
+  : g_tm == 11 ? strcpy(#det_lbl, "COMPLEXITY")
+  : g_tm == 12 ? strcpy(#det_lbl, "SWARM WEAVE")
+  : g_tm == 13 ? sprintf(#det_lbl, "LORENZ rho %.1f", 24 + g_tdet * 1.5)
+  : g_tm == 14 ? sprintf(#det_lbl, "ROSSLER c %.2f", 4.5 + g_tdet * 0.25)
+  : g_tm == 15 ? strcpy(#det_lbl, "DAMPING")
+  : g_tm == 16 ? strcpy(#det_lbl, "CUSP COUNT")
   : has_det = 0;
-  has_det ? (
-    draw_bar(det_y, #det_lbl, g_tdet, 1, 8, 209, g_tcol, 0);
-  ) : (
-    gfx_setfont(1, "Arial", max(floor(11 * ui_scale + 0.5), 11));
-    set_hex(0x475569, 1.0);
-    gfx_x = bx; gfx_y = det_y;
-    gfx_drawstr(g_tm == 0 ? "DETAIL: pick a trajectory above" : "DETAIL: not used by this shape");
-  );
+  !has_det ? strcpy(#det_lbl, "DETAIL (unused)");
+  draw_bar_xw(bx, half_bw, det_y, #det_lbl, g_tdet, 1, 8, has_det && motion_enabled ? 209 : -209, g_tcol, (g_tm == 13 || g_tm == 14) ? -1 : 0);
+  draw_bar_xw(bx + bw - half_bw, half_bw, det_y, "ROTATE deg", g_trot, 0, 360, motion_enabled ? 214 : -214, g_tcol, 0);
 
   draw_bar(det_y + bar_step, "MORPH TIME (s)  shape changes glide", morph_time, 0.0, 10.0, 211, g_tcol, 2);
 

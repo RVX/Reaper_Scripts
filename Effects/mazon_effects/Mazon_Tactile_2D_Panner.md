@@ -2,10 +2,12 @@
 
 A live spatial-composing panner for **tactile / vibration systems** (transducers, shakers, floors, seats) inside REAPER.
 It takes up to **4 sound sources** and spreads them over up to **64 speakers** (transducers) laid out on a 2D plane, with
-moving trajectories, 10 panning laws, per-speaker trims and soundcard routing.
+moving trajectories, scene crossfades, recorded gestures, leader/follower motion, 10 panning laws,
+per-speaker trims and soundcard routing.
 
 - File: `Effects/mazon_effects/Mazon_Tactile_2D_Panner.jsfx`
 - Helpers (optional, Lua): `Scripts/Mazon_Tactile/Mazon_Tactile_Bridge.lua`, `Mazon_Tactile_Routing_Setup.lua`
+- OSC worker (optional, Python standard library): `Scripts/Mazon_Tactile/Mazon_Tactile_OSC.py`
 - Band: **0.1 – 100 Hz** (sub-HPF + tactile LPF built in)
 
 ---
@@ -24,7 +26,10 @@ moving trajectories, 10 panning laws, per-speaker trims and soundcard routing.
 10. [Lua helpers](#lua-helpers)
 11. [Mouse and keyboard reference](#mouse-and-keyboard-reference)
 12. [Automation parameters](#automation-parameters)
-13. [Things to watch for](#things-to-watch-for)
+13. [Ideas for live composition](#ideas-for-live-composition)
+14. [Things to watch for](#things-to-watch-for)
+15. [Compose: scenes, gestures and followers](#compose-scenes-gestures-and-followers)
+16. [OSC configuration and reference](#osc-configuration-and-reference)
 
 ---
 
@@ -37,10 +42,12 @@ moving trajectories, 10 panning laws, per-speaker trims and soundcard routing.
 | **Speaker editing** | MOVE mode: drag, snap, add, delete and **lock** speakers (ReaSurroundPan style). 8 user layout presets. |
 | **Panning** | 10 laws picked from visual tiles: Solid DBAP, Ring, VBAP, Nearest, Inverse Distance, Gaussian, Line/Bar, Ripple, Scatter, Diffuse. |
 | **Smoothness** | Raised-cosine gain law, per-sample gain glide and power normalisation, so moving sources never click. |
-| **Trajectories** | 11 shapes (Orbit, Spiral, Raster, Lissajous, H-Line, V-Line, Figure 8, Rose, Square, Star, Wander) per source, with speed, size, aspect, detail, direction and **morph** between shapes. |
+| **Trajectories** | 16 moving modes per source: loops, Swarm, Lorenz and Rössler attractors, Pendulum and Epicycloid. Log-speed fine control, exact numeric speed, rotation, pause, FRAME/FREE and **morph** between shapes. |
 | **Visual feedback** | Live speaker levels, source-to-speaker "spider-net" lines, PATTERN contour view of the radiation, hover tool-tips. |
 | **Output** | Per-speaker trim (wear compensation), master gain, stereo headphone preview. |
 | **Routing** | Auto (base out + row-major / serpentine) or Custom speaker → output map, one-click hardware sends, IEM-style source child tracks, JSON import/export. |
+| **Composition** | 8 project-saved scenes, timed recall, manual A/B crossfade, one recorded gesture per source, acyclic leader/follower chains with offset and lag. |
+| **OSC** | ROUTING → OSC: receiver/sender, ports, destination, prefix, interval, flush and activity lights. Localhost by default; optional LAN. Requires Bridge + Python 3, no pip packages. |
 
 ---
 
@@ -74,6 +81,10 @@ moving trajectories, 10 panning laws, per-speaker trims and soundcard routing.
 2. Use the **mouse wheel** (or the **SPREAD** bar) to make the source wider or more focused.
 3. Pick a **TRAJECTORY** tile (e.g. Orbit), then shape it with SPEED, SIZE, ASPECT and DETAIL.
    Changing the shape while it runs glides over **MORPH TIME** seconds instead of jumping.
+4. For very slow movement, right-click SPEED, type `0.0005`, then press Enter: one loop takes 2,000 seconds.
+   Shift-drag or Shift-wheel over SPEED makes fine adjustments. PAUSE freezes motion without changing its speed.
+5. Toggle **FRAME** to **FREE** to let the trajectory leave the speaker area. The arena automatically zooms out;
+   the inner square marks the original arena. This changes actual panning coordinates, not just the drawing.
 
 ### 4. Pick a panning mode
 
@@ -99,7 +110,7 @@ Right-click resets it to 0 dB. **RESET ALL TRIMS** is in ROUTING.
 +---------------------------------+  +---------------------------+
 |                                 |  | MAZON TACTILE PANNER      |
 |          ARENA (2D plane)       |  | layout | speakers | map   |
-|   speakers, sources, paths,     |  | [PANNER] [ROUTING]        |
+|   speakers, sources, paths,     |  | [PANNER][ROUTING][COMPOSE] |
 |   spider-net lines, patterns    |  | S1  S2  S3  + ADD         |
 |                                 |  | LAYOUT v | MOVE | PATTERN |
 |                                 |  | COLS / ROWS               |
@@ -117,7 +128,7 @@ Right-click resets it to 0 dB. **RESET ALL TRIMS** is in ROUTING.
 - **Hint bar** (bottom of the arena) always tells you what clicking / wheeling does right now.
 - **PATTERN** draws contour lines of the active panning law around the selected source, so you can see the radiation shape.
 - **? button** (top-right of the panel, or **F1** / **?** key): toggles a help layer over the arena with the mouse and
-  keyboard controls for the current tab (PANNER or ROUTING) and what the selected source is doing right now.
+  keyboard controls for the current tab (PANNER, ROUTING or COMPOSE) and what the selected source is doing right now.
   **OPEN FULL GUIDE** opens this document as a page in your web browser (needs the Bridge running). **F1**, **?**, **Esc** or **CLOSE** hides the help.
 
 ---
@@ -171,16 +182,59 @@ Pick a shape from the tiles (each tile previews the shape; the selected one show
 | SQUARE | – |
 | STAR | points (N + 3) |
 | WANDER | complexity |
+| SWARM | weave complexity of one source's organic, looping motion (not extra voices) |
+| LORENZ | index 1–8 sets rho = 24 + 1.5 × index |
+| ROSSLER | index 1–8 sets c = 4.5 + 0.25 × index |
+| PENDULUM | damping of a repeating, re-excited pendulum-like gesture |
+| EPICYCLOID | cusp count |
 
 | Control | Range | Meaning |
 |---|---|---|
-| FORWARD / REVERSE | – | Direction of travel |
-| SPEED | 0–4 Hz | Laps per second |
+| FORWARD / REVERSE | – | Direction of looping paths; disabled for attractors |
+| SPEED | logarithmic bar: 0.0001–4 Hz | Loops per second; also displays seconds per loop |
+| TIME SCALE | same numeric range | For Lorenz/Rössler: simulation time scale, not a repeat frequency |
+| PAUSE / RESUME | per source | Holds phase, attractor evolution and an in-progress morph; retains speed |
+| FRAME / FREE | per source | Clamp to speaker-area bounds / allow outside coordinates with auto-fit view |
 | SIZE | 0.02–0.95 | Size of the path |
 | ASPECT (X:Y) | 0.25–2.5 | Stretch horizontally / vertically |
+| ROTATE | 0–360 degrees | Rotate the path around its source anchor |
 | MORPH TIME | 0–10 s | Glide time when the shape or its settings change |
 
 The trajectory moves **around the source position**, so you can still drag the source while it orbits.
+Controls which do not apply to the selected trajectory stay visible but dimmed and cannot be changed.
+
+### Slow motion and precision
+
+- The SPEED bar is logarithmic, giving slow movements as much space as fast ones.
+- **Shift + drag** adjusts speed at one tenth of the normal drag sensitivity.
+- **Wheel over SPEED** changes it proportionally; **Shift + wheel** makes ten-times-finer steps.
+- **Right-click SPEED**, type a decimal value, then Enter to set it exactly; Backspace edits and Esc cancels.
+  Zero stops the clock. Host automation retains speed in Hz (no conversion of existing automation);
+  slider resolution is now 0.000001 Hz. The logarithmic bar starts at 0.0001 Hz, while numeric entry
+  also permits slower positive values.
+- Examples: `0.01 Hz` = 100 seconds/loop, `0.001 Hz` = 1,000 seconds/loop,
+  `0.0001 Hz` = 10,000 seconds/loop. Speed does not enforce constant physical velocity:
+  size, aspect and shape complexity also affect how far a source travels per second.
+
+### Boundaries and attractors
+
+- **FRAME** is the default and preserves the previous DSP clamping: grids use the outer speaker
+  coordinates, and a one-row grid projects the source onto that row. The marker and path now show
+  those same clamped positions instead of displaying a different path from the audio.
+- **FREE** removes coordinate clamping in both DSP and path drawing. The auto-fit view changes
+  only screen scale; it does not move speakers, change distances or change the sound by zooming.
+  Source anchors and speaker editing remain within the original arena.
+- Outside the array, the selected panning law still determines the result. Power normalization
+  remains active, so FREE does **not** automatically fade a source to silence as it leaves the rig.
+  VBAP can still resolve to an edge pair and Nearest to one speaker.
+- Lorenz and Rössler are continuously integrated, non-looping attractors with a bounded 2D
+  projection. Their arena path is a recent-motion trail, not a prediction. Their tile drawings
+  are characteristic examples; they do not predict the exact current trajectory or DETAIL setting.
+  Reverse is disabled because integrating dissipative attractors backwards is unstable.
+- Pause/resume retains the current attractor state. Project reload/recompile restarts its
+  simulation; position histories and exact chaotic state are not serialized.
+- Rotation and the other trajectory settings are saved with the project/preset. Layout JSON
+  remains a speaker-routing format, not a composition/trajectory preset.
 
 ---
 
@@ -273,6 +327,9 @@ memory (`gmem` name `MazonTactile`), so you keep working from the plugin GUI.
 | Shift + drag | Fine move (¼ speed) |
 | Double-click | Source back to centre |
 | Wheel | Spread of the selected source |
+| Shift + drag over SPEED | Fine logarithmic speed adjustment |
+| Wheel / Shift + wheel over SPEED | Proportional / fine speed adjustment |
+| Right-click SPEED | Type an exact decimal speed, Enter to confirm / Esc to cancel |
 | Shift / Alt + wheel over a speaker | Speaker trim ±0.5 dB |
 | Right-click a speaker | Trim back to 0 dB |
 
@@ -312,8 +369,26 @@ All main controls are JSFX sliders, so they can be automated, MIDI/OSC-learned o
 | 35, 36 | Stereo preview on/off, preview output |
 | 56 | Morph time |
 | 57, 58 | Panning mode parameters A, B |
+| 59–62 | Source 1–4 boundary/pause flags: 0 Frame, 1 Free, 2 Frame paused, 3 Free paused |
 
-Speaker positions, locks, custom map, trims and per-mode settings are stored with the project / preset (not as sliders).
+Slider 63 is an internal OSC session identifier: do not automate, learn or edit it.
+Speaker positions, locks, custom map, trims, trajectory rotation, per-mode settings and composition data are stored
+with the project / preset (not as user automation sliders).
+
+## Ideas for live composition
+
+Try these with the existing COMPOSE controls:
+
+- **Slow scene arc:** save a focused static scene and a wide moving scene; recall the second with a 60-second fade.
+- **Live A/B instrument:** save two scenes with different source arrangements, arm A/B and perform the crossfade by hand.
+- **Stretch a gesture:** record a six-second hand movement and play it at 0.1x for a one-minute loop.
+- **Following wave:** S2 follows S1, S3 follows S2; increase follow time and use small offsets for a moving trail.
+
+Possible future additions (not implemented):
+
+- **Phase / trigger controls:** launch, align or offset the looping sources from a MIDI pad or the project timeline.
+- **Additional relationships:** orbit around another source, attraction and repulsion with adjustable strength.
+- **Tempo and distance modes:** beat/bar durations for loops, or physical travel-speed targets after calibrating room dimensions.
 
 ---
 
@@ -331,3 +406,137 @@ Speaker positions, locks, custom map, trims and per-mode settings are stored wit
 - **Small windows**: the panel is designed for a GUI of about 900 × 740 px. Below ~720 px height the bottom edge may be clipped.
 - **Mirrored / moved speakers**: in free layouts the ROUTING view draws speakers at their real positions; output
   numbers follow the map, not the screen order.
+- **Full recompile/reset** is a destructive development reset, not a normal reload: save a project/preset backup
+  before using it. Do not use it to update a live performance instance.
+
+---
+
+## Compose: scenes, gestures and followers
+
+The **COMPOSE** tab keeps the arena available for dragging. Select S1–S4 using the source chips above the controls.
+Scene commands, gesture recording/playback and follower positions run on the audio thread: REAPER must process
+audio through the FX. A pending command displays **WAITING FOR AUDIO PROCESSING**.
+
+### Eight scenes and timed recall
+
+1. Arrange your sources and motion in PANNER.
+2. In COMPOSE, select a slot **1–8** and press **SAVE**. An asterisk marks a saved slot. SAVE replaces that slot.
+3. Make another arrangement and save it into a different slot.
+4. Select a saved slot, set **SCENE FADE** (0–60 seconds), then press **RECALL**.
+   The header displays progress; zero seconds recalls immediately.
+5. **HOLD** stops the scene transition at its current settings. It does not stop trajectories or gesture playback.
+
+Scenes contain each source's anchor X/Y, spread, trajectory settings, rotation, FRAME/FREE and pause flags,
+leader/offset/follow time, gesture play state and rate; plus panning mode/parameters, master gain and trajectory morph time.
+They deliberately exclude source count, audio input assignments, filters, speakers, output maps, calibration trims
+and preview routing. Recall does not add/remove sources or alter hardware configuration.
+
+Continuous values interpolate with an eased timed fade. Discrete choices (trajectory/panning mode, direction,
+detail, boundary/pause, leader and gesture play state) switch at halfway; normal trajectory/gain smoothing still applies.
+Scene timing and trajectory morph timing are separate: changing motion shape can keep gliding after the scene fade.
+Scenes store motion configuration, not exact oscillator phase, attractor simulation state or a frozen effective position.
+
+### Manual A/B crossfade
+
+Choose saved **A** and **B** slots, press **ARM A/B CROSSFADE**, then move the A/B bar.
+The fader directly interpolates their settings; discrete choices switch at its midpoint.
+Press the armed button again or **HOLD** to release it.
+Dragging a source or editing normal source controls also cancels scene fading for manual takeover.
+
+Scenes refer to source numbers, not track identities. After deleting/reordering sources, review existing scenes:
+they are not rewritten to follow the removed source. Recall rejects scenes whose active follower links would be invalid.
+
+### Hand-drawn gestures
+
+1. Select a source that is not following another source.
+2. Press **REC NEW**, then drag that source around the arena. Recording replaces its previous gesture and turns
+   its trajectory off; it is not overdubbing.
+3. Press **STOP** to finish. There is one recording per source, sampled at 50 Hz, up to 60 seconds
+   (3,001 points). At the limit, recording stops automatically.
+4. Press **LOOP** to replay; adjust **GESTURE RATE** from 0.1x to 4x.
+5. **STOP**, or toggling LOOP off, holds its current playback position. Dragging takes over manually.
+   PANNER's **PAUSE/RESUME** can freeze/resume gesture playback without losing its rate.
+
+The last part of the recording blends back to its first point to soften the loop seam.
+Playback overrides that source's trajectory. FRAME/FREE still determines boundary handling.
+Recordings and play/rate settings are saved with the project/preset; playback restarts at the beginning on load.
+A scene stores gesture play/rate, not another copy of the points: replacing a gesture changes what all scenes replay.
+Four full recordings increase saved state size.
+
+### Leader/follower motion
+
+Select the follower, then choose its leader (**S1–S4**) under **FOLLOW**. **OFF** restores independent motion.
+A follower targets the leader's final position, plus its own **OFFSET X/Y**, and smooths toward it over **FOLLOW TIME**.
+Offsets use normalized arena coordinates: X increases rightward; Y increases downward.
+One unit is half the original arena width/height.
+
+FOLLOW TIME is an exponential time constant, not a delayed position recording: after one time constant a follower
+covers about 63% of a stationary target change; zero follows immediately.
+Chains are allowed, including leaders with higher source numbers. Self-following, cycles and inactive leaders are rejected.
+Following overrides the follower's own trajectory/gesture motion; its own configuration remains available after detaching.
+Its FRAME/FREE flag still applies. Source chips and arena labels show **FOLLOW S…** or **GESTURE** when appropriate.
+Deleting a source shifts later sources and their recordings/settings together, renumbers surviving leader links,
+and detaches sources that followed the deleted leader.
+
+---
+
+## OSC configuration and reference
+
+### Setup
+
+1. Keep `Mazon_Tactile_OSC.py` beside the updated `Mazon_Tactile_Bridge.lua` in `Scripts/Mazon_Tactile`.
+2. Install Python 3 if necessary and make its launcher available on PATH. Windows probes `py -3`, `python3`, then
+   `python`; macOS/Linux probe `python3`, then `python`. The worker uses only the standard library: no pip installation.
+3. Restart the Bridge if an older version is running.
+4. Open **ROUTING → OSC**. PATCH contains the existing speaker/output controls.
+5. Set **LISTEN PORT** (default 9000), **IP** (default `127.0.0.1`), **SEND PORT** (9001),
+   **OSC ADDR** prefix (`/MazonTactile`) and **INTERVAL ms** (100; allowed 10–2000).
+6. Press **OPEN RX** to listen and/or **CONNECT TX** to send. After editing a running configuration, press **APPLY SETTINGS**.
+   Port fields accept click-and-type numeric entry. IP/prefix fields start a fresh entry on click; Enter accepts, Esc cancels.
+
+The destination must be a numeric IPv4 address, not a hostname. The prefix is a case-sensitive ASCII OSC address
+prefix, up to 63 characters, starting with `/`, with no trailing slash, spaces or OSC pattern characters.
+Receiver and sender can run independently. **FLUSH PARAMS** sends a complete supported-parameter snapshot.
+**STOP OSC** closes both. Saved settings do not automatically start networking when loading a project/preset.
+
+### Lights and lifecycle
+
+- **Grey:** socket off/offline. **Green:** socket open/configured. **Bright green pulse:** activity.
+  The counters show accepted RX commands and transmitted TX messages; error/status text explains failures.
+- UDP has no connection acknowledgement. A green TX light confirms local sending, **not remote receipt**.
+- Only one panner across all open projects owns the OSC session. A second instance cannot silently take it over;
+  stop the current owner first.
+- The Bridge follows the owning track/FX identity, not just its FX slot number.
+  Removing/reloading that FX, loading a preset or stopping the Bridge ends the session.
+  Closing only its GUI does not stop OSC.
+- The worker exits if the Bridge heartbeat stops for five seconds. Long blocking dialogs can therefore stop OSC;
+  close the dialog and restart/apply the session.
+
+### Addresses
+
+Replace `/MazonTactile` below if you change the prefix. Source and scene numbers are one-based.
+Parameter messages take exactly one OSC float32 or int32 argument:
+
+| Address | Value |
+|---|---|
+| `/MazonTactile/source/1/x` | -1..1 (left..right) |
+| `/MazonTactile/source/1/y` | -1..1 (top..bottom) |
+| `/MazonTactile/source/1/spread` | 0.01..1.5 |
+| `/MazonTactile/source/1/speed` | 0..4, native trajectory speed (Hz for loops; time scale for attractors) |
+| `/MazonTactile/master` | -24..12 dB |
+| `/MazonTactile/scene/1/recall` | No argument uses current SCENE FADE; one argument sets 0..60 seconds |
+
+Use `/source/2/…`, `/source/3/…`, `/source/4/…` for other active sources and `/scene/2/recall` through
+`/scene/8/recall` for other saved scenes. Source-count changes are not exposed through OSC.
+The sender publishes the supported source parameters and master value, not scene-recall commands.
+Only immediate OSC bundles are supported; future-timestamp bundles, unsupported paths/types, inactive sources,
+non-finite or out-of-range values are rejected with status errors.
+Scene recalls also require audio processing and a valid saved scene.
+OSC source X/Y and speed edits change the native source settings; followers and gesture playback still take priority.
+
+### Localhost and LAN
+
+By default the receiver binds only to `127.0.0.1` and the sender refuses non-loopback destinations.
+For another computer, explicitly enable **LAN**, enter its IPv4 destination and apply settings.
+LAN binds the receiver to all IPv4 interfaces. Use only a trusted network: OSC here has no authentication or encryption.
+Do not expose the port to the public internet. Any firewall exception is your own deliberate system configuration.
